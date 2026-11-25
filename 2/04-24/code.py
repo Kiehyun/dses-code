@@ -57,15 +57,19 @@ print(f"관측 기록 {len(bt):,}줄, 태풍 {bt['sid'].nunique():,}개 "
 bt.head()
 
 # %% code Ⅳ-72.
+# 해마다 태풍 수: 같은 해의 서로 다른 태풍 번호(sid) 개수
 this_year = pd.Timestamp.now().year
 count = bt.groupby("year")["sid"].nunique()
+# 올해는 아직 끝나지 않았으므로 뺌
 count = count[count.index < this_year]
 
+# 막대: 해마다 발생 수, 선: 10년 이동평균(해마다의 들쭉날쭉함을 고름)
 fig, ax = plt.subplots(figsize=(8.4, 3.0))
 ax.bar(count.index, count.values, color="lightsteelblue",
        label="해마다 발생 수")
 ax.plot(count.index, count.rolling(10, center=True).mean(), color="navy",
         lw=2, label="10년 이동평균")
+# 회색 점선: 전체 기간 평균
 ax.axhline(count.mean(), color="gray", ls="--", lw=1)
 ax.set_xlabel("연도")
 ax.set_ylabel("태풍 수 (개)")
@@ -76,9 +80,12 @@ du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_01"))
 plt.show()
 
 # %% code Ⅳ-73.
+# 열대 폭풍 이상(grade 3 · 4 · 5, 옛 기록은 9)인 기록만
 ts = bt[bt["grade"].isin([3, 4, 5, 9])]
+# 태풍마다 시간순 첫 기록 = 처음 열대 폭풍이 된 곳(발생 위치)
 genesis = ts.sort_values("time").groupby("sid").first()
 
+# 왼쪽: 발생 위치 지도(색 = 발생한 달), 오른쪽: 발생 위도 히스토그램
 fig = plt.figure(figsize=(7.5, 3.4))
 gs = fig.add_gridspec(1, 2, width_ratios=[2.7, 1], wspace=0.3,
                       left=0.06, right=0.97, bottom=0.14, top=0.9)
@@ -95,6 +102,7 @@ plt.colorbar(sc, ax=ax, shrink=0.8, pad=0.03, label="발생한 달",
 gl = ax.gridlines(draw_labels={"bottom": "x", "left": "y"}, linewidth=0.3)
 ax.set_title("태풍 발생 위치 (1951~)")
 
+# 위도 2° 간격으로 몇 개가 생겼는지 가로 막대로
 ax2 = fig.add_subplot(gs[1])
 ax2.hist(genesis["lat"], bins=np.arange(0, 41, 2), orientation="horizontal",
          color="teal")
@@ -105,24 +113,29 @@ ax2.grid(alpha=0.3)
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_02"))
 plt.show()
 
+# 적도 가까이(5°N 아래)에서 생긴 비율
 print(f"위도 5° 미만에서 발생한 태풍: {(genesis['lat'] < 5).mean() * 100:.1f}%")
 
 # %% code Ⅳ-74.
+# 2000년 이후 진로만, 발생한 달(앞 셀의 genesis)로 나눔
 recent = bt[bt["year"] >= 2000]
 gen_month = genesis["time"].dt.month
 
-fig, axes = plt.subplots(1, 4, figsize=(7.5, 2.3),
+# 7 · 8 · 9 · 10월 네 칸 지도(2 × 2)
+fig, axes = plt.subplots(2, 2, figsize=(7.5, 6.4),
                          subplot_kw={"projection": ccrs.PlateCarree()})
-for ax, month in zip(axes, [7, 8, 9, 10]):
+for ax, month in zip(axes.flat, [7, 8, 9, 10]):
     ax.set_extent([105, 160, 5, 50], crs=ccrs.PlateCarree())
     ax.add_feature(cfeature.LAND, facecolor="lightgray")
     ax.coastlines(linewidth=0.4)
+    # 이 달에 발생한 태풍들의 진로를 한 줄씩
     sids = gen_month[gen_month == month].index
     for sid, g in recent[recent["sid"].isin(sids)].groupby("sid"):
         ax.plot(g["lon"], g["lat"], lw=0.6, alpha=0.5, color="crimson",
                 transform=ccrs.PlateCarree())
     ax.plot(127.0, 37.5, "k*", ms=10, transform=ccrs.PlateCarree())   # 서울
-    ax.set_title(f"{month}월에 발생한 태풍\n"
+    # 제목에 그 달 태풍 수(2000년 이후)
+    ax.set_title(f"{month}월에 발생한 태풍 "
                  f"({len(set(sids) & set(recent['sid']))}개)",
                  fontsize=10)
 plt.tight_layout()
@@ -169,17 +182,21 @@ du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_04"))
 plt.show()
 
 # %% code Ⅳ-76.
+# 거제 상륙 시각(한국 표준시)
 landfall = pd.Timestamp("2022-09-06 04:50")
 
+# 위: 중심 기압(축을 뒤집어 위쪽이 강함), 아래: 최대 풍속
 fig, ax = plt.subplots(2, 1, figsize=(7.5, 4.1), sharex=True)
 ax[0].plot(h["kst"], h["pres"], "o-", color="purple", ms=3)
 ax[0].set_ylabel("중심 기압 (hPa)")
 ax[0].invert_yaxis()
 ax[1].plot(h["kst"], h["wind_ms"], "o-", color="darkorange", ms=3)
+# 17 m/s(34 kt): 열대 폭풍(태풍) 기준선
 ax[1].axhline(17, color="gray", ls=":", lw=1)
 ax[1].text(h["kst"].iloc[-1], 18, "17 m/s (태풍 기준)", fontsize=9, ha="right",
            color="gray")
 ax[1].set_ylabel("최대 풍속 (m/s)")
+# 두 칸 모두에 상륙 시각 세로선
 for a in ax:
     a.axvline(landfall, color="crimson", ls="--")
     a.grid(alpha=0.3)
@@ -189,6 +206,7 @@ plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_05"))
 plt.show()
 
+# 일생의 기록값: 최저 기압과 최대 풍속
 print(f"가장 낮은 중심 기압: {h['pres'].min()} hPa "
       f"({h.loc[h['pres'].idxmin(), 'kst']:%m월 %d일 %H시})")
 print(f"가장 센 최대 풍속: {h['wind_ms'].max():.0f} m/s")
@@ -207,15 +225,19 @@ print(f"다시 발달: {weak['kst']:%m월 %d일 %H시} {weak['pres']} hPa → "
       f"{strong['kst']:%m월 %d일 %H시} {strong['pres']} hPa")
 
 # %% code Ⅳ-77.
+# 1977년 이후 열대 폭풍 이상 기록(옛 기록은 기압 관측 방식이 달라 뺌)
 sel = bt[(bt["year"] >= 1977) & bt["grade"].isin([3, 4, 5])].copy()
+# 위도 2° 구간으로 나누어 구간마다 중심 기압 값을 모음
 bins = np.arange(5, 47, 2)
 sel["lat_bin"] = pd.cut(sel["lat"], bins)
 groups = [g["pres"].values for _, g in sel.groupby("lat_bin", observed=False)]
 
+# 구간마다 상자 그림(가운데 50 %와 중앙값), 튀는 값은 생략
 fig, ax = plt.subplots(figsize=(8.3, 3.2))
 ax.boxplot(groups, positions=bins[:-1] + 1, widths=1.4, showfliers=False)
 ax.set_xticks(bins[:-1] + 1)
 ax.set_xticklabels([f"{b + 1}" for b in bins[:-1]], fontsize=9)
+# 기압이 낮을수록 강하므로 축을 뒤집어 위쪽 = 강함
 ax.invert_yaxis()
 ax.set_xlabel("위도 (°N, 구간 가운데 값)")
 ax.set_ylabel("중심 기압 (hPa)")
@@ -235,7 +257,8 @@ move_u, move_v = dx / 6 / 3600, dy / 6 / 3600
 print(f"이동 속도: {np.hypot(move_u, move_v):.1f} m/s, "
       f"방향: 북쪽에서 시계 방향 {np.rad2deg(np.arctan2(move_u, move_v)):.0f}°")
 
-VMAX, RMAX = 35.0, 50e3                                    # 최대 풍속(m/s)·반경(m), 모형 값
+# 모형 값: 최대 회전 풍속 VMAX(m/s)와 그 풍속이 부는 반경 RMAX(m)
+VMAX, RMAX = 35.0, 50e3
 x = np.linspace(-300e3, 300e3, 121)
 X, Y = np.meshgrid(x, x)
 R = np.hypot(X, Y) + 1
