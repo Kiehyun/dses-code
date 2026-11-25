@@ -14,12 +14,12 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <p class="jump"><a href="#code-Ⅱ-1">Ⅱ-1</a> <a href="#code-Ⅱ-2">Ⅱ-2</a> <a href="#code-Ⅱ-3">Ⅱ-3</a> <a href="#code-Ⅱ-4">Ⅱ-4</a> <a href="#code-Ⅱ-5">Ⅱ-5</a> <a href="#code-Ⅱ-6">Ⅱ-6</a></p>
 <h2 id="code-Ⅱ-1">code Ⅱ-1. <button class="copy">복사</button></h2><pre><code>import numpy as np
 
-rng = np.random.default_rng(0)          # 결과를 재현할 수 있게 씨앗 고정
+rng = np.random.default_rng(0)                          # 결과를 재현할 수 있게 씨앗 고정
 
-TRUE_PERIOD = 2.000  # 참값(초) — 실제 실험에서는 알 수 없다
-SIGMA = 0.05         # 한 번 잴 때의 우연오차 크기(초)
+TRUE_PERIOD = 2.000                                     # 참값(초) — 실험에서는 알 수 없다
+SIGMA = 0.05                                            # 한 번 잴 때의 우연오차 크기(초)
 
-measurements = rng.normal(TRUE_PERIOD, SIGMA, size=20)   # 20번 측정
+measurements = rng.normal(TRUE_PERIOD, SIGMA, size=20)  # 20번 측정
 print(&quot;측정값 (앞 5개):&quot;, np.round(measurements[:5], 3))
 print(f&quot;측정 횟수 : {measurements.size}회&quot;)</code></pre>
 <h2 id="code-Ⅱ-2">code Ⅱ-2. <button class="copy">복사</button></h2><pre><code>mean = measurements.mean()              # 평균
@@ -48,8 +48,8 @@ ax.legend()
 ax.grid(alpha=0.3)
 du.save_figure(fig, os.path.join(proj_dir, &quot;standard_error&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-4">code Ⅱ-4. <button class="copy">복사</button></h2><pre><code>L, L_err = 1.000, 0.002  # 진자 길이 (m)
-T, T_err = 2.000, 0.011  # 주기 (초)
+<h2 id="code-Ⅱ-4">code Ⅱ-4. <button class="copy">복사</button></h2><pre><code>L, L_err = 1.000, 0.002            # 진자 길이 (m)
+T, T_err = 2.000, 0.011            # 주기 (초)
 
 g = 4 * np.pi**2 * L / T**2        # 중력가속도
 

@@ -11,8 +11,8 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>IV-05. 해수면의 높이 변동 그래프</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/04-05/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅳ-78">Ⅳ-78</a> <a href="#code-Ⅳ-79">Ⅳ-79</a> <a href="#code-Ⅳ-80">Ⅳ-80</a> <a href="#code-Ⅳ-81">Ⅳ-81</a> <a href="#code-Ⅳ-82">Ⅳ-82</a> <a href="#code-Ⅳ-83">Ⅳ-83</a> <a href="#code-Ⅳ-84">Ⅳ-84</a> <a href="#code-Ⅳ-85">Ⅳ-85</a> <a href="#code-Ⅳ-86">Ⅳ-86</a> <a href="#code-Ⅳ-87">Ⅳ-87</a> <a href="#code-Ⅳ-88">Ⅳ-88</a> <a href="#code-Ⅳ-89">Ⅳ-89</a> <a href="#code-Ⅳ-90">Ⅳ-90</a> <a href="#code-Ⅳ-91">Ⅳ-91</a> <a href="#code-Ⅳ-92">Ⅳ-92</a> <a href="#code-Ⅳ-93">Ⅳ-93</a> <a href="#code-Ⅳ-94">Ⅳ-94</a> <a href="#code-Ⅳ-95">Ⅳ-95</a> <a href="#code-Ⅳ-96">Ⅳ-96</a> <a href="#code-Ⅳ-97">Ⅳ-97</a> <a href="#code-Ⅳ-98">Ⅳ-98</a></p>
-<h2 id="code-Ⅳ-78">code Ⅳ-78. <button class="copy">복사</button></h2><pre><code># 스마트 조석예보 데이터 내려받기 주소와 조건(지점 코드, 지점 이름, 연월)
+<p class="jump"><a href="#code-Ⅳ-83">Ⅳ-83</a> <a href="#code-Ⅳ-84">Ⅳ-84</a> <a href="#code-Ⅳ-85">Ⅳ-85</a> <a href="#code-Ⅳ-86">Ⅳ-86</a> <a href="#code-Ⅳ-87">Ⅳ-87</a> <a href="#code-Ⅳ-88">Ⅳ-88</a> <a href="#code-Ⅳ-89">Ⅳ-89</a> <a href="#code-Ⅳ-90">Ⅳ-90</a> <a href="#code-Ⅳ-91">Ⅳ-91</a> <a href="#code-Ⅳ-92">Ⅳ-92</a> <a href="#code-Ⅳ-93">Ⅳ-93</a> <a href="#code-Ⅳ-94">Ⅳ-94</a> <a href="#code-Ⅳ-95">Ⅳ-95</a> <a href="#code-Ⅳ-96">Ⅳ-96</a> <a href="#code-Ⅳ-97">Ⅳ-97</a> <a href="#code-Ⅳ-98">Ⅳ-98</a> <a href="#code-Ⅳ-99">Ⅳ-99</a> <a href="#code-Ⅳ-100">Ⅳ-100</a> <a href="#code-Ⅳ-101">Ⅳ-101</a> <a href="#code-Ⅳ-102">Ⅳ-102</a> <a href="#code-Ⅳ-103">Ⅳ-103</a> <a href="#code-Ⅳ-104">Ⅳ-104</a> <a href="#code-Ⅳ-105">Ⅳ-105</a></p>
+<h2 id="code-Ⅳ-83">code Ⅳ-83. <button class="copy">복사</button></h2><pre><code># 스마트 조석예보 데이터 내려받기 주소와 조건(지점 코드, 지점 이름, 연월)
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -24,25 +24,25 @@ for interval in [1, 10, 60]:  # 1분 · 10분 · 60분 간격
                         &quot;timeInterval&quot;: interval, &quot;obsPostName&quot;: OBS_NAME})
     fname = f&quot;[{interval}MinTide]{YYYYMM}_{OBS_ID}.txt&quot;
     du.download(f&quot;{BASE_URL}?{params}&quot;, Path(proj_dir) / fname)</code></pre>
-<h2 id="code-Ⅳ-79">code Ⅳ-79. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;txt&quot;)</code></pre>
-<h2 id="code-Ⅳ-80">code Ⅳ-80. <button class="copy">복사</button></h2><pre><code>du.preview_text(fpaths[0], n=10);</code></pre>
-<h2 id="code-Ⅳ-81">code Ⅳ-81. <button class="copy">복사</button></h2><pre><code>import pandas as pd
+<h2 id="code-Ⅳ-84">code Ⅳ-84. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;txt&quot;)</code></pre>
+<h2 id="code-Ⅳ-85">code Ⅳ-85. <button class="copy">복사</button></h2><pre><code>du.preview_text(fpaths[0], n=10);</code></pre>
+<h2 id="code-Ⅳ-86">code Ⅳ-86. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 # 이름순 정렬이라 fpaths[0]은 10분, [1]은 1분, [2]는 60분 간격
 print(&quot;str(fpaths[2])&quot;, str(fpaths[2]))
 df_60min = pd.read_csv(str(fpaths[2]),
                  skiprows=5,  # 머리글 5줄 건너뛰기
-                 thousands = &#x27;,&#x27;,
-                 names = [&#x27;str_YmdHM&#x27;, &#x27;height(cm)&#x27;],
-                 encoding= &#x27;unicode_escape&#x27;,
+                 thousands=&#x27;,&#x27;,
+                 names=[&#x27;str_YmdHM&#x27;, &#x27;height(cm)&#x27;],
+                 encoding=&#x27;unicode_escape&#x27;,
                  )
-print(&quot;df_60min :&quot;, df_60min )</code></pre>
-<h2 id="code-Ⅳ-82">code Ⅳ-82. <button class="copy">복사</button></h2><pre><code>print(&quot;df_60min.columns :&quot;, df_60min.columns )
+print(&quot;df_60min :&quot;, df_60min)</code></pre>
+<h2 id="code-Ⅳ-87">code Ⅳ-87. <button class="copy">복사</button></h2><pre><code>print(&quot;df_60min.columns :&quot;, df_60min.columns)
 print(&quot;type(df_60min[&#x27;str_YmdHM&#x27;][0]): {}&quot;.format(type(df_60min[&#x27;str_YmdHM&#x27;][0])))
 print(&quot;type(df_60min[&#x27;height(cm)&#x27;]): {}&quot;.format(type(df_60min[&#x27;height(cm)&#x27;][0])))
 df_60min[&#x27;dt_YmdHM&#x27;] = pd.to_datetime(df_60min[&#x27;str_YmdHM&#x27;])
 df_60min.index = df_60min[&#x27;dt_YmdHM&#x27;]
 print(&quot;df_60min: &quot;, df_60min)</code></pre>
-<h2 id="code-Ⅳ-83">code Ⅳ-83. <button class="copy">복사</button></h2><pre><code># 시각이 오름차순인지 확인
+<h2 id="code-Ⅳ-88">code Ⅳ-88. <button class="copy">복사</button></h2><pre><code># 시각이 오름차순인지 확인
 is_sorted = df_60min[&#x27;dt_YmdHM&#x27;].is_monotonic_increasing
 print(&quot;dt_YmdHM 오름차순 정렬 여부:&quot;, is_sorted)
 
@@ -56,8 +56,9 @@ else:
     df_60min = df_60min.sort_values(by=&#x27;dt_YmdHM&#x27;)
 
 # 결측은 선형 보간, 양 끝처럼 보간이 안 되는 결측은 앞뒤 값으로(숫자 열만)
-df_60min[&#x27;height(cm)&#x27;] = df_60min[&#x27;height(cm)&#x27;].interpolate(method=&#x27;linear&#x27;).bfill().ffill()</code></pre>
-<h2 id="code-Ⅳ-84">code Ⅳ-84. <button class="copy">복사</button></h2><pre><code># 10분 간격 데이터: 읽기 → 정렬 → 결측 처리
+df_60min[&#x27;height(cm)&#x27;] = (df_60min[&#x27;height(cm)&#x27;].interpolate(method=&#x27;linear&#x27;)
+                         .bfill().ffill())</code></pre>
+<h2 id="code-Ⅳ-89">code Ⅳ-89. <button class="copy">복사</button></h2><pre><code># 10분 간격 데이터: 읽기 → 정렬 → 결측 처리
 df_10min = pd.read_csv(
     str(fpaths[0]), skiprows=5, thousands=&#x27;,&#x27;,
     names=[&#x27;str_YmdHM&#x27;, &#x27;height(cm)&#x27;], encoding=&#x27;unicode_escape&#x27;
@@ -65,7 +66,8 @@ df_10min = pd.read_csv(
 df_10min[&#x27;dt_YmdHM&#x27;] = pd.to_datetime(df_10min[&#x27;str_YmdHM&#x27;])
 df_10min.index = df_10min[&#x27;dt_YmdHM&#x27;]
 df_10min = df_10min.sort_index()
-df_10min[&#x27;height(cm)&#x27;] = df_10min[&#x27;height(cm)&#x27;].interpolate(method=&#x27;linear&#x27;).bfill().ffill()
+df_10min[&#x27;height(cm)&#x27;] = (df_10min[&#x27;height(cm)&#x27;].interpolate(method=&#x27;linear&#x27;)
+                         .bfill().ffill())
 print(&quot;df_10min :&quot;, df_10min)
 
 # 1분 간격 데이터도 같은 방법으로
@@ -76,25 +78,31 @@ df_1min = pd.read_csv(
 df_1min[&#x27;dt_YmdHM&#x27;] = pd.to_datetime(df_1min[&#x27;str_YmdHM&#x27;])
 df_1min.index = df_1min[&#x27;dt_YmdHM&#x27;]
 df_1min = df_1min.sort_index()
-df_1min[&#x27;height(cm)&#x27;] = df_1min[&#x27;height(cm)&#x27;].interpolate(method=&#x27;linear&#x27;).bfill().ffill()
+df_1min[&#x27;height(cm)&#x27;] = (df_1min[&#x27;height(cm)&#x27;].interpolate(method=&#x27;linear&#x27;)
+                        .bfill().ffill())
 print(&quot;df_1min :&quot;, df_1min)</code></pre>
-<h2 id="code-Ⅳ-85">code Ⅳ-85. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅳ-90">code Ⅳ-90. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
+import matplotlib.dates as dates
 from datetime import datetime, timedelta
 
-fig, ax = plt.subplots(figsize=(15,5))
-ax.plot(df_60min[&#x27;dt_YmdHM&#x27;], df_60min[&#x27;height(cm)&#x27;], color=&#x27;royalblue&#x27;, label=&#x27;해수면 높이&#x27;)
+fig, ax = plt.subplots(figsize=(8.8, 2.9))
+ax.plot(df_60min[&#x27;dt_YmdHM&#x27;], df_60min[&#x27;height(cm)&#x27;], color=&#x27;royalblue&#x27;,
+        label=&#x27;해수면 높이&#x27;)
 ax.set_title(&#x27;2020년 6월 인천 해수면 높이 변동(1시간 간격 데이터)&#x27;,
-           fontsize=18, fontweight=&#x27;bold&#x27;)
-ax.set_xlabel(&#x27;시간&#x27;, fontsize=14)
-ax.set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=14)
-ax.legend(fontsize=12)
+           fontsize=12, fontweight=&#x27;bold&#x27;)
+ax.set_xlabel(&#x27;시간&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=12)
+ax.set_ylim(top=1200)  # 위쪽에 범례 자리
+ax.legend(fontsize=12, loc=&#x27;upper right&#x27;)
 ax.grid(True, linestyle=&#x27;:&#x27;, alpha=0.5)
+ax.margins(x=0)        # 6월 안쪽만(끝 눈금 겹침 방지)
+ax.xaxis.set_major_locator(dates.DayLocator(bymonthday=range(1, 30, 4)))
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-86">code Ⅳ-86. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅳ-91">code Ⅳ-91. <button class="copy">복사</button></h2><pre><code>import numpy as np
 from datetime import timedelta
 import matplotlib.pyplot as plt
 import matplotlib.dates as dates
@@ -103,7 +111,7 @@ import matplotlib.ticker as ticker
 dfs = [df_60min, df_10min, df_1min]
 titles = [&#x27;1시간 간격 데이터&#x27;, &#x27;10분 간격 데이터&#x27;, &#x27;1분 간격 데이터&#x27;]
 
-fig, axes = plt.subplots(3, 1, figsize=(16, 16), sharey=True)
+fig, axes = plt.subplots(3, 1, figsize=(7.5, 5.5), sharey=True)
 
 for i, (df, title) in enumerate(zip(dfs, titles)):
     ax = axes[i]
@@ -121,30 +129,31 @@ for i, (df, title) in enumerate(zip(dfs, titles)):
         timedelta(days=0.5)), minor=True)  # 12시간 간격 작은 눈금
 
     ax.tick_params(axis=&quot;x&quot;, direction=&quot;in&quot;, length=8, width=2,
-        color=&quot;turquoise&quot;, which=&#x27;major&#x27;, labelsize=12)
+        color=&quot;turquoise&quot;, which=&#x27;major&#x27;, labelsize=8)
     ax.tick_params(axis=&quot;y&quot;, direction=&quot;in&quot;, length=6, width=2,
-        color=&quot;orange&quot;, which=&#x27;major&#x27;, labelsize=10)
+        color=&quot;orange&quot;, which=&#x27;major&#x27;, labelsize=8)
     ax.tick_params(axis=&quot;x&quot;, direction=&quot;out&quot;, length=2, width=2,
-        color=&quot;turquoise&quot;, which=&#x27;minor&#x27;, labelsize=12)
+        color=&quot;turquoise&quot;, which=&#x27;minor&#x27;, labelsize=8)
     ax.tick_params(axis=&quot;y&quot;, direction=&quot;out&quot;, length=2, width=2,
-        color=&quot;orange&quot;, which=&#x27;minor&#x27;, labelsize=10)
+        color=&quot;orange&quot;, which=&#x27;minor&#x27;, labelsize=8)
 
     ax.grid(axis=&quot;x&quot;, color=&quot;green&quot;, alpha=.3, linewidth=.8, linestyle=&quot;:&quot;)
     ax.grid(axis=&quot;y&quot;, color=&quot;black&quot;, alpha=.3, linewidth=.8, linestyle=&quot;:&quot;)
 
-    ax.set_xlabel(&#x27;날짜 (일)&#x27;, fontsize=14)
+    ax.set_xlabel(&#x27;날짜 (일)&#x27;, fontsize=12)
     if i == 0:
-        ax.set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=14)
-    ax.set_title(title, fontsize=16, fontweight=&#x27;bold&#x27;, y=1.02)
+        ax.set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=12)
+    ax.set_title(title, fontsize=12, fontweight=&#x27;bold&#x27;, y=1.02)
 
 fig.suptitle(&#x27;2020년 6월 인천 해수면 높이 변동 (1시간/10분/1분)&#x27;,
-            fontsize=20, fontweight=&#x27;bold&#x27;, y=0.98)
+            fontsize=12, fontweight=&#x27;bold&#x27;, y=0.98)
 fig.tight_layout(rect=[0, 0, 1, 0.97])
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-87">code Ⅳ-87. <button class="copy">복사</button></h2><pre><code># 6월 7~9일 데이터만
+<h2 id="code-Ⅳ-92">code Ⅳ-92. <button class="copy">복사</button></h2><pre><code># 6월 7~9일 데이터만
 start_date = df_1min[&#x27;dt_YmdHM&#x27;].dt.floor(&#x27;D&#x27;).min().replace(day=7)
 end_date = df_1min[&#x27;dt_YmdHM&#x27;].dt.floor(&#x27;D&#x27;).min().replace(day=10)
-df_1min_selected = df_1min[(df_1min[&#x27;dt_YmdHM&#x27;] &gt;= start_date) &amp; (df_1min[&#x27;dt_YmdHM&#x27;] &lt; end_date)]
+df_1min_selected = df_1min[(df_1min[&#x27;dt_YmdHM&#x27;] &gt;= start_date)
+                           &amp; (df_1min[&#x27;dt_YmdHM&#x27;] &lt; end_date)]
 
 # 하루씩 나누기
 dfs = []
@@ -152,7 +161,8 @@ titles = []
 for day in range(7, 10):
     day_start = start_date.replace(day=day)
     day_end = start_date.replace(day=day+1)
-    dfs.append(df_1min[(df_1min[&#x27;dt_YmdHM&#x27;] &gt;= day_start) &amp; (df_1min[&#x27;dt_YmdHM&#x27;] &lt; day_end)])
+    dfs.append(df_1min[(df_1min[&#x27;dt_YmdHM&#x27;] &gt;= day_start)
+                       &amp; (df_1min[&#x27;dt_YmdHM&#x27;] &lt; day_end)])
     titles.append(f&#x27;2020년 6월 {day}일&#x27;)
 
 import matplotlib.pyplot as plt
@@ -160,7 +170,7 @@ import matplotlib.dates as dates
 import matplotlib.ticker as ticker
 import numpy as np
 
-fig, axes = plt.subplots(3, 1, figsize=(12.0, 9.0), sharey=True)
+fig, axes = plt.subplots(3, 1, figsize=(7.3, 5.5), sharey=True)
 
 for i, (df, title) in enumerate(zip(dfs, titles)):
     ax = axes[i]
@@ -173,15 +183,42 @@ for i, (df, title) in enumerate(zip(dfs, titles)):
     ax.set_xlim(df[&#x27;dt_YmdHM&#x27;].min(), df[&#x27;dt_YmdHM&#x27;].max())
     ax.grid(axis=&quot;x&quot;, color=&quot;green&quot;, alpha=.3, linewidth=.8, linestyle=&quot;:&quot;)
     ax.grid(axis=&quot;y&quot;, color=&quot;black&quot;, alpha=.3, linewidth=.8, linestyle=&quot;:&quot;)
-    ax.set_xlabel(&#x27;시간&#x27;, fontsize=14)
+    ax.set_xlabel(&#x27;시간&#x27;, fontsize=12)
     if i == 0:
-        ax.set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=14)
-    ax.set_title(title, fontsize=16, fontweight=&#x27;bold&#x27;, y=1.02)
+        ax.set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=12)
+    ax.set_title(title, fontsize=12, fontweight=&#x27;bold&#x27;, y=1.02)
 
-fig.suptitle(&#x27;2020년 6월 7~9일 인천 해수면 높이 변동 (1분 간격)&#x27;, fontsize=20, fontweight=&#x27;bold&#x27;, y=0.985)
+fig.suptitle(&#x27;2020년 6월 7~9일 인천 해수면 높이 변동 (1분 간격)&#x27;, fontsize=12,
+             fontweight=&#x27;bold&#x27;, y=0.985)
 fig.tight_layout(rect=[0, 0, 1, 0.97])
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-88">code Ⅳ-88. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅳ-93">code Ⅳ-93. <button class="copy">복사</button></h2><pre><code># 1분 간격 데이터에서 만조 · 간조 찾기
+h1 = df_1min[&#x27;height(cm)&#x27;]
+win = h1.rolling(361, center=True)  # 앞뒤 3시간(361분)
+is_high, is_low = h1 == win.max(), h1 == win.min()
+ext = pd.DataFrame({&#x27;구분&#x27;: np.where(is_high, &#x27;만조&#x27;, &#x27;간조&#x27;),
+                    &#x27;높이(cm)&#x27;: h1})[is_high | is_low]
+# 같은 값이 몇 분 이어지면 첫 시각만 남기기
+gap = ext.index.to_series().diff().dt.total_seconds()  # 초
+ext = ext[~(gap &lt;= 2 * 3600).to_numpy()]  # 2시간 넘게 떨어진 것만
+print(ext.loc[&#x27;2020-06-07&#x27;])
+m = ext.index.to_series().diff().mean().total_seconds() / 60
+print(f&quot;6월 만조 · 간조 {len(ext)}번, &quot;
+      f&quot;평균 간격 {m // 60:.0f}시간 {m % 60:.0f}분&quot;)</code></pre>
+<h2 id="code-Ⅳ-94">code Ⅳ-94. <button class="copy">복사</button></h2><pre><code># 날마다 가장 높은 값 - 가장 낮은 값 = 하루 조차
+day_rng = h1.resample(&#x27;D&#x27;).max() - h1.resample(&#x27;D&#x27;).min()
+fig, ax = plt.subplots(figsize=(8, 2.5))
+ax.bar(day_rng.index.day, day_rng, color=&#x27;royalblue&#x27;)
+ax.set_title(&#x27;2020년 6월 인천의 하루 조차&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
+ax.set_xlabel(&#x27;날짜 (일)&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;조차 (cm)&#x27;, fontsize=12)
+ax.set_xticks(range(1, 31, 2))
+ax.grid(axis=&#x27;y&#x27;, linestyle=&#x27;:&#x27;, alpha=0.5)
+plt.tight_layout()
+plt.show()
+print(f&quot;가장 큰 날: {day_rng.idxmax():%m월 %d일} {day_rng.max()} cm, &quot;
+      f&quot;가장 작은 날: {day_rng.idxmin():%m월 %d일} {day_rng.min()} cm&quot;)</code></pre>
+<h2 id="code-Ⅳ-95">code Ⅳ-95. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -191,20 +228,21 @@ days = []
 date_labels = []
 start_day = df_1min[&#x27;dt_YmdHM&#x27;].dt.floor(&#x27;D&#x27;).min()
 for i in range(30):
-    day_start = start_day + pd.Timedelta(days=i)
-    day_end = day_start + pd.Timedelta(days=1)
-    day_data = df_1min[(df_1min[&#x27;dt_YmdHM&#x27;] &gt;= day_start) &amp; (df_1min[&#x27;dt_YmdHM&#x27;] &lt; day_end)][&#x27;height(cm)&#x27;].values
+    day_start = start_day + pd.Timedelta(i, unit=&#x27;D&#x27;)
+    day_end = day_start + pd.Timedelta(1, unit=&#x27;D&#x27;)
+    day_data = df_1min[(df_1min[&#x27;dt_YmdHM&#x27;] &gt;= day_start)
+                       &amp; (df_1min[&#x27;dt_YmdHM&#x27;] &lt; day_end)][&#x27;height(cm)&#x27;].values
     # 1440개보다 적으면 뒤를 NaN으로 채우기
     if len(day_data) &lt; 1440:
         day_data = np.pad(day_data, (0, 1440 - len(day_data)), constant_values=np.nan)
     days.append(day_data)
-    date_labels.append(day_start.strftime(&#x27;%d&#x27;))  # &#x27;01&#x27;, &#x27;02&#x27;, ...
+    date_labels.append(day_start.strftime(&#x27;%d&#x27;))     # &#x27;01&#x27;, &#x27;02&#x27;, ...
 
-height_matrix = np.array(days)  # 30일 × 1440분
+height_matrix = np.array(days)                       # 30일 × 1440분
 
-plt.figure(figsize=(10, 10))
-xticks = np.arange(0, 1441, 60)
-xticklabels = [f&quot;{h:02d}&quot; for h in range(25)]  # 0~24시
+plt.figure(figsize=(5.5, 5.5))
+xticks = np.arange(0, 1441, 180)
+xticklabels = [f&quot;{h:02d}&quot; for h in range(0, 25, 3)]  # 0~24시, 3시간 간격
 
 sns.heatmap(
     height_matrix, cmap=&#x27;viridis&#x27;, cbar_kws={&#x27;label&#x27;: &#x27;해수면 높이 (cm)&#x27;},
@@ -216,14 +254,15 @@ plt.xlabel(&#x27;시(hour)&#x27;)
 plt.ylabel(&#x27;날짜 (6월)&#x27;)
 plt.title(&#x27;2020년 6월 인천 해수면 높이(1분 간격) 히트맵&#x27;)
 plt.tight_layout()</code></pre>
-<h2 id="code-Ⅳ-89">code Ⅳ-89. <button class="copy">복사</button></h2><pre><code># 2024년 1~12월 60분 간격 데이터를 달마다 내려받기
+<h2 id="code-Ⅳ-96">code Ⅳ-96. <button class="copy">복사</button></h2><pre><code># 2024년 1~12월 60분 간격 데이터를 달마다 내려받기
 year_dir = Path(proj_dir) / &quot;2024&quot;
 for month in range(1, 13):
     yyyymm = f&quot;2024{month:02d}&quot;
     params = urlencode({&quot;obsPostId&quot;: OBS_ID, &quot;date&quot;: yyyymm,
                         &quot;timeInterval&quot;: 60, &quot;obsPostName&quot;: OBS_NAME})
-    du.download(f&quot;{BASE_URL}?{params}&quot;, year_dir / f&quot;[60MinTide]{yyyymm}_{OBS_ID}.txt&quot;)</code></pre>
-<h2 id="code-Ⅳ-90">code Ⅳ-90. <button class="copy">복사</button></h2><pre><code># 12개 파일을 이어 붙이고 시간순 정렬, 결측 보간
+    du.download(f&quot;{BASE_URL}?{params}&quot;,
+                year_dir / f&quot;[60MinTide]{yyyymm}_{OBS_ID}.txt&quot;)</code></pre>
+<h2 id="code-Ⅳ-97">code Ⅳ-97. <button class="copy">복사</button></h2><pre><code># 12개 파일을 이어 붙이고 시간순 정렬, 결측 보간
 fpaths_2024 = du.list_files(year_dir, &quot;txt&quot;, show=False)
 df_year = pd.concat([pd.read_csv(f, skiprows=5, thousands=&#x27;,&#x27;,
                                  names=[&#x27;str_YmdHM&#x27;, &#x27;height(cm)&#x27;],
@@ -238,34 +277,35 @@ df_year[&#x27;height(cm)&#x27;] = h.interpolate().bfill().ffill()
 h = df_year[&#x27;height(cm)&#x27;]
 print(f&quot;파일 {len(fpaths_2024)}개, 데이터 {len(h):,}개, 결측값 {n_missing}개&quot;)
 print(f&quot;기간: {h.index[0]} ~ {h.index[-1]}&quot;)
-print(f&quot;평균 {h.mean():.1f}cm, 최고 {h.max():.0f}cm({h.idxmax():%m월 %d일 %H시}), &quot;
-      f&quot;최저 {h.min():.0f}cm({h.idxmin():%m월 %d일 %H시})&quot;)</code></pre>
-<h2 id="code-Ⅳ-91">code Ⅳ-91. <button class="copy">복사</button></h2><pre><code>import matplotlib.dates as dates
+print(f&quot;평균 {h.mean():.1f} cm, 최고 {h.max():.0f} cm({h.idxmax():%m월 %d일 %H시}), &quot;
+      f&quot;최저 {h.min():.0f} cm({h.idxmin():%m월 %d일 %H시})&quot;)</code></pre>
+<h2 id="code-Ⅳ-98">code Ⅳ-98. <button class="copy">복사</button></h2><pre><code>import matplotlib.dates as dates
 
-fig, ax = plt.subplots(figsize=(15, 5))
+fig, ax = plt.subplots(figsize=(7.5, 2.5))
 ax.plot(df_year.index, df_year[&#x27;height(cm)&#x27;], color=&#x27;royalblue&#x27;, linewidth=0.5)
 ax.xaxis.set_major_locator(dates.MonthLocator())
 ax.xaxis.set_major_formatter(dates.DateFormatter(&#x27;%m월&#x27;))
 ax.set_xlim(df_year.index[0], df_year.index[-1])
-ax.set_title(&#x27;2024년 인천 해수면 높이 변동(1시간 간격)&#x27;, fontsize=18, fontweight=&#x27;bold&#x27;)
-ax.set_xlabel(&#x27;월&#x27;, fontsize=14)
-ax.set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=14)
+ax.set_title(&#x27;2024년 인천 해수면 높이 변동(1시간 간격)&#x27;, fontsize=12,
+             fontweight=&#x27;bold&#x27;)
+ax.set_xlabel(&#x27;월&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=12)
 ax.grid(True, linestyle=&#x27;:&#x27;, alpha=0.5)
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-92">code Ⅳ-92. <button class="copy">복사</button></h2><pre><code># 월별 평균과 표준편차
+<h2 id="code-Ⅳ-99">code Ⅳ-99. <button class="copy">복사</button></h2><pre><code># 월별 평균과 표준편차
 monthly = df_year.groupby(df_year.index.month)[&#x27;height(cm)&#x27;].agg([&#x27;mean&#x27;, &#x27;std&#x27;])
 
-fig, axes = plt.subplots(1, 2, figsize=(15, 5))
+fig, axes = plt.subplots(1, 2, figsize=(7.5, 2.5))
 axes[0].plot(monthly.index, monthly[&#x27;mean&#x27;], marker=&#x27;o&#x27;, color=&#x27;navy&#x27;, linewidth=2)
-axes[0].set_title(&#x27;월별 평균 해수면 높이&#x27;, fontsize=16, fontweight=&#x27;bold&#x27;)
-axes[0].set_ylabel(&#x27;평균 높이 (cm)&#x27;, fontsize=13)
+axes[0].set_title(&#x27;월별 평균 해수면 높이&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
+axes[0].set_ylabel(&#x27;평균 높이 (cm)&#x27;, fontsize=12)
 axes[1].plot(monthly.index, monthly[&#x27;std&#x27;], marker=&#x27;o&#x27;, color=&#x27;seagreen&#x27;, linewidth=2)
-axes[1].set_title(&#x27;월별 해수면 높이의 표준편차&#x27;, fontsize=16, fontweight=&#x27;bold&#x27;)
-axes[1].set_ylabel(&#x27;표준편차 (cm)&#x27;, fontsize=13)
+axes[1].set_title(&#x27;월별 해수면 높이의 표준편차&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
+axes[1].set_ylabel(&#x27;표준편차 (cm)&#x27;, fontsize=12)
 for ax in axes:
     ax.set_xticks(range(1, 13))
-    ax.set_xlabel(&#x27;월&#x27;, fontsize=13)
+    ax.set_xlabel(&#x27;월&#x27;, fontsize=12)
     ax.grid(True, linestyle=&#x27;:&#x27;, alpha=0.5)
 plt.tight_layout()
 plt.show()
@@ -273,60 +313,63 @@ plt.show()
 monthly.columns = [&#x27;평균(cm)&#x27;, &#x27;표준편차(cm)&#x27;]
 monthly.index.name = &#x27;월&#x27;
 print(monthly.round(1).T.to_string())</code></pre>
-<h2 id="code-Ⅳ-93">code Ⅳ-93. <button class="copy">복사</button></h2><pre><code>t_demo = np.arange(0, 24 * 30, 0.1)  # 30일, 0.1시간 간격
+<h2 id="code-Ⅳ-100">code Ⅳ-100. <button class="copy">복사</button></h2><pre><code>t_demo = np.arange(0, 24 * 30, 0.1)  # 30일, 0.1시간 간격
 m2 = 275 * np.cos(2 * np.pi * t_demo / 12.4206)
 s2 = 115 * np.cos(2 * np.pi * t_demo / 12.0)
 
 waves = [m2, s2, m2 + s2]
 colors = [&#x27;royalblue&#x27;, &#x27;darkorange&#x27;, &#x27;seagreen&#x27;]
-titles = [&#x27;달이 만드는 M2(주기 12.42시간, 진폭 275cm)&#x27;,
-          &#x27;태양이 만드는 S2(주기 12.00시간, 진폭 115cm)&#x27;,
+titles = [&#x27;달이 만드는 M2(주기 12.42시간, 진폭 275 cm)&#x27;,
+          &#x27;태양이 만드는 S2(주기 12.00시간, 진폭 115 cm)&#x27;,
           &#x27;M2 + S2: 약 14.77일마다 커졌다 작아지는 대조와 소조&#x27;]
 
-fig, axes = plt.subplots(3, 1, figsize=(15, 9), sharex=True, sharey=True)
+fig, axes = plt.subplots(3, 1, figsize=(7.5, 4.5), sharex=True, sharey=True)
 for ax, wave, color, title in zip(axes, waves, colors, titles):
     ax.plot(t_demo / 24, wave, color=color, linewidth=0.8)
     ax.axhline(0, color=&#x27;gray&#x27;, linewidth=0.8)
-    ax.set_title(title, fontsize=14, fontweight=&#x27;bold&#x27;)
+    ax.set_title(title, fontsize=12, fontweight=&#x27;bold&#x27;)
     ax.set_ylabel(&#x27;높이 (cm)&#x27;, fontsize=12)
     ax.grid(True, linestyle=&#x27;:&#x27;, alpha=0.5)
 axes[2].set_xlabel(&#x27;시간 (일)&#x27;, fontsize=12)
 axes[2].set_xticks(range(0, 31, 5))
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-94">code Ⅳ-94. <button class="copy">복사</button></h2><pre><code>y = df_year[&#x27;height(cm)&#x27;].to_numpy()
-y_dev = y - y.mean()  # 평균 해수면으로부터의 높이
+<h2 id="code-Ⅳ-101">code Ⅳ-101. <button class="copy">복사</button></h2><pre><code>y = df_year[&#x27;height(cm)&#x27;].to_numpy()
+y_dev = y - y.mean()                        # 평균 해수면으로부터의 높이
 
 amp_fft = 2 * np.abs(np.fft.rfft(y_dev)) / len(y_dev)
-freq = np.fft.rfftfreq(len(y_dev), d=1.0)  # 1시간 간격
+freq = np.fft.rfftfreq(len(y_dev), d=1.0)   # 1시간 간격
 period = np.divide(1, freq, out=np.full_like(freq, np.inf), where=freq &gt; 0)
 
-fig, ax = plt.subplots(figsize=(15, 5))
+fig, ax = plt.subplots(figsize=(7.5, 2.5))
 ax.plot(period, amp_fft, color=&#x27;steelblue&#x27;, linewidth=1)
 view = (period &gt;= 5) &amp; (period &lt;= 30)
 ax.set_xlim(5, 30)
 ax.set_ylim(0, amp_fft[view].max() * 1.35)
 
-# 주요 분조 위치(이름, 주기, 글자 높이 비율)
-marks = [(&#x27;M2&#x27;, 12.4206, 1.28), (&#x27;S2&#x27;, 12.0000, 1.10), (&#x27;N2&#x27;, 12.6583, 0.62),
-         (&#x27;K1&#x27;, 23.9345, 0.30), (&#x27;O1&#x27;, 25.8193, 0.22), (&#x27;M4&#x27;, 6.2103, 0.12)]
-for name, T, y_rel in marks:
+# 주요 분조 위치(이름, 주기, 글자 높이 비율, 글자 놓을 쪽)
+marks = [(&#x27;M2&#x27;, 12.4206, 1.28, &#x27;left&#x27;), (&#x27;S2&#x27;, 12.0000, 1.10, &#x27;right&#x27;),
+         (&#x27;N2&#x27;, 12.6583, 0.62, &#x27;left&#x27;), (&#x27;K1&#x27;, 23.9345, 0.40, &#x27;right&#x27;),
+         (&#x27;O1&#x27;, 25.8193, 0.40, &#x27;left&#x27;), (&#x27;M4&#x27;, 6.2103, 0.40, &#x27;left&#x27;)]
+for name, T, y_rel, side in marks:
     ax.axvline(T, color=&#x27;crimson&#x27;, linestyle=&#x27;--&#x27;, alpha=0.4, linewidth=1)
-    ax.text(T, amp_fft[view].max() * y_rel, f&#x27;{name}\n{T:.2f}h&#x27;, ha=&#x27;center&#x27;,
+    dx = 0.15 if side == &#x27;left&#x27; else -0.15  # 선 옆으로 조금 비킴
+    ax.text(T + dx, amp_fft[view].max() * y_rel, f&#x27;{name}\n{T:.2f}h&#x27;, ha=side,
             va=&#x27;top&#x27;, fontsize=10, fontweight=&#x27;bold&#x27;, color=&#x27;crimson&#x27;)
 
-ax.set_title(&#x27;2024년 인천 조위에 들어 있는 주기 성분&#x27;, fontsize=17, fontweight=&#x27;bold&#x27;)
-ax.set_xlabel(&#x27;주기 (시간)&#x27;, fontsize=13)
-ax.set_ylabel(&#x27;진폭 (cm)&#x27;, fontsize=13)
+ax.set_title(&#x27;2024년 인천 조위에 들어 있는 주기 성분&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
+ax.set_xlabel(&#x27;주기 (시간)&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;진폭 (cm)&#x27;, fontsize=12)
 ax.grid(True, linestyle=&#x27;:&#x27;, alpha=0.5)
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-95">code Ⅳ-95. <button class="copy">복사</button></h2><pre><code># 분석할 분조: 이름과 주기(시간), 기원
+<h2 id="code-Ⅳ-102">code Ⅳ-102. <button class="copy">복사</button></h2><pre><code># 분석할 분조: 이름과 주기(시간), 기원
 PERIODS = {&#x27;M2&#x27;: 12.4206012, &#x27;S2&#x27;: 12.0000000, &#x27;N2&#x27;: 12.6583475, &#x27;K2&#x27;: 11.9672348,
            &#x27;K1&#x27;: 23.9344696, &#x27;O1&#x27;: 25.8193417, &#x27;P1&#x27;: 24.0658902, &#x27;Q1&#x27;: 26.8683567,
            &#x27;M4&#x27;: 6.2103006, &#x27;MS4&#x27;: 6.1032725}
 ORIGIN = {&#x27;M2&#x27;: &#x27;달&#x27;, &#x27;S2&#x27;: &#x27;태양&#x27;, &#x27;N2&#x27;: &#x27;달&#x27;, &#x27;K2&#x27;: &#x27;달+태양&#x27;, &#x27;K1&#x27;: &#x27;달+태양&#x27;,
-          &#x27;O1&#x27;: &#x27;달&#x27;, &#x27;P1&#x27;: &#x27;태양&#x27;, &#x27;Q1&#x27;: &#x27;달&#x27;, &#x27;M4&#x27;: &#x27;달(천해)&#x27;, &#x27;MS4&#x27;: &#x27;달+태양(천해)&#x27;}
+          &#x27;O1&#x27;: &#x27;달&#x27;, &#x27;P1&#x27;: &#x27;태양&#x27;, &#x27;Q1&#x27;: &#x27;달&#x27;, &#x27;M4&#x27;: &#x27;달(천해)&#x27;,
+          &#x27;MS4&#x27;: &#x27;달+태양(천해)&#x27;}
 
 def design_matrix(t, periods):
     &quot;&quot;&quot;열이 [1, cos(w1 t), sin(w1 t), cos(w2 t), sin(w2 t), ...]인 설계행렬&quot;&quot;&quot;
@@ -348,23 +391,24 @@ for i, (name, T) in enumerate(PERIODS.items()):
                  &#x27;위상(°)&#x27;: round(float(np.degrees(np.arctan2(b, a)) % 360), 1)})
 tide_table = (pd.DataFrame(rows).sort_values(&#x27;진폭(cm)&#x27;, ascending=False)
               .reset_index(drop=True))
-print(f&quot;평균 해수면 Z0 = {coef[0]:.1f}cm&quot;)
+print(f&quot;평균 해수면 Z0 = {coef[0]:.1f} cm&quot;)
 print(tide_table.to_string(index=False))
 
 palette = {&#x27;달&#x27;: &#x27;royalblue&#x27;, &#x27;태양&#x27;: &#x27;darkorange&#x27;, &#x27;달+태양&#x27;: &#x27;mediumpurple&#x27;,
            &#x27;달(천해)&#x27;: &#x27;lightsteelblue&#x27;, &#x27;달+태양(천해)&#x27;: &#x27;plum&#x27;}
-fig, ax = plt.subplots(figsize=(11, 5))
+fig, ax = plt.subplots(figsize=(8.8, 4))
 ax.bar(tide_table[&#x27;분조&#x27;], tide_table[&#x27;진폭(cm)&#x27;],
        color=[palette[o] for o in tide_table[&#x27;기원&#x27;]], edgecolor=&#x27;black&#x27;)
 for x_i, v in enumerate(tide_table[&#x27;진폭(cm)&#x27;]):
     ax.text(x_i, v + 5, f&#x27;{v:.0f}&#x27;, ha=&#x27;center&#x27;, fontsize=10)
-ax.set_title(&#x27;분조별 진폭(파랑: 달, 주황: 태양, 보라: 달+태양)&#x27;, fontsize=15, fontweight=&#x27;bold&#x27;)
+ax.set_title(&#x27;분조별 진폭(파랑: 달, 주황: 태양, 보라: 달+태양)&#x27;, fontsize=12,
+             fontweight=&#x27;bold&#x27;)
 ax.set_xlabel(&#x27;분조&#x27;, fontsize=12)
 ax.set_ylabel(&#x27;진폭 (cm)&#x27;, fontsize=12)
 ax.grid(axis=&#x27;y&#x27;, linestyle=&#x27;:&#x27;, alpha=0.5)
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-96">code Ⅳ-96. <button class="copy">복사</button></h2><pre><code>def synth(names):
+<h2 id="code-Ⅳ-103">code Ⅳ-103. <button class="copy">복사</button></h2><pre><code>def synth(names):
     &quot;&quot;&quot;고른 분조만 더해 되살린 파형&quot;&quot;&quot;
     out = np.zeros_like(t)
     for i, (name, T) in enumerate(PERIODS.items()):
@@ -379,15 +423,15 @@ sel = (df_year.index &gt;= &#x27;2024-03-01&#x27;) &amp; (df_year.index &lt; &#x
 
 waves = [moon, sun, moon + sun]
 colors = [&#x27;royalblue&#x27;, &#x27;darkorange&#x27;, &#x27;seagreen&#x27;]
-titles = [f&#x27;달이 만드는 조석(M2+N2+O1+Q1), 표준편차 {moon.std():.0f}cm&#x27;,
-          f&#x27;태양이 만드는 조석(S2+P1), 표준편차 {sun.std():.0f}cm&#x27;,
+titles = [f&#x27;달이 만드는 조석(M2+N2+O1+Q1), 표준편차 {moon.std():.0f} cm&#x27;,
+          f&#x27;태양이 만드는 조석(S2+P1), 표준편차 {sun.std():.0f} cm&#x27;,
           &#x27;달 + 태양: 보름 주기의 대조와 소조&#x27;]
 
-fig, axes = plt.subplots(3, 1, figsize=(15, 9), sharex=True, sharey=True)
+fig, axes = plt.subplots(3, 1, figsize=(7.5, 4.5), sharex=True, sharey=True)
 for ax, wave, color, title in zip(axes, waves, colors, titles):
     ax.plot(df_year.index[sel], wave[sel], color=color)
     ax.axhline(0, color=&#x27;gray&#x27;, linewidth=0.8)
-    ax.set_title(title, fontsize=14, fontweight=&#x27;bold&#x27;)
+    ax.set_title(title, fontsize=12, fontweight=&#x27;bold&#x27;)
     ax.set_ylabel(&#x27;높이 (cm)&#x27;, fontsize=12)
     ax.grid(True, linestyle=&#x27;:&#x27;, alpha=0.5)
     ax.xaxis.set_major_locator(dates.DayLocator(interval=5))
@@ -396,20 +440,25 @@ axes[2].set_xlabel(&#x27;날짜(2024년 3월)&#x27;, fontsize=12)
 plt.tight_layout()
 plt.show()
 
-print(f&quot;달 성분 표준편차 {moon.std():.1f}cm, 태양 성분 표준편차 {sun.std():.1f}cm, &quot;
+print(f&quot;달 성분 표준편차 {moon.std():.1f} cm, 태양 성분 표준편차 {sun.std():.1f} cm, &quot;
       f&quot;비 {moon.std() / sun.std():.1f}&quot;)</code></pre>
-<h2 id="code-Ⅳ-97">code Ⅳ-97. <button class="copy">복사</button></h2><pre><code>fit = A @ coef   # 분조 10개로 되살린 조위
-resid = y - fit  # 잔차
+<h2 id="code-Ⅳ-104">code Ⅳ-104. <button class="copy">복사</button></h2><pre><code>fit = A @ coef              # 분조 10개로 되살린 조위
+resid = y - fit             # 잔차
 
-fig, axes = plt.subplots(2, 1, figsize=(15, 8), sharex=True)
-axes[0].plot(df_year.index[sel], y[sel], color=&#x27;lightgray&#x27;, linewidth=3.5, label=&#x27;실제 데이터&#x27;)
-axes[0].plot(df_year.index[sel], fit[sel], color=&#x27;crimson&#x27;, linewidth=1, label=&#x27;분조 10개로 재구성&#x27;)
-axes[0].set_title(&#x27;실제 데이터와 조화분석 재구성(2024년 3월)&#x27;, fontsize=16, fontweight=&#x27;bold&#x27;)
+fig, axes = plt.subplots(2, 1, figsize=(7.5, 4), sharex=True)
+axes[0].plot(df_year.index[sel], y[sel], color=&#x27;lightgray&#x27;, linewidth=3.5,
+             label=&#x27;실제 데이터&#x27;)
+axes[0].plot(df_year.index[sel], fit[sel], color=&#x27;crimson&#x27;, linewidth=1,
+             label=&#x27;분조 10개로 재구성&#x27;)
+axes[0].set_title(&#x27;실제 데이터와 조화분석 재구성(2024년 3월)&#x27;, fontsize=12,
+                  fontweight=&#x27;bold&#x27;)
 axes[0].set_ylabel(&#x27;해수면 높이 (cm)&#x27;, fontsize=12)
-axes[0].legend(fontsize=11)
+axes[0].set_ylim(top=1350)  # 위쪽에 범례 자리
+axes[0].legend(fontsize=11, loc=&#x27;upper left&#x27;, ncol=2)
 axes[1].plot(df_year.index[sel], resid[sel], color=&#x27;gray&#x27;, linewidth=0.9)
 axes[1].axhline(0, color=&#x27;black&#x27;, linewidth=0.8)
-axes[1].set_title(f&#x27;잔차(표준편차 {resid.std():.1f}cm)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+axes[1].set_title(f&#x27;잔차(표준편차 {resid.std():.1f} cm)&#x27;, fontsize=12,
+                  fontweight=&#x27;bold&#x27;)
 axes[1].set_ylabel(&#x27;잔차 (cm)&#x27;, fontsize=12)
 axes[1].set_xlabel(&#x27;날짜(2024년 3월)&#x27;, fontsize=12)
 for ax in axes:
@@ -419,8 +468,9 @@ for ax in axes:
 plt.tight_layout()
 plt.show()
 
-print(f&quot;설명한 비율 {(1 - resid.var() / y.var()) * 100:.2f}%, 잔차 표준편차 {resid.std():.1f}cm&quot;)</code></pre>
-<h2 id="code-Ⅳ-98">code Ⅳ-98. <button class="copy">복사</button></h2><pre><code># Sa(1년) · Ssa(반년)를 더한 12개 분조로 다시 분석
+print(f&quot;설명한 비율 {(1 - resid.var() / y.var()) * 100:.2f}%, &quot;
+      f&quot;잔차 표준편차 {resid.std():.1f} cm&quot;)</code></pre>
+<h2 id="code-Ⅳ-105">code Ⅳ-105. <button class="copy">복사</button></h2><pre><code># Sa(1년) · Ssa(반년)를 더한 12개 분조로 다시 분석
 PERIODS_SA = {**PERIODS, &#x27;Sa&#x27;: 8766.15265, &#x27;Ssa&#x27;: 4383.07633}
 A2 = design_matrix(t, PERIODS_SA.values())
 coef2, *_ = np.linalg.lstsq(A2, y, rcond=None)
@@ -431,18 +481,19 @@ r_after = pd.Series(resid2, index=df_year.index).groupby(df_year.index.month).me
 print(&quot;분조 10개 잔차의 월평균(cm):&quot;, r_before.round(1).tolist())
 for i, name in enumerate(PERIODS_SA):
     if name in (&#x27;Sa&#x27;, &#x27;Ssa&#x27;):
-        print(f&quot;{name} 진폭: {np.hypot(coef2[1 + 2 * i], coef2[2 + 2 * i]):.1f}cm&quot;)
+        print(f&quot;{name} 진폭: {np.hypot(coef2[1 + 2 * i], coef2[2 + 2 * i]):.1f} cm&quot;)
 for n, r in [(10, resid), (12, resid2)]:
-    print(f&quot;분조 {n}개: 잔차 표준편차 {r.std():.1f}cm, &quot;
+    print(f&quot;분조 {n}개: 잔차 표준편차 {r.std():.1f} cm, &quot;
           f&quot;설명한 비율 {(1 - r.var() / y.var()) * 100:.2f}%&quot;)
 
 x = np.arange(1, 13)
-fig, ax = plt.subplots(figsize=(11, 5))
+fig, ax = plt.subplots(figsize=(7.5, 3.4))
 ax.bar(x - 0.2, r_before, 0.4, color=&#x27;tomato&#x27;, edgecolor=&#x27;black&#x27;, label=&#x27;분조 10개&#x27;)
 ax.bar(x + 0.2, r_after, 0.4, color=&#x27;seagreen&#x27;, edgecolor=&#x27;black&#x27;,
        label=&#x27;분조 12개(Sa · Ssa 추가)&#x27;)
 ax.axhline(0, color=&#x27;black&#x27;, linewidth=0.8)
-ax.set_title(&#x27;연주기 분조를 넣기 전과 후의 월별 잔차 평균&#x27;, fontsize=15, fontweight=&#x27;bold&#x27;)
+ax.set_title(&#x27;연주기 분조를 넣기 전과 후의 월별 잔차 평균&#x27;, fontsize=12,
+             fontweight=&#x27;bold&#x27;)
 ax.set_xlabel(&#x27;월&#x27;, fontsize=12)
 ax.set_ylabel(&#x27;잔차 평균 (cm)&#x27;, fontsize=12)
 ax.set_xticks(range(1, 13))

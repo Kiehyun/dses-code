@@ -11,10 +11,10 @@ YEARS = 10
 PER_YEAR = 12                                  # 한 달에 한 번 관측
 time = np.arange(YEARS * PER_YEAR) / PER_YEAR  # 단위: 년
 
-trend = 2.0 * time                         # 해마다 2씩 증가
-seasonal = 5.0 * np.sin(2 * np.pi * time)  # 1년 주기, 진폭 5
-noise = rng.normal(0, 1.0, time.size)      # 잡음
-series = 350 + trend + seasonal + noise    # 셋을 겹친 관측값
+trend = 2.0 * time                             # 해마다 2씩 증가
+seasonal = 5.0 * np.sin(2 * np.pi * time)      # 1년 주기, 진폭 5
+noise = rng.normal(0, 1.0, time.size)          # 잡음
+series = 350 + trend + seasonal + noise        # 셋을 겹친 관측값
 
 print(f"데이터 길이 : {series.size}개 ({YEARS}년 치, 월 1회)")
 print(f"값의 범위 : {series.min():.1f} ~ {series.max():.1f}")
@@ -61,22 +61,44 @@ detrended = series - trend_estimated          # 추세를 뺀 나머지
 
 print(f"원시 데이터 표준편차 : {series.std():.2f}")
 print(f"추세 제거 후 표준편차: {detrended.std():.2f}")
-print(f"넣어 둔 계절 진폭    : 5.0  ->  추정 진폭 약 {detrended.std()*np.sqrt(2):.2f}")
+print(f"넣어 둔 계절 진폭    : 5.0  ->  "
+      f"추정 진폭 약 {detrended.std()*np.sqrt(2):.2f}")
 
 # %% code Ⅱ-19.
-values = detrended - detrended.mean()  # 평균도 0으로 맞춘다
-n = values.size
-dt = 1 / PER_YEAR                      # 표본 간격(년)
+lags = np.arange(0, 37)                        # 지연 0~36개월
+x = detrended - detrended.mean()
+acf = np.array([np.sum(x[:x.size - k] * x[k:]) for k in lags])
+acf = acf / acf[0]                             # 지연 0에서 1이 되게
 
-spectrum = np.fft.rfft(values)     # 실수 데이터용 푸리에 변환
-freqs = np.fft.rfftfreq(n, d=dt)   # 진동수 (1/년)
-power = np.abs(spectrum) ** 2 / n  # 진동수별 세기
+best = lags[6:][np.argmax(acf[6:])]            # 6개월 이상에서 최대
+print(f"지연  6개월 자기상관: {acf[6]:.2f}")
+print(f"지연 12개월 자기상관: {acf[12]:.2f}")
+print(f"자기상관이 가장 큰 지연: {best}개월")
+
+fig, ax = plt.subplots(figsize=(8, 3.4))
+ax.bar(lags, acf, width=0.6, color="steelblue")
+ax.axhline(0, color="k", lw=0.8)
+ax.set_xticks(range(0, 37, 6))
+ax.set_xlabel("지연 (개월)")
+ax.set_ylabel("자기상관")
+ax.set_title("추세를 뺀 데이터의 자기상관")
+ax.grid(alpha=0.3)
+plt.show()
+
+# %% code Ⅱ-20.
+values = detrended - detrended.mean()             # 평균도 0으로 맞춘다
+n = values.size
+dt = 1 / PER_YEAR                                 # 표본 간격(년)
+
+spectrum = np.fft.rfft(values)                    # 실수 데이터용 푸리에 변환
+freqs = np.fft.rfftfreq(n, d=dt)                  # 진동수 (1/년)
+power = np.abs(spectrum) ** 2 / n                 # 진동수별 세기
 
 peak = np.argmax(power[1:]) + 1                   # 0번(평균) 제외하고 최대
 print(f"가장 강한 진동수 : {freqs[peak]:.3f}회/년")
 print(f"그에 해당하는 주기: {1/freqs[peak]:.2f} 년")
 
-# %% code Ⅱ-20.
+# %% code Ⅱ-21.
 fig, ax = plt.subplots(figsize=(8.5, 4))
 ax.plot(freqs[1:], power[1:], color="steelblue")
 ax.axvline(1.0, color="red", ls="--", lw=1, label="1년 주기(넣어 둔 값)")
@@ -89,10 +111,11 @@ ax.grid(alpha=0.3)
 du.save_figure(fig, os.path.join(proj_dir, "periodogram"))
 plt.show()
 
-# %% code Ⅱ-21.
+# %% code Ⅱ-22.
 nyquist = 1 / (2 * dt)
 print(f"표본 간격 : {dt*12:.0f}개월")
-print(f"나이키스트 진동수 : {nyquist:.1f}회/년  (최소 {1/nyquist*12:.0f}개월 주기까지)")
+print(f"나이키스트 진동수 : {nyquist:.1f}회/년  "
+      f"(최소 {1/nyquist*12:.0f}개월 주기까지)")
 
 # 되말림 확인
 alias_freq = abs(8 - round(8 / (2*nyquist)) * 2 * nyquist)

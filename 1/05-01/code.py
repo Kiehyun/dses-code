@@ -8,7 +8,8 @@ from pathlib import Path
 fname = "List_of_Volcanoes_of_the_World_for_VAAC_Use.xls"
 fid = "17wbUIiJCxRz3XIgz6ZUM_1o4D2jOSA5P"
 
-du.download(f"https://docs.google.com/uc?export=download&id={fid}", Path(proj_dir) / fname)
+du.download(f"https://docs.google.com/uc?export=download&id={fid}",
+            Path(proj_dir) / fname)
 
 # %% code Ⅴ-2.
 fpaths = du.list_files(proj_dir, "xls")
@@ -72,8 +73,8 @@ plt.scatter(df_vol['Longitude'], df_vol['Latitude'],
             edgecolors='darkred', linewidth=0.3)
 
 # 축 범위 · 기준선
-plt.xlim(-180, 180)  # 경도(°)
-plt.ylim(-90, 90)    # 위도(°)
+plt.xlim(-180, 180)                                    # 경도(°)
+plt.ylim(-90, 90)                                      # 위도(°)
 plt.xlabel('경도', fontsize=12)
 plt.ylabel('위도', fontsize=12)
 plt.title('전 세계 화산 분포', fontsize=16, fontweight='bold')
@@ -93,7 +94,7 @@ import numpy as np
 
 print(f"총 화산 개수: {len(df_vol)}")
 
-plt.figure(figsize=(12.0, 8.0))
+plt.figure(figsize=(7.5, 5))
 
 # 원통 도법(cyl) 세계 지도
 m = Basemap(projection='cyl', resolution='c',
@@ -103,13 +104,13 @@ m = Basemap(projection='cyl', resolution='c',
 # 지도 기본 요소 그리기
 m.drawcoastlines(linewidth=0.5)
 m.drawcountries(linewidth=0.5)
-m.drawmapboundary(fill_color='lightblue')  # 바다 색
+m.drawmapboundary(fill_color='lightblue')   # 바다 색
 m.fillcontinents(color='lightgray', lake_color='lightblue')
 
 # 30° 간격, 왼쪽 눈금
-m.drawparallels(np.arange(-90, 91, 30), labels=[1,0,0,0], fontsize=8)
+m.drawparallels(np.arange(-90, 91, 30), labels=[1, 0, 0, 0], fontsize=8)
 # 60° 간격, 아래 눈금
-m.drawmeridians(np.arange(-180, 181, 60), labels=[0,0,0,1], fontsize=8)
+m.drawmeridians(np.arange(-180, 181, 60), labels=[0, 0, 0, 1], fontsize=8)
 
 # 경위도 → 지도 좌표
 x, y = m(df_vol['Longitude'].values, df_vol['Latitude'].values)
@@ -117,7 +118,7 @@ x, y = m(df_vol['Longitude'].values, df_vol['Latitude'].values)
 m.scatter(x, y, c='red', s=20, alpha=0.7, marker='^', 
             edgecolors='darkred', linewidth=0.5, label='화산')
 
-plt.title('전 세계 화산 분포도', fontsize=16, fontweight='bold')
+plt.title('전 세계 화산 분포도', fontsize=12, fontweight='bold')
 plt.legend(loc='lower left')
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "05_01_Plotting_ring_of_fire_02"))
@@ -128,9 +129,9 @@ import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
-plt.figure(figsize=(12.0, 6.4))
-ax = plt.axes(projection=ccrs.PlateCarree())  # 정거 원통 도법
-ax.set_global()                               # 지구 전체
+plt.figure(figsize=(7.5, 4))
+ax = plt.axes(projection=ccrs.PlateCarree())             # 정거 원통 도법
+ax.set_global()                                          # 지구 전체
 ax.coastlines()
 ax.add_feature(cfeature.LAND, facecolor='lightgray')
 ax.add_feature(cfeature.OCEAN, facecolor='lightblue')
@@ -139,7 +140,7 @@ plt.scatter(df_vol['Longitude'], df_vol['Latitude'],
             c='red', s=15, alpha=0.6, marker='^', 
             edgecolors='darkred', linewidth=0.3, 
             transform=ccrs.PlateCarree(), label='화산')  # 데이터 좌표: 경위도
-plt.title('전 세계 화산 분포 (Cartopy)', fontsize=16, fontweight='bold')
+plt.title('전 세계 화산 분포 (Cartopy)', fontsize=12, fontweight='bold')
 plt.legend(loc='lower left')
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "05_01_Plotting_ring_of_fire_03"))
 plt.show()
@@ -159,7 +160,8 @@ for idx, row in df_vol.iterrows():
     # 위경도가 없는 화산은 건너뜀
     if pd.isna(lat) or pd.isna(lon):
         continue
-    folium.Marker([lat, lon], popup=name, icon=folium.Icon(color='red', icon='fire')).add_to(marker_cluster)
+    folium.Marker([lat, lon], popup=name,
+                  icon=folium.Icon(color='red', icon='fire')).add_to(marker_cluster)
 m.save('world_volcanoes_folium.html')
 display(m)
 
@@ -201,7 +203,7 @@ fig.update_layout(
             oceancolor='rgb(230, 245, 255)',
             projection_type='natural earth'  # 지도 도법
         ),
-        width=800,  # 그림 크기(픽셀)
+        width=800,                           # 그림 크기(화소)
         height=450
     )
 

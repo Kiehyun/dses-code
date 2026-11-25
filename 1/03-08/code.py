@@ -1,31 +1,37 @@
 # 지구과학 데이터 사이언스 1 | III-08. 색등급도 그리기
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅲ-105.
+# %% code Ⅲ-104.
 from pathlib import Path
 
 # (HLA 데이터셋 이름, 파일 이름, 구글 드라이브 사본 ID)
 files = [
-('hst_11233_06_wfpc2_f814w_f450w_wf', 'hst_11233_06_wfpc2_multiwave_wf_daophot_trm.cat', '1HX3_8X4vygQG_bj9107m9DNhIBl8BMc3'),
-('hst_11233_06_wfpc2_f450w_wf', 'hst_11233_06_wfpc2_f450w_wf_daophot_trm.cat', '1plnoVATBy9lXG5Yac69ofDl4kiLTCKuv'),
-('hst_11233_06_wfpc2_f814w_wf', 'hst_11233_06_wfpc2_f814w_wf_daophot_trm.cat', '1Yhe-LMiYMJpuGnAv7G43jevDZCoeml7P')
+('hst_11233_06_wfpc2_f814w_f450w_wf',
+ 'hst_11233_06_wfpc2_multiwave_wf_daophot_trm.cat',
+ '1HX3_8X4vygQG_bj9107m9DNhIBl8BMc3'),
+('hst_11233_06_wfpc2_f450w_wf', 'hst_11233_06_wfpc2_f450w_wf_daophot_trm.cat',
+ '1plnoVATBy9lXG5Yac69ofDl4kiLTCKuv'),
+('hst_11233_06_wfpc2_f814w_wf', 'hst_11233_06_wfpc2_f814w_wf_daophot_trm.cat',
+ '1Yhe-LMiYMJpuGnAv7G43jevDZCoeml7P')
 ]
 
 for dataset, fname, fid in files:
-    url = f"https://hla.stsci.edu/cgi-bin/getdata.cgi?dataset={dataset}&filename={fname}"
-    try:  # 허블 레거시 아카이브에서 직접 받기
+    url = ("https://hla.stsci.edu/cgi-bin/getdata.cgi"
+           f"?dataset={dataset}&filename={fname}")
+    try:               # 허블 레거시 아카이브에서 직접 받기
         du.download(url, Path(proj_dir) / fname)
     except Exception:  # 실패하면 구글 드라이브 사본
-        du.download(f"https://docs.google.com/uc?export=download&id={fid}", Path(proj_dir) / fname)
+        du.download(f"https://docs.google.com/uc?export=download&id={fid}",
+                    Path(proj_dir) / fname)
 
 # 이름순: [0] f450w, [1] f814w, [2] multiwave
 fpaths = sorted(Path(proj_dir).glob('*.cat'))
 
-# %% code Ⅲ-106.
+# %% code Ⅲ-105.
 # 파일 앞 40줄 출력(공통 함수, 인코딩 자동 판별)
 head = du.preview_text(fpaths[2], n=40)  # 출력한 줄 목록은 head에 담아 둠
 
-# %% code Ⅲ-107.
+# %% code Ⅲ-106.
 import numpy as np
 
 # 데이터가 시작되는 줄 수(파일을 열어 확인)
@@ -42,40 +48,40 @@ DAO_array = np.loadtxt(
 print("type(DAO_array):", type(DAO_array))
 print("DAO_array.shape:", DAO_array.shape)
 
-# %% code Ⅲ-108.
+# %% code Ⅲ-107.
 # 행 방향 슬라이싱
 print("DAO_array[1, :]: {}".format(DAO_array[1, :]))
 
 # 열 방향 슬라이싱
 print("DAO_array[:, 1]: {}".format(DAO_array[:, 1]))
 
-print("CI:\n {}".format(DAO_array[:,5]-DAO_array[:,6]))
+print("CI:\n {}".format(DAO_array[:, 5]-DAO_array[:, 6]))
 
-# %% code Ⅲ-109.
+# %% code Ⅲ-108.
 import numpy as np
 import matplotlib.pyplot as plt
 
 # 색등급도
-plt.plot(DAO_array[:,5]-DAO_array[:,6], DAO_array[:,5], 'o', ms=2, alpha=0.2)
+plt.plot(DAO_array[:, 5]-DAO_array[:, 6], DAO_array[:, 5], 'o', ms=2, alpha=0.2)
 
 # 등급 축 뒤집기(밝을수록 위)
 plt.gca().invert_yaxis()
 
 plt.show()
 
-# %% code Ⅲ-110.
-print("DAO_array[:,5].min(): {}".format(DAO_array[:,5].min()))
-print("DAO_array[:,5].max(): {}".format(DAO_array[:,5].max()))
-print("DAO_array[:,6].min(): {}".format(DAO_array[:,6].min()))
-print("DAO_array[:,6].max(): {}".format(DAO_array[:,6].max()))
-print("DAO_array[:,7].min(): {}".format(DAO_array[:,7].min()))
-print("DAO_array[:,7].max(): {}".format(DAO_array[:,7].max()))
-print("DAO_array[:,8].min(): {}".format(DAO_array[:,8].min()))
-print("DAO_array[:,8].max(): {}".format(DAO_array[:,8].max()))
+# %% code Ⅲ-109.
+print("DAO_array[:,5].min(): {}".format(DAO_array[:, 5].min()))
+print("DAO_array[:,5].max(): {}".format(DAO_array[:, 5].max()))
+print("DAO_array[:,6].min(): {}".format(DAO_array[:, 6].min()))
+print("DAO_array[:,6].max(): {}".format(DAO_array[:, 6].max()))
+print("DAO_array[:,7].min(): {}".format(DAO_array[:, 7].min()))
+print("DAO_array[:,7].max(): {}".format(DAO_array[:, 7].max()))
+print("DAO_array[:,8].min(): {}".format(DAO_array[:, 8].min()))
+print("DAO_array[:,8].max(): {}".format(DAO_array[:, 8].max()))
 
 import numpy as np
 
-num1 = np.arange(0, 11, 2)                   # [0, 2, 4, 6, 8, 10]
+num1 = np.arange(0, 11, 2)                                # [0, 2, 4, 6, 8, 10]
 print("num1's elements:\n {}".format(num1))
 
 # 마스킹 예
@@ -95,7 +101,7 @@ for i in range(0, len(DAO_array)):
         or DAO_array[i, 7] == -999 or DAO_array[i, 8] == -999 \
         or DAO_array[i, 9] == -999 or DAO_array[i, 10] == -999:
         mask[i]  = False
-    else :
+    else:
         mask[i]  = True
 print("mask:\n {}".format(mask))
 # 유효한 행만
@@ -103,19 +109,20 @@ DAO_array_masked = DAO_array[mask]
 print("DAO_array_masked.shape: {}".format(DAO_array_masked.shape))
 print("DAO_array_masked[:5]:\n {}".format(DAO_array_masked[:5]))
 
-# %% code Ⅲ-111.
+# %% code Ⅲ-110.
 import numpy as np
 import matplotlib.pyplot as plt
 
 # 색등급도
-plt.plot(DAO_array[mask,5]-DAO_array[mask,6], DAO_array[mask,5], 'o', ms=2, alpha=0.2)
+plt.plot(DAO_array[mask, 5]-DAO_array[mask, 6], DAO_array[mask, 5], 'o',
+         ms=2, alpha=0.2)
 
 # 등급 축 뒤집기(밝을수록 위)
 plt.gca().invert_yaxis()
 
 plt.show()
 
-# %% code Ⅲ-112.
+# %% code Ⅲ-111.
 import numpy as np
 
 ch1, ch2 = "F450", "F814"
@@ -124,15 +131,16 @@ object_name = 'M80'
 
 import matplotlib.pyplot as plt
 
-fig, ax = plt.subplots(figsize=(10.5,8))
+fig, ax = plt.subplots(figsize=(7.2, 5.5))
 
-ax.plot(DAO_array[mask,5]-DAO_array[mask,6], DAO_array[mask,5], 'o', ms=2, alpha=0.2)
+ax.plot(DAO_array[mask, 5]-DAO_array[mask, 6], DAO_array[mask, 5], 'o',
+        ms=2, alpha=0.2)
 
-ax.set_xlabel('색지수 ({} − {})'.format(ch1, ch2), fontdict={'fontsize':14})
-ax.set_ylabel('등급 ({})'.format(ch1), fontdict={'fontsize':14})
+ax.set_xlabel('색지수 ({} − {})'.format(ch1, ch2), fontdict={'fontsize': 14})
+ax.set_ylabel('등급 ({})'.format(ch1), fontdict={'fontsize': 14})
 
 ax.set_title('{}의 색등급도 ({}, MagAP2)'.format(object_name, data_type),
-             fontdict={'fontsize':16})
+             fontdict={'fontsize': 16})
 
 ax.grid()
 plt.gca().invert_yaxis()  # 등급 축 뒤집기
@@ -145,6 +153,25 @@ plt.savefig(f'{proj_dir}/{object_name}_{data_type}_CMD.png',
             dpi=300, bbox_inches='tight')
 print(f'{proj_dir}/{object_name}_{data_type}_CMD.png 파일을 만들었습니다.')
 
+plt.show()
+
+# %% code Ⅲ-112.
+mag = DAO_array[mask, 5]                       # F450 등급(MagAP2)
+ci = DAO_array[mask, 5] - DAO_array[mask, 6]   # 색지수
+print(f"별 개수: {len(mag)}개")
+print(f"등급 범위: {mag.min():.2f} ~ {mag.max():.2f}")
+print(f"색지수 범위: {ci.min():.2f} ~ {ci.max():.2f}, "
+      f"중앙값: {np.median(ci):.2f}")
+print(f"색지수 0.6 미만(푸른 별): {(ci < 0.6).sum()}개")
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 3.6))
+ax1.hist(mag, bins=np.arange(15, 31, 0.5), color='tab:blue')
+ax1.set_xlabel(f'등급 ({ch1})')
+ax1.set_ylabel('별의 수')
+ax2.hist(ci, bins=np.arange(-1.6, 6.4, 0.1), color='tab:orange')
+ax2.set_xlabel(f'색지수 ({ch1} − {ch2})')
+ax2.set_ylabel('별의 수')
+plt.tight_layout()
 plt.show()
 
 # %% code Ⅲ-113.
@@ -163,28 +190,31 @@ for i in range(0, len(DAO_array)):
 data_type1 = "WFPC2_MagAP2"
 data_type2 = "WFPC2_TotMag"
 
-fig = plt.figure(figsize=(12.0, 6.0))
+fig = plt.figure(figsize=(7.5, 3.8))
 ax1 = fig.add_subplot(121)
 ax2 = fig.add_subplot(122)
+fig.subplots_adjust(wspace=0.4)  # 오른쪽 그림 y축 이름이 왼쪽 그림과 겹치지 않게
 
 # 왼쪽: MagAP2 등급(5 · 6번 열), 오른쪽: TotMag 등급(7 · 8번 열)
-ax1.plot(DAO_array[mask,5] - DAO_array[mask,6], DAO_array[mask,5], 'o', ms=2, alpha=0.2)
-ax2.plot(DAO_array[mask,7] - DAO_array[mask,8], DAO_array[mask,7], 'o', ms=2, alpha=0.2)
+ax1.plot(DAO_array[mask, 5] - DAO_array[mask, 6], DAO_array[mask, 5], 'o', ms=2,
+         alpha=0.2)
+ax2.plot(DAO_array[mask, 7] - DAO_array[mask, 8], DAO_array[mask, 7], 'o', ms=2,
+         alpha=0.2)
 
-ax1.set_xlabel(f'색지수 ({ch1} − {ch2})', fontdict={'fontsize':14})
-ax1.set_ylabel(f'등급 ({ch1})', fontdict={'fontsize':14})
-ax2.set_xlabel(f'색지수 ({ch1} − {ch2})', fontdict={'fontsize':14})
-ax2.set_ylabel(f'등급 ({ch1})', fontdict={'fontsize':14})
+ax1.set_xlabel(f'색지수 ({ch1} − {ch2})', fontdict={'fontsize': 14})
+ax1.set_ylabel(f'등급 ({ch1})', fontdict={'fontsize': 14})
+ax2.set_xlabel(f'색지수 ({ch1} − {ch2})', fontdict={'fontsize': 14})
+ax2.set_ylabel(f'등급 ({ch1})', fontdict={'fontsize': 14})
 
 ax1.invert_yaxis()
 ax2.invert_yaxis()
 ax1.grid()
 ax2.grid()
 
-ax1.set_title(f'{object_name}의 색등급도 ({data_type1})',
-             fontdict={'fontsize':16})
-ax2.set_title(f'{object_name}의 색등급도 ({data_type2})',
-             fontdict={'fontsize':16})
+ax1.set_title(f'{object_name}의 색등급도\n({data_type1})',
+              fontdict={'fontsize': 12})
+ax2.set_title(f'{object_name}의 색등급도\n({data_type2})',
+              fontdict={'fontsize': 12})
 
 plt.annotate('허블 우주 망원경 데이터(HLA)',
         xy=(1, 0), xytext=(0, -50), va='top', ha='right',
@@ -192,7 +222,8 @@ plt.annotate('허블 우주 망원경 데이터(HLA)',
 
 plt.savefig(f'{proj_dir}/{object_name}_{data_type1}_{data_type2}_CMD.png',
             dpi=300, bbox_inches='tight')
-print(f'{proj_dir}/{object_name}_{data_type1}_{data_type2}_CMD.png 파일을 만들었습니다.')
+print(f'{proj_dir}/{object_name}_{data_type1}_{data_type2}_CMD.png '
+      '파일을 만들었습니다.')
 
 plt.show()
 
@@ -200,13 +231,13 @@ plt.show()
 import pandas as pd
 import matplotlib.pyplot as plt
 
-file_path = f'{fpaths[2]}'  # multiwave 파일
-skiprows = 35               # 앞 설명 줄 수
+file_path = f'{fpaths[2]}'                         # multiwave 파일
+skiprows = 35                                      # 앞 설명 줄 수
 
 df = pd.read_csv(
     file_path,
-    sep=r'\s+',   # 공백 여러 칸이 구분자
-    comment='#',  # '#' 줄은 건너뛰기
+    sep=r'\s+',                                    # 공백 여러 칸이 구분자
+    comment='#',                                   # '#' 줄은 건너뛰기
     header=None,
     skiprows=skiprows
 )
@@ -218,28 +249,28 @@ mask = ~(
 )
 df_masked = df[mask]
 
-ch1, ch2 = "F450", "F814"     # 필터 이름
+ch1, ch2 = "F450", "F814"                          # 필터 이름
 data_type1  = "WFPC2 MagAP2"
 data_type2  = "WFPC2 TotMag"
 object_name = 'M80'
 
-fig = plt.figure(figsize=(12.0, 6.0))
+fig = plt.figure(figsize=(7.5, 3.8))
 ax1 = fig.add_subplot(121)
 ax2 = fig.add_subplot(122)
 
 # 왼쪽: MagAP2 등급
 ax1.plot(df_masked[5] - df_masked[6], df_masked[5], 'o', ms=2, alpha=0.2)
-ax1.set_xlabel(f'색지수 ({ch1} − {ch2})', fontsize=14)
-ax1.set_ylabel(f'등급 ({ch1})', fontsize=14)
-ax1.set_title(f'{object_name}의 색등급도 ({data_type1})', fontsize=16)
+ax1.set_xlabel(f'색지수 ({ch1} − {ch2})', fontsize=10)
+ax1.set_ylabel(f'등급 ({ch1})', fontsize=10)
+ax1.set_title(f'{object_name}의 색등급도 ({data_type1})', fontsize=10)
 ax1.invert_yaxis()                                 # 등급이 작을수록 밝으므로 y축 반전
 ax1.grid()
 
 # 오른쪽: TotMag 등급
 ax2.plot(df_masked[7] - df_masked[8], df_masked[7], 'o', ms=2, alpha=0.2)
-ax2.set_xlabel(f'색지수 ({ch1} − {ch2})', fontsize=14)
-ax2.set_ylabel(f'등급 ({ch1})', fontsize=14)
-ax2.set_title(f'{object_name}의 색등급도 ({data_type2})', fontsize=16)
+ax2.set_xlabel(f'색지수 ({ch1} − {ch2})', fontsize=10)
+ax2.set_ylabel(f'등급 ({ch1})', fontsize=10)
+ax2.set_title(f'{object_name}의 색등급도 ({data_type2})', fontsize=10)
 ax2.invert_yaxis()
 ax2.grid()
 
@@ -280,19 +311,19 @@ print("F814_array[1, :]: {}".format(F814_array[1, :]))
 # %% code Ⅲ-117.
 print("F450.shape: {}".format(F450_array.shape))
 print("F814.shape: {}".format(F814_array.shape))
-print("F450[:,4:6]: {}".format(F450_array[:,4:6]))
-print("F814[:,4:6]: {}".format(F814_array[:,4:6]))
+print("F450[:,4:6]: {}".format(F450_array[:, 4:6]))
+print("F814[:,4:6]: {}".format(F814_array[:, 4:6]))
 
 # %% code Ⅲ-118.
 import numpy as np
 
-mag_col = 7  # MagAP2(0.30초각 조리개) 등급 열 — multiwave 파일의 그림과 같은 조리개
+mag_col = 7                                    # MagAP2(0.30초각 조리개) 등급 열
 mask = np.zeros(len(F450_array)).astype(bool)  # True: 쓸 별
 color = np.zeros(len(F450_array))              # 색지수
 
 # 두 필터 목록에서 ID가 같은 별 짝짓기
 for i in range(0, len(F450_array)):
-    ID_ch1 = F450_array[i, 4]  # 4번 열: 별 ID
+    ID_ch1 = F450_array[i, 4]                  # 4번 열: 별 ID
     for j in range(0, len(F814_array)):
         ID_ch2 = F814_array[j, 4]
         if ID_ch1 == ID_ch2:
@@ -301,7 +332,7 @@ for i in range(0, len(F450_array)):
                 mask[i] = True
                 # 색지수 = F450 등급 - F814 등급
                 color[i] = F450_array[i, mag_col] - F814_array[j, mag_col]
-            break  # 찾으면 다음 별로
+            break                              # 찾으면 다음 별로
 
 print("len(color):{}".format(len(color)))
 print("len(F450[mask]):{}".format(len(F450_array[mask])))

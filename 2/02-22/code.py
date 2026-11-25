@@ -54,11 +54,11 @@ def decay(t, amplitude, tau, offset):
     return amplitude * np.exp(-t / tau) + offset
 
 t = np.linspace(0, 20, 40)
-true_params = (100.0, 5.0, 10.0)                       # 진폭, 시간상수, 바닥값
+true_params = (100.0, 5.0, 10.0)                        # 진폭, 시간상수, 바닥값
 signal = decay(t, *true_params) + rng.normal(0, 3.0, t.size)
 
 params, covariance = curve_fit(decay, t, signal, p0=(80, 3, 5))
-errors = np.sqrt(np.diag(covariance))                  # 대각성분의 제곱근 = 표준오차
+errors = np.sqrt(np.diag(covariance))                   # 대각성분의 제곱근 = 표준오차
 
 for name, fit, err, true in zip(["진폭", "시간상수", "바닥값"],
                                 params, errors, true_params):
@@ -119,7 +119,7 @@ print(" 차수  카이제곱  자유도 환산 카이제곱       BIC")
 for degree in (1, 3, 7, 15):
     coefficients = np.polyfit(x, y, degree)
     chi2 = np.sum(((y - np.polyval(coefficients, x)) / SIGMA) ** 2)
-    k = degree + 1  # 매개변수 개수
-    dof = N - k     # 자유도
+    k = degree + 1                             # 매개변수 개수
+    dof = N - k                                # 자유도
     bic = chi2 + k * np.log(N)
     print(f"{degree:3d}차   {chi2:7.2f}   {dof:5d}   {chi2 / dof:11.2f}   {bic:7.1f}")

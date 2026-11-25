@@ -11,8 +11,8 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>III-03. 우주론</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/03-23/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅲ-24">Ⅲ-24</a> <a href="#code-Ⅲ-25">Ⅲ-25</a> <a href="#code-Ⅲ-26">Ⅲ-26</a> <a href="#code-Ⅲ-27">Ⅲ-27</a> <a href="#code-Ⅲ-28">Ⅲ-28</a> <a href="#code-Ⅲ-29">Ⅲ-29</a> <a href="#code-Ⅲ-30">Ⅲ-30</a> <a href="#code-Ⅲ-31">Ⅲ-31</a> <a href="#code-Ⅲ-32">Ⅲ-32</a> <a href="#code-Ⅲ-33">Ⅲ-33</a> <a href="#code-Ⅲ-34">Ⅲ-34</a> <a href="#code-Ⅲ-35">Ⅲ-35</a> <a href="#code-Ⅲ-36">Ⅲ-36</a> <a href="#code-Ⅲ-37">Ⅲ-37</a></p>
-<h2 id="code-Ⅲ-24">code Ⅲ-24. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<p class="jump"><a href="#code-Ⅲ-25">Ⅲ-25</a> <a href="#code-Ⅲ-26">Ⅲ-26</a> <a href="#code-Ⅲ-27">Ⅲ-27</a> <a href="#code-Ⅲ-28">Ⅲ-28</a> <a href="#code-Ⅲ-29">Ⅲ-29</a> <a href="#code-Ⅲ-30">Ⅲ-30</a> <a href="#code-Ⅲ-31">Ⅲ-31</a> <a href="#code-Ⅲ-32">Ⅲ-32</a> <a href="#code-Ⅲ-33">Ⅲ-33</a> <a href="#code-Ⅲ-34">Ⅲ-34</a> <a href="#code-Ⅲ-35">Ⅲ-35</a> <a href="#code-Ⅲ-36">Ⅲ-36</a> <a href="#code-Ⅲ-37">Ⅲ-37</a> <a href="#code-Ⅲ-38">Ⅲ-38</a></p>
+<h2 id="code-Ⅲ-25">code Ⅲ-25. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import pandas as pd
 import astropy.units as u
 from astropy.cosmology import Planck18
@@ -26,14 +26,14 @@ table = pd.DataFrame({
 })
 display(table.round({&quot;척도인자 a&quot;: 4, &quot;우주 나이 (Gyr)&quot;: 4,
                      &quot;H(z) (km/s/Mpc)&quot;: 1}))</code></pre>
-<h2 id="code-Ⅲ-25">code Ⅲ-25. <button class="copy">복사</button></h2><pre><code>import astropy.constants as const
+<h2 id="code-Ⅲ-26">code Ⅲ-26. <button class="copy">복사</button></h2><pre><code>import astropy.constants as const
 
 H0 = Planck18.H0
 rho_c = (3 * H0**2 / (8 * np.pi * const.G)).to(u.kg / u.m**3)
 print(f&quot;직접 계산한 임계 밀도 : {rho_c:.3e}&quot;)
 print(f&quot;astropy 값            : {Planck18.critical_density0.to(u.kg / u.m**3):.3e}&quot;)
 print(f&quot;양성자로 치면 1 m³마다 약 {(rho_c / const.m_p).to(u.m**-3).value:.1f}개&quot;)</code></pre>
-<h2 id="code-Ⅲ-26">code Ⅲ-26. <button class="copy">복사</button></h2><pre><code>from astropy.cosmology import LambdaCDM
+<h2 id="code-Ⅲ-27">code Ⅲ-27. <button class="copy">복사</button></h2><pre><code>from astropy.cosmology import LambdaCDM
 
 curvature = pd.DataFrame([
     {&quot;모형&quot;: &quot;가속 팽창 평탄 우주&quot;, &quot;Omega_m&quot;: 0.3, &quot;Omega_Lambda&quot;: 0.7},
@@ -49,12 +49,12 @@ curvature[&quot;Omega_k (astropy)&quot;] = [
 curvature[&quot;곡률&quot;] = curvature[&quot;Omega_k (식)&quot;].map(
     lambda ok: &quot;평탄&quot; if abs(ok) &lt; 1e-12 else (&quot;열린&quot; if ok &gt; 0 else &quot;닫힌&quot;))
 display(curvature)</code></pre>
-<h2 id="code-Ⅲ-27">code Ⅲ-27. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅲ-28">code Ⅲ-28. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 from astropy.cosmology import FlatLambdaCDM
 
-Hubble_const = 67.8 * u.km / u.s / u.Mpc  # 허블 상수
-Omega_m = 0.3                             # 물질 밀도 계수(보통 물질 + 암흑 물질)
-Omega_Lambda = 0.7                        # 암흑 에너지 밀도 계수
+Hubble_const = 67.8 * u.km / u.s / u.Mpc    # 허블 상수
+Omega_m = 0.3                               # 물질 밀도 계수(보통 물질 + 암흑 물질)
+Omega_Lambda = 0.7                          # 암흑 에너지 밀도 계수
 
 cosmo_flat = FlatLambdaCDM(H0=Hubble_const, Om0=Omega_m, Tcmb0=2.725,
                            Neff=3.046)
@@ -66,10 +66,12 @@ z = 10**np.arange(3, -2, -0.01)             # z = 1000 ~ 0.01
 fig, axs = plt.subplots(1, 2, figsize=(7.5, 3.1), sharey=True)
 for ax, cosmo, title, label in [
         (axs[0], cosmo_flat, &quot;FlatLambdaCDM&quot;, rf&quot;$\Omega_m = {Omega_m}$&quot;),
-        (axs[1], cosmo_lambda, &quot;LambdaCDM&quot;, rf&quot;$\Omega_m = {Omega_m},~\Omega_\Lambda = {Omega_Lambda}$&quot;)]:
+        (axs[1], cosmo_lambda, &quot;LambdaCDM&quot;,
+         rf&quot;$\Omega_m = {Omega_m},~\Omega_\Lambda = {Omega_Lambda}$&quot;)]:
     ax.plot(cosmo.age(z), cosmo.scale_factor(z), label=label)
     ax.set(xlabel=&quot;우주의 나이 (Gyr)&quot;, title=title)
-    ax.text(0.96, 0.04, f&quot;$H_0$ = {Hubble_const.value} km/s/Mpc\n지금 나이 = {cosmo.age(0):.2f}&quot;,
+    ax.text(0.96, 0.04,
+            f&quot;$H_0$ = {Hubble_const.value} km/s/Mpc\n지금 나이 = {cosmo.age(0):.2f}&quot;,
             ha=&quot;right&quot;, va=&quot;bottom&quot;, fontsize=10, transform=ax.transAxes,
             bbox=dict(boxstyle=&quot;round,pad=0.5&quot;, fc=&quot;wheat&quot;, alpha=0.5))
     ax.grid(True)
@@ -78,8 +80,9 @@ axs[0].set_ylabel(&quot;척도인자 $a$&quot;)
 plt.tight_layout()
 du.save_figure(fig, proj_dir / &quot;flat_vs_lambdacdm&quot;)
 plt.show()
-print(f&quot;FlatLambdaCDM의 Ode0 = {cosmo_flat.Ode0:.5f}, LambdaCDM의 Ok0 = {cosmo_lambda.Ok0:.5f}&quot;)</code></pre>
-<h2 id="code-Ⅲ-28">code Ⅲ-28. <button class="copy">복사</button></h2><pre><code>from astropy.cosmology import WMAP9
+print(f&quot;FlatLambdaCDM의 Ode0 = {cosmo_flat.Ode0:.5f}, &quot;
+      f&quot;LambdaCDM의 Ok0 = {cosmo_lambda.Ok0:.5f}&quot;)</code></pre>
+<h2 id="code-Ⅲ-29">code Ⅲ-29. <button class="copy">복사</button></h2><pre><code>from astropy.cosmology import WMAP9
 
 for name, cosmo in [(&quot;WMAP9&quot;, WMAP9), (&quot;Planck18&quot;, Planck18)]:
     hubble_len = cosmo.hubble_distance
@@ -87,14 +90,15 @@ for name, cosmo in [(&quot;WMAP9&quot;, WMAP9), (&quot;Planck18&quot;, Planck18)
     print(f&quot;  허블 상수 H0      : {cosmo.H0:.2f}&quot;)
     print(f&quot;  우주의 나이       : {cosmo.age(0):.3f}&quot;)
     print(f&quot;  허블 시간 1/H0    : {cosmo.hubble_time.to(u.Gyr):.3f}&quot;)
-    print(f&quot;  허블 길이 c/H0    : {hubble_len:.1f} = {hubble_len.to(u.lyr).value / 1e9:.2f} Gly&quot;)</code></pre>
-<h2 id="code-Ⅲ-29">code Ⅲ-29. <button class="copy">복사</button></h2><pre><code>cosmo = LambdaCDM(H0=Hubble_const, Om0=Omega_m, Ode0=Omega_Lambda,
+    print(f&quot;  허블 길이 c/H0    : {hubble_len:.1f} = &quot;
+          f&quot;{hubble_len.to(u.lyr).value / 1e9:.2f} Gly&quot;)</code></pre>
+<h2 id="code-Ⅲ-30">code Ⅲ-30. <button class="copy">복사</button></h2><pre><code>cosmo = LambdaCDM(H0=Hubble_const, Om0=Omega_m, Ode0=Omega_Lambda,
                   Tcmb0=2.725, Neff=3.046)
 age = cosmo.age(z)
 scale = cosmo.scale_factor(z)
 
-t_hubble = cosmo.hubble_time.to(u.Gyr)  # 허블 시간 = 등속 팽창 우주의 나이
-age_now = cosmo.age(0).to(u.Gyr)        # ΛCDM 우주의 나이
+t_hubble = cosmo.hubble_time.to(u.Gyr)      # 허블 시간 = 등속 팽창 우주의 나이
+age_now = cosmo.age(0).to(u.Gyr)            # ΛCDM 우주의 나이
 
 t_const = np.linspace(0, t_hubble.value, 100)
 a_const = t_const / t_hubble.value          # 등속 팽창: a = t / t_H
@@ -102,7 +106,8 @@ a_const = t_const / t_hubble.value          # 등속 팽창: a = t / t_H
 fig, ax = plt.subplots(figsize=(7.5, 4.4))
 ax.plot(t_const, a_const, label=&quot;등속 팽창(텅 빈) 우주: $a = t/t_H$&quot;)
 ax.plot(age, scale,
-        label=rf&quot;$\Lambda$CDM ($\Omega_m = {Omega_m},~\Omega_\Lambda = {Omega_Lambda}$)&quot;)
+        label=rf&quot;$\Lambda$CDM ($\Omega_m = {Omega_m},~&quot;
+              rf&quot;\Omega_\Lambda = {Omega_Lambda}$)&quot;)
 ax.axvline(t_hubble.value, color=&quot;r&quot;, ls=&quot;--&quot;,
            label=f&quot;허블 시간 ({t_hubble:.2f})&quot;)
 ax.axvline(age_now.value, color=&quot;g&quot;, ls=&quot;--&quot;,
@@ -114,34 +119,38 @@ ax.legend(loc=&quot;upper left&quot;)
 plt.tight_layout()
 du.save_figure(fig, proj_dir / &quot;hubble_time_vs_age&quot;)
 plt.show()
-print(f&quot;허블 시간 {t_hubble:.2f}, ΛCDM 우주의 나이 {age_now:.2f}, 차이 {t_hubble - age_now:.2f}&quot;)</code></pre>
-<h2 id="code-Ⅲ-30">code Ⅲ-30. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(7.5, 4.4))
+print(f&quot;허블 시간 {t_hubble:.2f}, ΛCDM 우주의 나이 {age_now:.2f}, &quot;
+      f&quot;차이 {t_hubble - age_now:.2f}&quot;)</code></pre>
+<h2 id="code-Ⅲ-31">code Ⅲ-31. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(7.5, 4.4))
 ax.plot(t_const - t_hubble.value, a_const, label=&quot;등속 팽창(텅 빈) 우주&quot;)
 ax.plot((age - age_now).value, scale,
-        label=rf&quot;$\Lambda$CDM ($\Omega_m = {Omega_m},~\Omega_\Lambda = {Omega_Lambda}$)&quot;)
+        label=rf&quot;$\Lambda$CDM ($\Omega_m = {Omega_m},~&quot;
+              rf&quot;\Omega_\Lambda = {Omega_Lambda}$)&quot;)
 ax.axvline(-t_hubble.value, color=&quot;tab:blue&quot;, ls=&quot;--&quot;)
-ax.text(-t_hubble.value - 0.2, 0.45, &quot;허블 시간&quot;, rotation=90, va=&quot;bottom&quot;, ha=&quot;right&quot;,
-        color=&quot;tab:blue&quot;)
+ax.text(-t_hubble.value - 0.2, 0.45, &quot;허블 시간&quot;, rotation=90, va=&quot;bottom&quot;,
+        ha=&quot;right&quot;, color=&quot;tab:blue&quot;)
 ax.axvline(-age_now.value, color=&quot;tab:orange&quot;, ls=&quot;--&quot;)
 ax.text(-age_now.value + 0.2, 0.45, &quot;우주의 나이&quot;, rotation=90, ha=&quot;left&quot;,
         va=&quot;bottom&quot;, color=&quot;tab:orange&quot;)
 ax.axvline(0, color=&quot;g&quot;, ls=&quot;--&quot;)
 ax.text(-0.2, 0.2, &quot;현재&quot;, rotation=90, va=&quot;bottom&quot;, ha=&quot;right&quot;, color=&quot;g&quot;)
-ax.set(xlabel=r&quot;현재로부터의 시간 (Gyr)  (과거 $\leftarrow$ 0)&quot;, ylabel=&quot;척도인자 $a$&quot;,
-       title=&quot;현재를 0으로 둔 척도인자&quot;, xlim=(-t_hubble.value - 1.5, 1), ylim=(0, 1.1))
+ax.set(xlabel=r&quot;현재로부터의 시간 (Gyr)  (과거 $\leftarrow$ 0)&quot;,
+       ylabel=&quot;척도인자 $a$&quot;, title=&quot;현재를 0으로 둔 척도인자&quot;,
+       xlim=(-t_hubble.value - 1.5, 1), ylim=(0, 1.1))
 ax.grid(True)
 ax.legend(loc=&quot;upper left&quot;)
 plt.tight_layout()
 du.save_figure(fig, proj_dir / &quot;hubble_time_vs_age_centered&quot;)
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-31">code Ⅲ-31. <button class="copy">복사</button></h2><pre><code># 과거 → 미래
+<h2 id="code-Ⅲ-32">code Ⅲ-32. <button class="copy">복사</button></h2><pre><code># 과거 → 미래
 z_t = np.concatenate([np.logspace(4, -3, 400), -np.linspace(0.001, 0.09, 40)])
 t_now = cosmo.age(0).to(u.Gyr).value
 t = cosmo.age(z_t).to(u.Gyr).value - t_now                       # 현재로부터의 시간
 
-D_horizon = ((cosmo.comoving_distance(1e5) - cosmo.comoving_distance(z_t)) / (1 + z_t)).to(u.Gpc)
-D_hubble = (const.c / cosmo.H(z_t)).to(u.Gpc)        # 그 시각의 허블 길이
-D_coast = (const.c * (t + t_now) * u.Gyr).to(u.Gpc)  # 등속 팽창 우주의 c·t
+D_horizon = ((cosmo.comoving_distance(1e5) - cosmo.comoving_distance(z_t))
+             / (1 + z_t)).to(u.Gpc)
+D_hubble = (const.c / cosmo.H(z_t)).to(u.Gpc)                    # 그 시각의 허블 길이
+D_coast = (const.c * (t + t_now) * u.Gyr).to(u.Gpc)              # 등속 팽창 우주의 c·t
 
 fig, ax = plt.subplots(figsize=(7.5, 4.5))
 ax.plot(t, D_horizon, color=&quot;tab:green&quot;,
@@ -164,7 +173,7 @@ D_p0 = cosmo.comoving_distance(1e5).to(u.Gpc)
 print(f&quot;지금의 허블 길이      : {D_h0:.2f} = {gly(D_h0):.1f} Gly&quot;)
 print(f&quot;지금의 우주의 지평선  : {D_p0:.2f} = {gly(D_p0):.1f} Gly&quot;)
 print(f&quot;빛의 속력 × 우주 나이 : {gly(const.c * cosmo.age(0)):.1f} Gly&quot;)</code></pre>
-<h2 id="code-Ⅲ-32">code Ⅲ-32. <button class="copy">복사</button></h2><pre><code>H0_values = [67.4, 73.0] * u.km / u.s / u.Mpc
+<h2 id="code-Ⅲ-33">code Ⅲ-33. <button class="copy">복사</button></h2><pre><code>H0_values = [67.4, 73.0] * u.km / u.s / u.Mpc
 
 fig, axs = plt.subplots(1, 2, figsize=(7.5, 2.8), sharey=True)
 for H0_i in H0_values:
@@ -175,7 +184,8 @@ for H0_i in H0_values:
     label = f&quot;$H_0$ = {H0_i.value} km/s/Mpc&quot;
     axs[0].plot(age_i, a_i, label=label)
     axs[1].plot(age_i - cosmo_i.age(0), a_i, label=label)
-    print(f&quot;H0 = {H0_i.value}: 허블 시간 {cosmo_i.hubble_time.to(u.Gyr):.2f}, 우주의 나이 {cosmo_i.age(0):.2f}&quot;)
+    print(f&quot;H0 = {H0_i.value}: 허블 시간 {cosmo_i.hubble_time.to(u.Gyr):.2f}, &quot;
+          f&quot;우주의 나이 {cosmo_i.age(0):.2f}&quot;)
 
 axs[0].set(xlabel=&quot;빅뱅 뒤로 흐른 시간 (Gyr)&quot;, ylabel=&quot;척도인자 $a$&quot;,
            title=&quot;빅뱅부터 잰 시간&quot;)
@@ -186,7 +196,7 @@ for ax in axs:
 plt.tight_layout()
 du.save_figure(fig, proj_dir / &quot;hubble_tension_scale_factor&quot;)
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-33">code Ⅲ-33. <button class="copy">복사</button></h2><pre><code>fname = &quot;SCPUnion2.1_mu_vs_z.txt&quot;
+<h2 id="code-Ⅲ-34">code Ⅲ-34. <button class="copy">복사</button></h2><pre><code>fname = &quot;SCPUnion2.1_mu_vs_z.txt&quot;
 sn_path = du.download(&quot;https://supernova.lbl.gov/union/figures/&quot; + fname,
                       proj_dir / fname)
 
@@ -201,7 +211,7 @@ sn = pd.read_csv(sn_path, sep=&quot;\t&quot;, comment=&quot;#&quot;, header=None
 print(f&quot;\n초신성 {len(sn)}개, 적색편이 {sn[&#x27;z&#x27;].min():.3f} ~ {sn[&#x27;z&#x27;].max():.3f}, &quot;
       f&quot;거리지수 {sn[&#x27;mu&#x27;].min():.2f} ~ {sn[&#x27;mu&#x27;].max():.2f}&quot;)
 display(sn.head())</code></pre>
-<h2 id="code-Ⅲ-34">code Ⅲ-34. <button class="copy">복사</button></h2><pre><code>checks = {
+<h2 id="code-Ⅲ-35">code Ⅲ-35. <button class="copy">복사</button></h2><pre><code>checks = {
     &quot;값이 모두 있음&quot;: sn[[&quot;name&quot;, &quot;z&quot;, &quot;mu&quot;, &quot;mu_err&quot;]].notna().all(axis=1),
     &quot;물리적으로 가능한 값&quot;: (sn[&quot;z&quot;] &gt; 0) &amp; (sn[&quot;mu&quot;] &gt; 0) &amp; (sn[&quot;mu_err&quot;] &gt; 0),
     &quot;0.01 &lt;= z &lt;= 1.4&quot;: sn[&quot;z&quot;].between(0.01, 1.4),
@@ -217,7 +227,7 @@ ok = np.logical_and.reduce(list(checks.values()))
 sn_ok = sn[ok].copy()
 print(f&quot;점검 전 {len(sn)}개 → 점검 후 {len(sn_ok)}개 ({len(sn_ok) / len(sn):.1%})&quot;)
 print(f&quot;점검 후 평균 거리지수 오차: {sn_ok[&#x27;mu_err&#x27;].mean():.3f}등급&quot;)</code></pre>
-<h2 id="code-Ⅲ-35">code Ⅲ-35. <button class="copy">복사</button></h2><pre><code>import matplotlib.ticker as mticker
+<h2 id="code-Ⅲ-36">code Ⅲ-36. <button class="copy">복사</button></h2><pre><code>import matplotlib.ticker as mticker
 
 H0_union = 70 * u.km / u.s / u.Mpc
 models = [
@@ -237,10 +247,12 @@ def plot_sn_models(data, xscale=&quot;linear&quot;, fig_name=None):
 
     fig, axs = plt.subplots(2, 1, figsize=(7.5, 6.4), sharex=True,
                             gridspec_kw={&quot;height_ratios&quot;: [2, 1]})
-    axs[0].errorbar(data[&quot;z&quot;], data[&quot;mu&quot;], yerr=data[&quot;mu_err&quot;], fmt=&quot;o&quot;, ms=2, color=&quot;0.25&quot;,
+    axs[0].errorbar(data[&quot;z&quot;], data[&quot;mu&quot;], yerr=data[&quot;mu_err&quot;], fmt=&quot;o&quot;, ms=2,
+                    color=&quot;0.25&quot;,
                     ecolor=&quot;0.75&quot;, capsize=0, alpha=0.6, label=&quot;Union2.1 Ia형 초신성&quot;)
-    axs[1].errorbar(data[&quot;z&quot;], resid, yerr=data[&quot;mu_err&quot;], fmt=&quot;o&quot;, ms=2, color=&quot;0.25&quot;,
-                    ecolor=&quot;0.75&quot;, capsize=0, alpha=0.6, label=&quot;Union2.1 Ia형 초신성&quot;)
+    axs[1].errorbar(data[&quot;z&quot;], resid, yerr=data[&quot;mu_err&quot;], fmt=&quot;o&quot;, ms=2,
+                    color=&quot;0.25&quot;, ecolor=&quot;0.75&quot;, capsize=0, alpha=0.6,
+                    label=&quot;Union2.1 Ia형 초신성&quot;)
     for m in models:
         cosmo_m = LambdaCDM(H0=H0_union, Om0=m[&quot;Om0&quot;], Ode0=m[&quot;Ode0&quot;],
                             Tcmb0=2.725, Neff=3.046)
@@ -290,9 +302,9 @@ def plot_sn_models(data, xscale=&quot;linear&quot;, fig_name=None):
 
 binned = plot_sn_models(sn_ok, xscale=&quot;linear&quot;, fig_name=&quot;sn_models_linear&quot;)
 display(binned.round(3))</code></pre>
-<h2 id="code-Ⅲ-36">code Ⅲ-36. <button class="copy">복사</button></h2><pre><code>binned_log = plot_sn_models(sn_ok, xscale=&quot;log&quot;, fig_name=&quot;sn_models_log&quot;)
+<h2 id="code-Ⅲ-37">code Ⅲ-37. <button class="copy">복사</button></h2><pre><code>binned_log = plot_sn_models(sn_ok, xscale=&quot;log&quot;, fig_name=&quot;sn_models_log&quot;)
 display(binned_log.round(3))</code></pre>
-<h2 id="code-Ⅲ-37">code Ⅲ-37. <button class="copy">복사</button></h2><pre><code>import warnings
+<h2 id="code-Ⅲ-38">code Ⅲ-38. <button class="copy">복사</button></h2><pre><code>import warnings
 
 scale_models = [
     (&quot;물질만 있는 닫힌 우주&quot;, 6.0, 0.0),

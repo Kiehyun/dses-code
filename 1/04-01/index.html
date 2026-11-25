@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IV-01. 기상청 AWS 데이터 시각화하기</title><style>body{font-family:system-ui,'Malgun Gothic',sans-serif;max-width:860px;margin:0 auto;padding:16px;
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IV-01. 기상청 ASOS 데이터 시각화하기</title><style>body{font-family:system-ui,'Malgun Gothic',sans-serif;max-width:860px;margin:0 auto;padding:16px;
 color:#222;background:#fff;line-height:1.6}a{color:#0a6b5e}pre{background:#e8f2f4;padding:10px 12px;
 overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e;margin:28px 0 4px}
 .links a{margin-right:14px}.note{color:#666;font-size:13px}
@@ -8,16 +8,17 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 @media (prefers-color-scheme:dark){body{background:#16191a;color:#ddd}pre{background:#1f2b2e}a,h2{color:#5cc5b3}}</style></head>
 <body>
 <p class="note"><a href="../">지구과학 데이터 사이언스 1</a></p>
-<h1>IV-01. 기상청 AWS 데이터 시각화하기</h1>
+<h1>IV-01. 기상청 ASOS 데이터 시각화하기</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/04-01/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅳ-1">Ⅳ-1</a> <a href="#code-Ⅳ-2">Ⅳ-2</a> <a href="#code-Ⅳ-3">Ⅳ-3</a> <a href="#code-Ⅳ-4">Ⅳ-4</a> <a href="#code-Ⅳ-5">Ⅳ-5</a> <a href="#code-Ⅳ-6">Ⅳ-6</a> <a href="#code-Ⅳ-7">Ⅳ-7</a> <a href="#code-Ⅳ-8">Ⅳ-8</a> <a href="#code-Ⅳ-9">Ⅳ-9</a> <a href="#code-Ⅳ-10">Ⅳ-10</a> <a href="#code-Ⅳ-11">Ⅳ-11</a> <a href="#code-Ⅳ-12">Ⅳ-12</a> <a href="#code-Ⅳ-13">Ⅳ-13</a> <a href="#code-Ⅳ-14">Ⅳ-14</a> <a href="#code-Ⅳ-15">Ⅳ-15</a> <a href="#code-Ⅳ-16">Ⅳ-16</a> <a href="#code-Ⅳ-17">Ⅳ-17</a> <a href="#code-Ⅳ-18">Ⅳ-18</a> <a href="#code-Ⅳ-19">Ⅳ-19</a></p>
+<p class="jump"><a href="#code-Ⅳ-1">Ⅳ-1</a> <a href="#code-Ⅳ-2">Ⅳ-2</a> <a href="#code-Ⅳ-3">Ⅳ-3</a> <a href="#code-Ⅳ-4">Ⅳ-4</a> <a href="#code-Ⅳ-5">Ⅳ-5</a> <a href="#code-Ⅳ-6">Ⅳ-6</a> <a href="#code-Ⅳ-7">Ⅳ-7</a> <a href="#code-Ⅳ-8">Ⅳ-8</a> <a href="#code-Ⅳ-9">Ⅳ-9</a> <a href="#code-Ⅳ-10">Ⅳ-10</a> <a href="#code-Ⅳ-11">Ⅳ-11</a> <a href="#code-Ⅳ-12">Ⅳ-12</a> <a href="#code-Ⅳ-13">Ⅳ-13</a> <a href="#code-Ⅳ-14">Ⅳ-14</a> <a href="#code-Ⅳ-15">Ⅳ-15</a> <a href="#code-Ⅳ-16">Ⅳ-16</a> <a href="#code-Ⅳ-17">Ⅳ-17</a> <a href="#code-Ⅳ-18">Ⅳ-18</a> <a href="#code-Ⅳ-19">Ⅳ-19</a> <a href="#code-Ⅳ-20">Ⅳ-20</a></p>
 <h2 id="code-Ⅳ-1">code Ⅳ-1. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
 
 fname = &quot;SURFACE_ASOS_116_MI_2018-01_2018-12_2018.zip&quot;
 fid = &quot;1bUOR1wEmCPCCH8iY23shQ5d_c2td_kt-&quot;  # 구글 드라이브 파일 ID
 
-du.download(f&quot;https://docs.google.com/uc?export=download&amp;id={fid}&quot;, Path(proj_dir) / fname)</code></pre>
+du.download(f&quot;https://docs.google.com/uc?export=download&amp;id={fid}&quot;,
+            Path(proj_dir) / fname)</code></pre>
 <h2 id="code-Ⅳ-2">code Ⅳ-2. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;zip&quot;)</code></pre>
 <h2 id="code-Ⅳ-3">code Ⅳ-3. <button class="copy">복사</button></h2><pre><code>import shutil
 shutil.unpack_archive(str(fpaths[0]), str(Path(proj_dir)))
@@ -58,7 +59,22 @@ from datetime import timedelta
 df[&#x27;dt_YmdHM-1min&#x27;] = df[&#x27;dt_YmdHM&#x27;] - timedelta(minutes=1)
 df.index = df[&#x27;dt_YmdHM-1min&#x27;]
 print(f&quot;df :\n{df}&quot;)</code></pre>
-<h2 id="code-Ⅳ-8">code Ⅳ-8. <button class="copy">복사</button></h2><pre><code>from datetime import datetime, timedelta
+<h2 id="code-Ⅳ-8">code Ⅳ-8. <button class="copy">복사</button></h2><pre><code># 2018년의 1분 간격 전체 시각과 비교
+full = pd.date_range(&#x27;2018-01-01 00:00&#x27;, &#x27;2018-12-31 23:59&#x27;,
+                     freq=&#x27;min&#x27;)
+missing = full.difference(df.index)                # 빠진 시각
+print(f&quot;있어야 할 개수: {len(full)}, 실제: {len(df)}, &quot;
+      f&quot;빠진 시각: {len(missing)}&quot;)
+by_month = pd.Series(missing.month).value_counts().sort_index()
+many = by_month[by_month &gt;= 50]                     # 50개 이상인 달
+print(&quot;빠진 시각이 많은 달:&quot;,
+      &quot;, &quot;.join(f&quot;{m}월 {n}개&quot; for m, n in many.items()))
+
+# 열별 결측값(NaN) 개수
+cols = [&#x27;기온(°C)&#x27;, &#x27;누적강수량(mm)&#x27;, &#x27;풍속(m/s)&#x27;, &#x27;습도(%)&#x27;,
+        &#x27;현지기압(hPa)&#x27;]
+print(df[cols].isna().sum().to_string())</code></pre>
+<h2 id="code-Ⅳ-9">code Ⅳ-9. <button class="copy">복사</button></h2><pre><code>from datetime import datetime, timedelta
 
 # 같은 날짜를 고르는 세 가지 방법
 df_jan51 = df[df[&#x27;일시&#x27;].str.contains(&#x27;2018-01-05&#x27;)]
@@ -67,35 +83,38 @@ print(f&quot;df_jan51 :\n{df_jan51}&quot;)
 df_jan52 = df[df[&#x27;dt_YmdHM-1min&#x27;].dt.date == datetime(2018, 1, 5).date()]
 print(f&quot;df_jan52 :\n{df_jan52}&quot;)
 
-df_jan53 = df[(df[&#x27;dt_YmdHM-1min&#x27;] &gt;= &#x27;2018-01-12 00:00&#x27;) &amp; (df[&#x27;dt_YmdHM-1min&#x27;] &lt; &#x27;2018-01-13 00:00&#x27;)]
+df_jan53 = df[(df[&#x27;dt_YmdHM-1min&#x27;] &gt;= &#x27;2018-01-12 00:00&#x27;)
+              &amp; (df[&#x27;dt_YmdHM-1min&#x27;] &lt; &#x27;2018-01-13 00:00&#x27;)]
 print(f&quot;df_jan53 :\n{df_jan53}&quot;)</code></pre>
-<h2 id="code-Ⅳ-9">code Ⅳ-9. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅳ-10">code Ⅳ-10. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 from datetime import datetime, timedelta
 
-fig, ax1 = plt.subplots(figsize=(12.0, 4.0))
+fig, ax1 = plt.subplots(figsize=(7.5, 2.5))
 
 df_jan5 = df_jan52
 
 # 1) 기온: 왼쪽 y축
-Temp_line = ax1.plot(df_jan5[&#x27;dt_YmdHM-1min&#x27;], df_jan5[&#x27;기온(°C)&#x27;], label=&#x27;기온&#x27;, color=&#x27;red&#x27;)
+Temp_line = ax1.plot(df_jan5[&#x27;dt_YmdHM-1min&#x27;], df_jan5[&#x27;기온(°C)&#x27;], label=&#x27;기온&#x27;,
+                     color=&#x27;red&#x27;)
 
-ax1.set_xlabel(&#x27;일시&#x27;, fontsize = 14)
-ax1.set_ylabel(&#x27;기온 (°C)&#x27;, fontsize = 14, color=&#x27;red&#x27;)
+ax1.set_xlabel(&#x27;일시&#x27;, fontsize=12)
+ax1.set_ylabel(&#x27;기온 (°C)&#x27;, fontsize=12, color=&#x27;red&#x27;)
 ax1.tick_params(axis=&#x27;y&#x27;, labelcolor=&#x27;red&#x27;)
 
 # 2) 습도: x축을 공유하는 오른쪽 y축
 ax2 = ax1.twinx()
 
-Humi_line = ax2.plot(df_jan5[&#x27;dt_YmdHM-1min&#x27;], df_jan5[&#x27;습도(%)&#x27;], label=&#x27;습도&#x27;, color=&#x27;blue&#x27;)
+Humi_line = ax2.plot(df_jan5[&#x27;dt_YmdHM-1min&#x27;], df_jan5[&#x27;습도(%)&#x27;], label=&#x27;습도&#x27;,
+                     color=&#x27;blue&#x27;)
 
-ax2.set_ylabel(&#x27;상대습도 (%)&#x27;, fontsize = 14, color=&#x27;blue&#x27;)
+ax2.set_ylabel(&#x27;상대습도 (%)&#x27;, fontsize=12, color=&#x27;blue&#x27;)
 ax2.tick_params(axis=&#x27;y&#x27;, labelcolor=&#x27;blue&#x27;)
 
 ax1.set_title(&#x27;2018년 1월 5일의 기온과 상대습도의 변동 (관악산)&#x27;,
-          y=1.05,  # 제목 아래쪽 여백
-          fontdict={&#x27;fontsize&#x27;:18,&#x27;fontweight&#x27;:&#x27;bold&#x27;})
+          y=1.05,        # 제목 아래쪽 여백
+          fontdict={&#x27;fontsize&#x27;: 18, &#x27;fontweight&#x27;: &#x27;bold&#x27;})
 
 plt.xticks(rotation=45)  # 시각 눈금 겹침 방지
 
@@ -106,7 +125,7 @@ ax1.legend(lines1 + lines2, labels1 + labels2, loc=&#x27;upper left&#x27;)
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-10">code Ⅳ-10. <button class="copy">복사</button></h2><pre><code>import pandas as pd
+<h2 id="code-Ⅳ-11">code Ⅳ-11. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 import numpy as np
 
 df[&#x27;date&#x27;] = df[&#x27;dt_YmdHM-1min&#x27;].dt.date  # 날짜만(시각 제거)
@@ -137,7 +156,8 @@ print(f&quot;비가 내린 날의 비율: {percentage:.1f}%&quot;)
 
 # 4) 월별 비 온 날 수
 df[&#x27;month&#x27;] = df[&#x27;dt_YmdHM-1min&#x27;].dt.month
-monthly_rainy_days = df.groupby([&#x27;date&#x27;, &#x27;month&#x27;])[&#x27;누적강수량(mm)&#x27;].max().reset_index()
+monthly_rainy_days = (df.groupby([&#x27;date&#x27;, &#x27;month&#x27;])[&#x27;누적강수량(mm)&#x27;]
+                      .max().reset_index())
 monthly_rainy_days = monthly_rainy_days[monthly_rainy_days[&#x27;누적강수량(mm)&#x27;] &gt; 0]
 monthly_count = monthly_rainy_days.groupby(&#x27;month&#x27;).size()
 
@@ -146,7 +166,7 @@ months = [&#x27;1월&#x27;, &#x27;2월&#x27;, &#x27;3월&#x27;, &#x27;4월&#x27;
           &#x27;7월&#x27;, &#x27;8월&#x27;, &#x27;9월&#x27;, &#x27;10월&#x27;, &#x27;11월&#x27;, &#x27;12월&#x27;]
 for month_num, count in monthly_count.items():
     print(f&quot;{months[month_num-1]}: {count}일&quot;)</code></pre>
-<h2 id="code-Ⅳ-11">code Ⅳ-11. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅳ-12">code Ⅳ-12. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 import numpy as np
@@ -159,25 +179,28 @@ num_rainy_days = len(rainy_days)
 total_days = len(daily_max_rainfall)
 
 df[&#x27;month&#x27;] = df[&#x27;dt_YmdHM-1min&#x27;].dt.month
-monthly_rainy_days = df.groupby([&#x27;date&#x27;, &#x27;month&#x27;])[&#x27;누적강수량(mm)&#x27;].max().reset_index()
+monthly_rainy_days = (df.groupby([&#x27;date&#x27;, &#x27;month&#x27;])[&#x27;누적강수량(mm)&#x27;]
+                      .max().reset_index())
 monthly_rainy_days = monthly_rainy_days[monthly_rainy_days[&#x27;누적강수량(mm)&#x27;] &gt; 0]
 monthly_count = monthly_rainy_days.groupby(&#x27;month&#x27;).size()
 
-monthly_total_days = df.groupby(&#x27;month&#x27;)[&#x27;date&#x27;].nunique()  # 월별 관측 일수
+monthly_total_days = df.groupby(&#x27;month&#x27;)[&#x27;date&#x27;].nunique()    # 월별 관측 일수
 
-fig, axes = plt.subplots(2, 2, figsize=(12.0, 9.6))
-fig.suptitle(&#x27;2018년 강수량 분석 결과&#x27;, fontsize=16, fontweight=&#x27;bold&#x27;)
+fig, axes = plt.subplots(2, 2, figsize=(8.1, 6.4))
+fig.suptitle(&#x27;2018년 강수량 분석 결과&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 
 # 1) 파이 차트: 비 온 날의 비율
 ax1 = axes[0, 0]
 labels = [&#x27;비가 내린 날&#x27;, &#x27;비가 안 내린 날&#x27;]
 sizes = [num_rainy_days, total_days - num_rainy_days]
 colors = [&#x27;lightblue&#x27;, &#x27;lightcoral&#x27;]
-explode = (0.1, 0)  # 첫 조각을 약간 떼어 놓기
+explode = (0.1, 0)                                            # 첫 조각을 약간 떼어 놓기
 
-wedges, texts, autotexts = ax1.pie(sizes, labels=labels, colors=colors, autopct=&#x27;%1.1f%%&#x27;,
+wedges, texts, autotexts = ax1.pie(sizes, labels=labels, colors=colors,
+                                   autopct=&#x27;%1.1f%%&#x27;,
                                    explode=explode, startangle=90, shadow=True)
-ax1.set_title(f&#x27;전체 {total_days}일 중 비가 내린 날의 비율&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
+ax1.set_title(f&#x27;전체 {total_days}일 중 비가 내린 날의 비율&#x27;, fontsize=12,
+              fontweight=&#x27;bold&#x27;)
 
 # 2) 막대그래프: 월별 비 온 날 수
 ax2 = axes[0, 1]
@@ -187,18 +210,20 @@ month_nums = range(1, 13)
 
 rainy_counts = [monthly_count.get(i, 0) for i in month_nums]  # 비 온 날이 없는 달은 0
 
-bars = ax2.bar(months, rainy_counts, color=&#x27;skyblue&#x27;, alpha=0.7, edgecolor=&#x27;navy&#x27;, linewidth=1)
+bars = ax2.bar(months, rainy_counts, color=&#x27;skyblue&#x27;, alpha=0.7, edgecolor=&#x27;navy&#x27;,
+               linewidth=1)
 ax2.set_title(&#x27;월별 비오는 날 수&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 ax2.set_ylabel(&#x27;비오는 날 수&#x27;)
 ax2.set_xlabel(&#x27;월&#x27;)
 ax2.grid(True, alpha=0.3)
 
-for bar, count in zip(bars, rainy_counts):  # 막대 위에 날수 쓰기
+for bar, count in zip(bars, rainy_counts):                    # 막대 위에 날수 쓰기
     if count &gt; 0:
         ax2.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.1,
                 str(count), ha=&#x27;center&#x27;, va=&#x27;bottom&#x27;, fontweight=&#x27;bold&#x27;)
 
 ax2.tick_params(axis=&#x27;x&#x27;, rotation=45)
+ax2.set_ylim(0, max(rainy_counts) * 1.15)                     # 막대 숫자가 제목에 안 닿게
 
 # 3) 선 그래프: 월별 비 온 날의 비율
 ax3 = axes[1, 0]
@@ -216,15 +241,17 @@ ax3.set_ylabel(&#x27;비율 (%)&#x27;)
 ax3.set_xlabel(&#x27;월&#x27;)
 ax3.grid(True, alpha=0.3)
 ax3.tick_params(axis=&#x27;x&#x27;, rotation=45)
+ax3.set_ylim(top=max(monthly_percentages) * 1.15)             # 숫자가 제목에 닿지 않게
 
 for i, (month, percentage) in enumerate(zip(months, monthly_percentages)):
-    ax3.text(i, percentage + 1, f&#x27;{percentage:.1f}%&#x27;,
+    ax3.text(i, percentage + 1, f&#x27;{percentage:.0f}%&#x27;,         # 이웃 숫자와 붙지 않게 정수로
              ha=&#x27;center&#x27;, va=&#x27;bottom&#x27;, fontweight=&#x27;bold&#x27;, fontsize=9)
 
 # 4) 히스토그램: 비 온 날의 강수량 분포
 ax4 = axes[1, 1]
 rainfall_amounts = rainy_days[&#x27;누적강수량(mm)&#x27;].values
-ax4.hist(rainfall_amounts, bins=20, color=&#x27;lightgreen&#x27;, alpha=0.7, edgecolor=&#x27;darkgreen&#x27;)
+ax4.hist(rainfall_amounts, bins=20, color=&#x27;lightgreen&#x27;, alpha=0.7,
+         edgecolor=&#x27;darkgreen&#x27;)
 ax4.set_title(&#x27;비가 내린 날의 강수량 분포&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 ax4.set_xlabel(&#x27;누적강수량 (mm)&#x27;)
 ax4.set_ylabel(&#x27;빈도&#x27;)
@@ -232,7 +259,7 @@ ax4.grid(True, alpha=0.3)
 
 mean_rainfall = rainfall_amounts.mean()
 ax4.axvline(mean_rainfall, color=&#x27;red&#x27;, linestyle=&#x27;--&#x27;, linewidth=2,
-            label=f&#x27;평균: {mean_rainfall:.1f}mm&#x27;)
+            label=f&#x27;평균: {mean_rainfall:.1f} mm&#x27;)
 ax4.legend()
 
 plt.tight_layout()
@@ -249,21 +276,23 @@ seasons = {
 
 for season, months_in_season in seasons.items():
     season_rainy_days = sum(monthly_count.get(month, 0) for month in months_in_season)
-    season_total_days = sum(monthly_total_days.get(month, 0) for month in months_in_season)
+    season_total_days = sum(monthly_total_days.get(month,
+                                                   0) for month in months_in_season)
     season_percentage = (season_rainy_days / season_total_days) * 100
     print(f&quot;{season}: {season_rainy_days}일 ({season_percentage:.1f}%)&quot;)
 
 print(f&quot;\n=== 강수량 통계 요약 ===&quot;)
 print(f&quot;비가 내린 날 수: {num_rainy_days}일&quot;)
-print(f&quot;평균 강수량: {rainy_days[&#x27;누적강수량(mm)&#x27;].mean():.2f}mm&quot;)
-print(f&quot;최대 강수량: {rainy_days[&#x27;누적강수량(mm)&#x27;].max():.2f}mm&quot;)
-print(f&quot;최소 강수량: {rainy_days[&#x27;누적강수량(mm)&#x27;].min():.2f}mm&quot;)
-print(f&quot;중간값: {rainy_days[&#x27;누적강수량(mm)&#x27;].median():.2f}mm&quot;)</code></pre>
-<h2 id="code-Ⅳ-12">code Ⅳ-12. <button class="copy">복사</button></h2><pre><code>import pandas as pd
+print(f&quot;평균 강수량: {rainy_days[&#x27;누적강수량(mm)&#x27;].mean():.2f} mm&quot;)
+print(f&quot;최대 강수량: {rainy_days[&#x27;누적강수량(mm)&#x27;].max():.2f} mm&quot;)
+print(f&quot;최소 강수량: {rainy_days[&#x27;누적강수량(mm)&#x27;].min():.2f} mm&quot;)
+print(f&quot;중간값: {rainy_days[&#x27;누적강수량(mm)&#x27;].median():.2f} mm&quot;)</code></pre>
+<h2 id="code-Ⅳ-13">code Ⅳ-13. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 import numpy as np
 from datetime import datetime
 
-def calculate_temperature_averages(df, datetime_col=&#x27;dt_YmdHM-1min&#x27;, temp_col=&#x27;기온(°C)&#x27;):
+def calculate_temperature_averages(df, datetime_col=&#x27;dt_YmdHM-1min&#x27;,
+                                   temp_col=&#x27;기온(°C)&#x27;):
     &quot;&quot;&quot;
     일평균 기온과 월평균 기온을 두 가지 방법으로 계산
     
@@ -286,14 +315,17 @@ def calculate_temperature_averages(df, datetime_col=&#x27;dt_YmdHM-1min&#x27;, t
     daily_extremes = df.groupby(&#x27;date&#x27;)[temp_col].agg([&#x27;min&#x27;, &#x27;max&#x27;]).reset_index()
     daily_extremes.columns = [&#x27;date&#x27;, &#x27;daily_min&#x27;, &#x27;daily_max&#x27;]
 
-    daily_extremes[&#x27;daily_avg_method1&#x27;] = (daily_extremes[&#x27;daily_min&#x27;] + daily_extremes[&#x27;daily_max&#x27;]) / 2
+    daily_extremes[&#x27;daily_avg_method1&#x27;] = (daily_extremes[&#x27;daily_min&#x27;]
+                                           + daily_extremes[&#x27;daily_max&#x27;]) / 2
 
     print(&quot;일별 최고/최저 기온 및 일평균 기온:&quot;)
     print(daily_extremes.head(10))
 
     # 월평균 = 일평균들의 평균
-    daily_extremes[&#x27;year_month&#x27;] = pd.to_datetime(daily_extremes[&#x27;date&#x27;]).dt.to_period(&#x27;M&#x27;)
-    monthly_avg_method1 = daily_extremes.groupby(&#x27;year_month&#x27;)[&#x27;daily_avg_method1&#x27;].mean().reset_index()
+    daily_extremes[&#x27;year_month&#x27;] = (pd.to_datetime(daily_extremes[&#x27;date&#x27;])
+                                    .dt.to_period(&#x27;M&#x27;))
+    monthly_avg_method1 = (daily_extremes.groupby(&#x27;year_month&#x27;)[&#x27;daily_avg_method1&#x27;]
+                           .mean().reset_index())
     monthly_avg_method1.columns = [&#x27;year_month&#x27;, &#x27;monthly_avg_method1&#x27;]
 
     print(&quot;\n월평균 기온 (방법 1):&quot;)
@@ -323,7 +355,8 @@ def calculate_temperature_averages(df, datetime_col=&#x27;dt_YmdHM-1min&#x27;, t
 
     daily_comparison = pd.merge(daily_extremes[[&#x27;date&#x27;, &#x27;daily_avg_method1&#x27;]],
                                daily_avg_method2, on=&#x27;date&#x27;)
-    daily_comparison[&#x27;daily_difference&#x27;] = daily_comparison[&#x27;daily_avg_method1&#x27;] - daily_comparison[&#x27;daily_avg_method2&#x27;]
+    daily_comparison[&#x27;daily_difference&#x27;] = (daily_comparison[&#x27;daily_avg_method1&#x27;]
+                                            - daily_comparison[&#x27;daily_avg_method2&#x27;])
 
     print(&quot;일평균 기온 비교:&quot;)
     print(daily_comparison.head(10))
@@ -333,8 +366,11 @@ def calculate_temperature_averages(df, datetime_col=&#x27;dt_YmdHM-1min&#x27;, t
     print(f&quot;최소 차이: {daily_comparison[&#x27;daily_difference&#x27;].min():.3f}°C&quot;)
     print(f&quot;표준편차: {daily_comparison[&#x27;daily_difference&#x27;].std():.3f}°C&quot;)
 
-    monthly_comparison = pd.merge(monthly_avg_method1, monthly_avg_method2, on=&#x27;year_month&#x27;)
-    monthly_comparison[&#x27;monthly_difference&#x27;] = monthly_comparison[&#x27;monthly_avg_method1&#x27;] - monthly_comparison[&#x27;monthly_avg_method2&#x27;]
+    monthly_comparison = pd.merge(monthly_avg_method1, monthly_avg_method2,
+                                  on=&#x27;year_month&#x27;)
+    monthly_comparison[&#x27;monthly_difference&#x27;] = (
+        monthly_comparison[&#x27;monthly_avg_method1&#x27;]
+        - monthly_comparison[&#x27;monthly_avg_method2&#x27;])
 
     print(&quot;\n월평균 기온 비교:&quot;)
     print(monthly_comparison)
@@ -363,8 +399,8 @@ def plot_temperature_comparison(results):
     import matplotlib.dates as mdates
     from matplotlib import font_manager
 
-    fig, axes = plt.subplots(2, 2, figsize=(12.0, 9.6))
-    fig.suptitle(&#x27;기온 계산 방법 비교&#x27;, fontsize=16, fontweight=&#x27;bold&#x27;)
+    fig, axes = plt.subplots(2, 2, figsize=(8.1, 6.4))
+    fig.suptitle(&#x27;기온 계산 방법 비교&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 
     daily_comp = results[&#x27;daily_comparison&#x27;]
     dates = pd.to_datetime(daily_comp[&#x27;date&#x27;])
@@ -373,13 +409,14 @@ def plot_temperature_comparison(results):
                     label=&#x27;방법 1 (최고+최저)/2&#x27;, alpha=0.7)
     axes[0, 0].plot(dates, daily_comp[&#x27;daily_avg_method2&#x27;],
                     label=&#x27;방법 2 (전체 평균)&#x27;, alpha=0.7)
-    axes[0, 0].set_title(&#x27;일평균 기온 비교&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+    axes[0, 0].set_title(&#x27;일평균 기온 비교&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
     axes[0, 0].set_ylabel(&#x27;기온 (°C)&#x27;)
     axes[0, 0].legend()
     axes[0, 0].grid(True, alpha=0.3)
 
     axes[0, 1].plot(dates, daily_comp[&#x27;daily_difference&#x27;], color=&#x27;red&#x27;, alpha=0.7)
-    axes[0, 1].set_title(&#x27;일평균 기온 차이 (방법1 - 방법2)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+    axes[0, 1].set_title(&#x27;일평균 기온 차이 (방법1 - 방법2)&#x27;, fontsize=12,
+                         fontweight=&#x27;bold&#x27;)
     axes[0, 1].set_ylabel(&#x27;기온 차이 (°C)&#x27;)
     axes[0, 1].axhline(y=0, color=&#x27;black&#x27;, linestyle=&#x27;--&#x27;, alpha=0.5)
     axes[0, 1].grid(True, alpha=0.3)
@@ -395,7 +432,7 @@ def plot_temperature_comparison(results):
                    width, label=&#x27;방법 1&#x27;, alpha=0.7)
     axes[1, 0].bar([x + width/2 for x in x_pos], monthly_comp[&#x27;monthly_avg_method2&#x27;],
                    width, label=&#x27;방법 2&#x27;, alpha=0.7)
-    axes[1, 0].set_title(&#x27;월평균 기온 비교&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+    axes[1, 0].set_title(&#x27;월평균 기온 비교&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
     axes[1, 0].set_ylabel(&#x27;기온 (°C)&#x27;)
     axes[1, 0].set_xlabel(&#x27;월&#x27;)
     axes[1, 0].set_xticks(x_pos)
@@ -404,7 +441,8 @@ def plot_temperature_comparison(results):
     axes[1, 0].grid(True, alpha=0.3)
 
     axes[1, 1].bar(x_pos, monthly_comp[&#x27;monthly_difference&#x27;], color=&#x27;red&#x27;, alpha=0.7)
-    axes[1, 1].set_title(&#x27;월평균 기온 차이 (방법1 - 방법2)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+    axes[1, 1].set_title(&#x27;월평균 기온 차이 (방법1 - 방법2)&#x27;, fontsize=12,
+                         fontweight=&#x27;bold&#x27;)
     axes[1, 1].set_ylabel(&#x27;기온 차이 (°C)&#x27;)
     axes[1, 1].set_xlabel(&#x27;월&#x27;)
     axes[1, 1].set_xticks(x_pos)
@@ -412,20 +450,24 @@ def plot_temperature_comparison(results):
     axes[1, 1].axhline(y=0, color=&#x27;black&#x27;, linestyle=&#x27;--&#x27;, alpha=0.5)
     axes[1, 1].grid(True, alpha=0.3)
 
+    # 날짜 눈금은 두 달 간격, 「월」만 표시
+    for ax in (axes[0, 0], axes[0, 1]):
+        ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter(&#x27;%m월&#x27;))
     plt.tight_layout()
     plt.show()
 
 results = calculate_temperature_averages(df, &#x27;dt_YmdHM-1min&#x27;, &#x27;기온(°C)&#x27;)
 
 plot_temperature_comparison(results)</code></pre>
-<h2 id="code-Ⅳ-13">code Ⅳ-13. <button class="copy">복사</button></h2><pre><code># resample()만으로는 값이 아니라 Resampler 객체
+<h2 id="code-Ⅳ-14">code Ⅳ-14. <button class="copy">복사</button></h2><pre><code># resample()만으로는 값이 아니라 Resampler 객체
 print(&quot;type(df.resample(&#x27;D&#x27;): {}&quot;.format(type(df.resample(&#x27;D&#x27;))))
 print(&quot;df.resample(&#x27;D&#x27;) :&quot;, df.resample(&#x27;D&#x27;))
 
 # 하루(&#x27;D&#x27;) 단위로 묶어 날마다 최댓값
 df_daily_max = df.resample(&#x27;D&#x27;).max()
 print(&quot;df_daily_max :\n{}&quot;.format(df_daily_max))</code></pre>
-<h2 id="code-Ⅳ-14">code Ⅳ-14. <button class="copy">복사</button></h2><pre><code>print(f&quot;원본 데이터 형태: {df.shape}&quot;)
+<h2 id="code-Ⅳ-15">code Ⅳ-15. <button class="copy">복사</button></h2><pre><code>print(f&quot;원본 데이터 형태: {df.shape}&quot;)
 print(f&quot;인덱스 타입: {type(df.index)}&quot;)
 print(f&quot;인덱스 빈도: {df.index.freq}&quot;)
 print(f&quot;인덱스 범위: {df.index.min()} ~ {df.index.max()}&quot;)
@@ -480,11 +522,13 @@ print(&quot;=&quot;*30)
 print(&quot;df.resample(&#x27;ME&#x27;).max().index: {}&quot;.format(df.resample(&#x27;ME&#x27;).max().index))
 
 print(&quot;=&quot;*30)
-print(&quot;df.resample(&#x27;ME&#x27;).max().index.month: {}&quot;.format(df.resample(&#x27;ME&#x27;).max().index.month))
-print(&quot;df.resample(&#x27;ME&#x27;).max().index.month_name(): {}&quot;.format(df.resample(&#x27;ME&#x27;).max().index.month_name()))
+print(&quot;df.resample(&#x27;ME&#x27;).max().index.month: {}&quot;.format(
+    df.resample(&#x27;ME&#x27;).max().index.month))
+print(&quot;df.resample(&#x27;ME&#x27;).max().index.month_name(): {}&quot;.format(
+    df.resample(&#x27;ME&#x27;).max().index.month_name()))
 print(f&quot;YYYY-MM: {df.resample(&#x27;ME&#x27;).max().index.strftime(&#x27;%Y-%m&#x27;)[:5].values}&quot;)
 print(f&quot;Month Year: {df.resample(&#x27;ME&#x27;).max().index.strftime(&#x27;%B %Y&#x27;)[:5].values}&quot;)</code></pre>
-<h2 id="code-Ⅳ-15">code Ⅳ-15. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅳ-16">code Ⅳ-16. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 import numpy as np
@@ -502,7 +546,7 @@ print(&quot;일별 통계 데이터:&quot;)
 print(daily_stats[[&#x27;일평균기온&#x27;, &#x27;일최고기온&#x27;, &#x27;일최저기온&#x27;, &#x27;일평균습도&#x27;]].head())
 print(f&quot;\n데이터 형태: {daily_stats.shape}&quot;)
 
-plt.figure(figsize=(12.0, 10.0))
+plt.figure(figsize=(7.7, 6.4))
 
 # 1) 박스플롯: 기온 분포
 plt.subplot(3, 2, 1)
@@ -515,7 +559,7 @@ colors = [&#x27;lightblue&#x27;, &#x27;lightcoral&#x27;, &#x27;lightcyan&#x27;]
 bp = plt.boxplot(box_data, tick_labels=box_labels, patch_artist=True)
 for patch, color in zip(bp[&#x27;boxes&#x27;], colors):
     patch.set_facecolor(color)
-plt.title(&#x27;일별 기온 분포 (박스플롯)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+plt.title(&#x27;일별 기온 분포 (박스플롯)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 plt.ylabel(&#x27;기온 (°C)&#x27;)
 plt.grid(True, alpha=0.3)
 
@@ -527,36 +571,37 @@ daily_stats_copy[&#x27;월&#x27;] = daily_stats_copy.index.month
 
 heatmap_data = daily_stats_copy.groupby([&#x27;연도&#x27;, &#x27;월&#x27;])[&#x27;일평균기온&#x27;].mean().unstack()
 
-sns.heatmap(heatmap_data, annot=True, fmt=&#x27;.1f&#x27;, cmap=&#x27;RdYlBu_r&#x27;,
-            cbar_kws={&#x27;label&#x27;: &#x27;기온 (°C)&#x27;})
-plt.title(&#x27;월별 일평균 기온 히트맵 (2018년)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+sns.heatmap(heatmap_data, annot=True, fmt=&#x27;.0f&#x27;, annot_kws={&#x27;size&#x27;: 10},
+            cmap=&#x27;RdYlBu_r&#x27;, cbar_kws={&#x27;label&#x27;: &#x27;기온 (°C)&#x27;})
+plt.title(&#x27;월별 일평균 기온 히트맵 (2018년)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 plt.xlabel(&#x27;월&#x27;)
 plt.ylabel(&#x27;연도&#x27;)
 
 # 3) 시계열: 기온 변화
-plt.subplot(3, 2, (3, 4))  # 3 · 4번 칸을 합쳐 넓게
+plt.subplot(3, 2, (3, 4))                                         # 3 · 4번 칸을 합쳐 넓게
 plt.plot(daily_stats.index, daily_stats[&#x27;일평균기온&#x27;],
          linewidth=1, label=&#x27;일평균기온&#x27;, color=&#x27;blue&#x27;, alpha=0.7)
 plt.plot(daily_stats.index, daily_stats[&#x27;일최고기온&#x27;],
          linewidth=1, label=&#x27;일최고기온&#x27;, color=&#x27;red&#x27;, alpha=0.7)
 plt.plot(daily_stats.index, daily_stats[&#x27;일최저기온&#x27;],
          linewidth=1, label=&#x27;일최저기온&#x27;, color=&#x27;cyan&#x27;, alpha=0.7)
-plt.title(&#x27;일별 기온 변화 (시계열)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+plt.title(&#x27;일별 기온 변화 (시계열)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 plt.xlabel(&#x27;날짜&#x27;)
 plt.ylabel(&#x27;기온 (°C)&#x27;)
-plt.legend()
+plt.legend(loc=&#x27;lower center&#x27;, ncol=3)                            # 여름 아래쪽 빈 곳에
 plt.grid(True, alpha=0.3)
 plt.xticks(rotation=45)
 
 # 4) 영역 그래프: 기온 범위
-plt.subplot(3, 2, (5, 6))  # 5 · 6번 칸을 합쳐 넓게
+plt.subplot(3, 2, (5, 6))                                         # 5 · 6번 칸을 합쳐 넓게
 daily_stats[&#x27;기온범위&#x27;] = daily_stats[&#x27;일최고기온&#x27;] - daily_stats[&#x27;일최저기온&#x27;]
 
-sample_idx = daily_stats.index[::7]  # 7일 간격
+sample_idx = daily_stats.index[::7]                               # 7일 간격
 sample_data = daily_stats.loc[sample_idx]
 
 plt.fill_between(sample_data.index, sample_data[&#x27;일최저기온&#x27;],
-                sample_data[&#x27;일최고기온&#x27;], alpha=0.3, color=&#x27;orange&#x27;, label=&#x27;기온 범위&#x27;)
+                sample_data[&#x27;일최고기온&#x27;], alpha=0.3, color=&#x27;orange&#x27;,
+                label=&#x27;기온 범위&#x27;)
 plt.plot(sample_data.index, sample_data[&#x27;일평균기온&#x27;],
          color=&#x27;darkblue&#x27;, linewidth=2, label=&#x27;일평균기온&#x27;)
 plt.plot(sample_data.index, sample_data[&#x27;일최고기온&#x27;],
@@ -564,10 +609,11 @@ plt.plot(sample_data.index, sample_data[&#x27;일최고기온&#x27;],
 plt.plot(sample_data.index, sample_data[&#x27;일최저기온&#x27;],
          color=&#x27;blue&#x27;, linewidth=1, linestyle=&#x27;--&#x27;, label=&#x27;일최저기온&#x27;)
 
-plt.title(&#x27;일별 기온 범위 (영역 그래프, 7일 간격 샘플링)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+plt.title(&#x27;일별 기온 범위 (영역 그래프, 7일 간격 샘플링)&#x27;, fontsize=12,
+          fontweight=&#x27;bold&#x27;)
 plt.xlabel(&#x27;날짜&#x27;)
 plt.ylabel(&#x27;기온 (°C)&#x27;)
-plt.legend()
+plt.legend(loc=&#x27;lower center&#x27;, ncol=4, bbox_to_anchor=(0.56, 0))  # 데이터를 가리지 않게
 plt.grid(True, alpha=0.3)
 plt.xticks(rotation=45)
 
@@ -583,12 +629,14 @@ print(f&quot;평균 기온 범위: {daily_stats[&#x27;기온범위&#x27;].mean()
 # 극값과 그 날짜
 max_temp_date = daily_stats[&#x27;일평균기온&#x27;].idxmax()
 min_temp_date = daily_stats[&#x27;일평균기온&#x27;].idxmin()
-print(f&quot;\n일평균기온이 가장 높은 날: {daily_stats.loc[max_temp_date, &#x27;일평균기온&#x27;]:.2f}°C &quot;
+print(f&quot;\n일평균기온이 가장 높은 날: &quot;
+      f&quot;{daily_stats.loc[max_temp_date, &#x27;일평균기온&#x27;]:.2f}°C &quot;
       f&quot;({max_temp_date.strftime(&#x27;%Y년 %m월 %d일&#x27;)})&quot;)
-print(f&quot;일평균기온이 가장 낮은 날: {daily_stats.loc[min_temp_date, &#x27;일평균기온&#x27;]:.2f}°C &quot;
+print(f&quot;일평균기온이 가장 낮은 날: &quot;
+      f&quot;{daily_stats.loc[min_temp_date, &#x27;일평균기온&#x27;]:.2f}°C &quot;
       f&quot;({min_temp_date.strftime(&#x27;%Y년 %m월 %d일&#x27;)})&quot;)
 
-print(&quot;\n=== 계절별 평균 기온 ===&quot;)
+print(&quot;\n=== 월별 평균 기온(계절 표시) ===&quot;)
 seasonal_avg = daily_stats.groupby(daily_stats.index.month).agg({
     &#x27;일평균기온&#x27;: &#x27;mean&#x27;,
     &#x27;일최고기온&#x27;: &#x27;mean&#x27;,
@@ -604,11 +652,11 @@ for month, row in seasonal_avg.iterrows():
           f&quot;최고 {row[&#x27;일최고기온&#x27;]:.1f}°C, 최저 {row[&#x27;일최저기온&#x27;]:.1f}°C&quot;)
 
 print(&quot;\n=== 일별 기온 변화 분석 ===&quot;)
-daily_stats[&#x27;기온변화&#x27;] = daily_stats[&#x27;일평균기온&#x27;].diff()  # 바로 앞 값과의 차
+daily_stats[&#x27;기온변화&#x27;] = daily_stats[&#x27;일평균기온&#x27;].diff()        # 바로 앞 값과의 차
 print(f&quot;평균 일일 기온 변화: {daily_stats[&#x27;기온변화&#x27;].mean():.2f}°C&quot;)
 print(f&quot;최대 일일 기온 상승: {daily_stats[&#x27;기온변화&#x27;].max():.2f}°C&quot;)
 print(f&quot;최대 일일 기온 하락: {daily_stats[&#x27;기온변화&#x27;].min():.2f}°C&quot;)</code></pre>
-<h2 id="code-Ⅳ-16">code Ⅳ-16. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅳ-17">code Ⅳ-17. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 import numpy as np
@@ -625,7 +673,7 @@ print(&quot;월별 통계 데이터:&quot;)
 print(monthly_stats.head())
 print(f&quot;\n데이터 형태: {monthly_stats.shape}&quot;)
 
-plt.figure(figsize=(12.0, 8.0))
+plt.figure(figsize=(8.8, 5.8))
 
 # 1) 시계열: 월평균 · 최고 · 최저 기온
 plt.subplot(2, 2, 1)
@@ -635,7 +683,7 @@ plt.plot(monthly_stats.index, monthly_stats[&#x27;월최고기온&#x27;],
          marker=&#x27;^&#x27;, linewidth=2, label=&#x27;월최고기온&#x27;, color=&#x27;red&#x27;)
 plt.plot(monthly_stats.index, monthly_stats[&#x27;월최저기온&#x27;],
          marker=&#x27;v&#x27;, linewidth=2, label=&#x27;월최저기온&#x27;, color=&#x27;cyan&#x27;)
-plt.title(&#x27;월별 기온 변화 (시계열)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+plt.title(&#x27;월별 기온 변화 (시계열)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 plt.xlabel(&#x27;날짜&#x27;)
 plt.ylabel(&#x27;기온 (°C)&#x27;)
 plt.legend()
@@ -644,14 +692,15 @@ plt.xticks(rotation=45)
 
 # 2) 박스플롯
 plt.subplot(2, 2, 2)
-box_data = [monthly_stats[&#x27;월평균기온&#x27;], monthly_stats[&#x27;월최고기온&#x27;], monthly_stats[&#x27;월최저기온&#x27;]]
+box_data = [monthly_stats[&#x27;월평균기온&#x27;], monthly_stats[&#x27;월최고기온&#x27;],
+            monthly_stats[&#x27;월최저기온&#x27;]]
 box_labels = [&#x27;월평균기온&#x27;, &#x27;월최고기온&#x27;, &#x27;월최저기온&#x27;]
 colors = [&#x27;lightblue&#x27;, &#x27;lightcoral&#x27;, &#x27;lightcyan&#x27;]
 
 bp = plt.boxplot(box_data, tick_labels=box_labels, patch_artist=True)
 for patch, color in zip(bp[&#x27;boxes&#x27;], colors):
     patch.set_facecolor(color)
-plt.title(&#x27;월별 기온 분포 (박스플롯)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+plt.title(&#x27;월별 기온 분포 (박스플롯)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 plt.ylabel(&#x27;기온 (°C)&#x27;)
 plt.grid(True, alpha=0.3)
 
@@ -665,9 +714,9 @@ heatmap_data = monthly_stats_copy.pivot_table(
     values=&#x27;월평균기온&#x27;, index=&#x27;연도&#x27;, columns=&#x27;월&#x27;, aggfunc=&#x27;mean&#x27;
 )
 
-sns.heatmap(heatmap_data, annot=True, fmt=&#x27;.1f&#x27;, cmap=&#x27;RdYlBu_r&#x27;,
-            cbar_kws={&#x27;label&#x27;: &#x27;기온 (°C)&#x27;})
-plt.title(&#x27;월평균 기온 히트맵 (2018년)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+sns.heatmap(heatmap_data, annot=True, fmt=&#x27;.0f&#x27;, annot_kws={&#x27;size&#x27;: 10},
+            cmap=&#x27;RdYlBu_r&#x27;, cbar_kws={&#x27;label&#x27;: &#x27;기온 (°C)&#x27;})
+plt.title(&#x27;월평균 기온 히트맵 (2018년)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 plt.xlabel(&#x27;월&#x27;)
 plt.ylabel(&#x27;연도&#x27;)
 
@@ -676,7 +725,8 @@ plt.subplot(2, 2, 4)
 monthly_stats[&#x27;기온범위&#x27;] = monthly_stats[&#x27;월최고기온&#x27;] - monthly_stats[&#x27;월최저기온&#x27;]
 
 plt.fill_between(monthly_stats.index, monthly_stats[&#x27;월최저기온&#x27;],
-                monthly_stats[&#x27;월최고기온&#x27;], alpha=0.3, color=&#x27;orange&#x27;, label=&#x27;기온 범위&#x27;)
+                monthly_stats[&#x27;월최고기온&#x27;], alpha=0.3, color=&#x27;orange&#x27;,
+                label=&#x27;기온 범위&#x27;)
 plt.plot(monthly_stats.index, monthly_stats[&#x27;월평균기온&#x27;],
          color=&#x27;darkblue&#x27;, linewidth=2, label=&#x27;월평균기온&#x27;)
 plt.plot(monthly_stats.index, monthly_stats[&#x27;월최고기온&#x27;],
@@ -684,7 +734,7 @@ plt.plot(monthly_stats.index, monthly_stats[&#x27;월최고기온&#x27;],
 plt.plot(monthly_stats.index, monthly_stats[&#x27;월최저기온&#x27;],
          color=&#x27;blue&#x27;, linewidth=1, linestyle=&#x27;--&#x27;, label=&#x27;월최저기온&#x27;)
 
-plt.title(&#x27;월별 기온 범위 (영역 그래프)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;)
+plt.title(&#x27;월별 기온 범위 (영역 그래프)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 plt.xlabel(&#x27;날짜&#x27;)
 plt.ylabel(&#x27;기온 (°C)&#x27;)
 plt.legend()
@@ -703,10 +753,12 @@ print(f&quot;평균 기온 범위: {monthly_stats[&#x27;기온범위&#x27;].mean
 # 극값과 그 달
 max_temp_date = monthly_stats[&#x27;월최고기온&#x27;].idxmax()
 min_temp_date = monthly_stats[&#x27;월최저기온&#x27;].idxmin()
-print(f&quot;\n최고 기온 기록: {monthly_stats.loc[max_temp_date, &#x27;월최고기온&#x27;]:.2f}°C ({max_temp_date.strftime(&#x27;%Y년 %m월&#x27;)})&quot;)
-print(f&quot;최저 기온 기록: {monthly_stats.loc[min_temp_date, &#x27;월최저기온&#x27;]:.2f}°C ({min_temp_date.strftime(&#x27;%Y년 %m월&#x27;)})&quot;)
+print(f&quot;\n최고 기온 기록: {monthly_stats.loc[max_temp_date, &#x27;월최고기온&#x27;]:.2f}°C &quot;
+      f&quot;({max_temp_date.strftime(&#x27;%Y년 %m월&#x27;)})&quot;)
+print(f&quot;최저 기온 기록: {monthly_stats.loc[min_temp_date, &#x27;월최저기온&#x27;]:.2f}°C &quot;
+      f&quot;({min_temp_date.strftime(&#x27;%Y년 %m월&#x27;)})&quot;)
 
-print(&quot;\n=== 계절별 평균 기온 ===&quot;)
+print(&quot;\n=== 월별 평균 기온(계절 표시) ===&quot;)
 seasonal_avg = monthly_stats.groupby(monthly_stats.index.month).agg({
     &#x27;월평균기온&#x27;: &#x27;mean&#x27;,
     &#x27;월최고기온&#x27;: &#x27;mean&#x27;,
@@ -720,7 +772,7 @@ for month, row in seasonal_avg.iterrows():
     season = seasons[month]
     print(f&quot;{month}월 ({season}): 평균 {row[&#x27;월평균기온&#x27;]:.1f}°C, &quot;
           f&quot;최고 {row[&#x27;월최고기온&#x27;]:.1f}°C, 최저 {row[&#x27;월최저기온&#x27;]:.1f}°C&quot;)</code></pre>
-<h2 id="code-Ⅳ-17">code Ⅳ-17. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅳ-18">code Ⅳ-18. <button class="copy">복사</button></h2><pre><code>import numpy as np
 
 # 연습용 가상 데이터
 ws = np.random.random(100) * 6        # 풍속 0~6 m/s
@@ -732,10 +784,10 @@ print(&quot;wd : {}&quot;.format(wd))
 from matplotlib import pyplot as plt
 from windrose import WindroseAxes
 
-ax = WindroseAxes.from_ax()  # 바람장미용 극좌표 축
+ax = WindroseAxes.from_ax()           # 바람장미용 극좌표 축
 
 ax.bar(wd, ws)</code></pre>
-<h2 id="code-Ⅳ-18">code Ⅳ-18. <button class="copy">복사</button></h2><pre><code># windrose가 쓰는 열 이름으로 복사
+<h2 id="code-Ⅳ-19">code Ⅳ-19. <button class="copy">복사</button></h2><pre><code># windrose가 쓰는 열 이름으로 복사
 df[&#x27;speed&#x27;] = df[&#x27;풍속(m/s)&#x27;]
 df[&#x27;direction&#x27;] = df[&#x27;풍향(deg)&#x27;]
 
@@ -745,7 +797,7 @@ import matplotlib.pyplot as plt
 from windrose import WindroseAxes
 import seaborn as sns
 
-fig = plt.figure(figsize=(12, 10))
+fig = plt.figure(figsize=(7.7, 6.4))
 
 colors = plt.cm.viridis
 
@@ -753,32 +805,32 @@ colors = plt.cm.viridis
 ax1 = fig.add_subplot(2, 2, 1, projection=&quot;windrose&quot;)
 ax1.bar(df[&#x27;direction&#x27;], df[&#x27;speed&#x27;], normed=True, opening=0.8,
         edgecolor=&#x27;white&#x27;, cmap=colors)  # normed: 빈도를 %로
-ax1.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.1, 1))
-ax1.set_title(&#x27;막대형 바람장미&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;, pad=20)
+ax1.set_title(&#x27;막대형 바람장미&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;, pad=14)
 
 # 2) 박스형
 ax2 = fig.add_subplot(2, 2, 2, projection=&quot;windrose&quot;)
 ax2.box(df[&#x27;direction&#x27;], df[&#x27;speed&#x27;], normed=True, cmap=colors)
-ax2.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.1, 1))
-ax2.set_title(&#x27;박스형 바람장미&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;, pad=20)
+ax2.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.08, 1),
+               fontsize=9, title_fontsize=10)
+ax2.set_title(&#x27;박스형 바람장미&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;, pad=14)
 
 # 3) 등고선 채움형
 ax3 = fig.add_subplot(2, 2, 3, projection=&quot;windrose&quot;)
 ax3.contourf(df[&#x27;direction&#x27;], df[&#x27;speed&#x27;], normed=True, cmap=colors)
-ax3.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.1, 1))
-ax3.set_title(&#x27;등고선 채움형 바람장미&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;, pad=20)
+ax3.set_title(&#x27;등고선 채움형 바람장미&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;, pad=14)
 
 # 4) 등고선형
 ax4 = fig.add_subplot(2, 2, 4, projection=&quot;windrose&quot;)
 ax4.contour(df[&#x27;direction&#x27;], df[&#x27;speed&#x27;], normed=True, cmap=colors)
-ax4.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.1, 1))
-ax4.set_title(&#x27;등고선형 바람장미&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;, pad=20)
+ax4.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.08, 1),
+               fontsize=9, title_fontsize=10)
+ax4.set_title(&#x27;등고선형 바람장미&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;, pad=14)
 
 fig.suptitle(&#x27;바람장미 분석 - 4가지 시각화 유형 비교&#x27;,
-             fontsize=18, fontweight=&#x27;bold&#x27;, y=1.01)
+             fontsize=12, fontweight=&#x27;bold&#x27;, y=0.99)
 
 plt.tight_layout()
-plt.subplots_adjust(top=0.93, hspace=0.3, wspace=0.3)
+plt.subplots_adjust(top=0.84, hspace=0.45, wspace=0.15, right=0.76)
 
 plt.show()
 
@@ -788,7 +840,7 @@ print(f&quot;풍속 범위: {df[&#x27;speed&#x27;].min():.1f} - {df[&#x27;speed&
 print(f&quot;풍향 범위: {df[&#x27;direction&#x27;].min():.1f} - {df[&#x27;direction&#x27;].max():.1f} degrees&quot;)
 print(f&quot;평균 풍속: {df[&#x27;speed&#x27;].mean():.2f} m/s&quot;)
 print(f&quot;최빈 풍향: {df[&#x27;direction&#x27;].mode().values[0]:.1f} degrees&quot;)</code></pre>
-<h2 id="code-Ⅳ-19">code Ⅳ-19. <button class="copy">복사</button></h2><pre><code>import pandas as pd
+<h2 id="code-Ⅳ-20">code Ⅳ-20. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from windrose import WindroseAxes
@@ -811,43 +863,48 @@ def mean_wind(rule):
 df_daily = mean_wind(&#x27;D&#x27;)
 df_monthly = mean_wind(&#x27;ME&#x27;)
 
-fig = plt.figure(figsize=(12, 10))
+# 네 그림이 범례(풍속 구간)를 함께 쓰도록 구간을 맞춤
+wbins = np.linspace(0, np.ceil(df_daily[&#x27;speed&#x27;].max()), 6)
+
+fig = plt.figure(figsize=(7.7, 6.4))
 
 colors = plt.cm.viridis
 
 # 1) 일평균, 막대형
 ax1 = fig.add_subplot(2, 2, 1, projection=&quot;windrose&quot;)
 ax1.bar(df_daily[&#x27;direction&#x27;], df_daily[&#x27;speed&#x27;], normed=True, opening=0.8,
-        edgecolor=&#x27;white&#x27;, cmap=colors)
-ax1.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.1, 1))
-ax1.set_title(&#x27;막대형 바람장미 (일평균)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;, pad=20)
+        bins=wbins, edgecolor=&#x27;white&#x27;, cmap=colors)
+ax1.set_title(&#x27;막대형 바람장미 (일평균)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;, pad=14)
 
 # 2) 월평균, 막대형
 ax2 = fig.add_subplot(2, 2, 2, projection=&quot;windrose&quot;)
 ax2.bar(df_monthly[&#x27;direction&#x27;], df_monthly[&#x27;speed&#x27;], normed=True, opening=0.8,
-        edgecolor=&#x27;white&#x27;, cmap=colors)
-ax2.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.1, 1))
-ax2.set_title(&#x27;막대형 바람장미 (월평균)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;, pad=20)
+        bins=wbins, edgecolor=&#x27;white&#x27;, cmap=colors)
+ax2.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.08, 1),
+               fontsize=9, title_fontsize=10)
+ax2.set_title(&#x27;막대형 바람장미 (월평균)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;, pad=14)
 
 # 3) 일평균, 등고선 채움형
 ax3 = fig.add_subplot(2, 2, 3, projection=&quot;windrose&quot;)
-ax3.contourf(df_daily[&#x27;direction&#x27;], df_daily[&#x27;speed&#x27;], normed=True,
+ax3.contourf(df_daily[&#x27;direction&#x27;], df_daily[&#x27;speed&#x27;], normed=True, bins=wbins,
             cmap=colors)
-ax3.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.1, 1))
-ax3.set_title(&#x27;등고선 채움형 바람장미 (일평균)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;, pad=20)
+ax3.set_title(&#x27;등고선 채움형 바람장미 (일평균)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;,
+              pad=14)
 
 # 4) 월평균, 등고선 채움형
 ax4 = fig.add_subplot(2, 2, 4, projection=&quot;windrose&quot;)
-ax4.contourf(df_monthly[&#x27;direction&#x27;], df_monthly[&#x27;speed&#x27;], normed=True,
+ax4.contourf(df_monthly[&#x27;direction&#x27;], df_monthly[&#x27;speed&#x27;], normed=True, bins=wbins,
             cmap=colors)
-ax4.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.1, 1))
-ax4.set_title(&#x27;등고선 채움형 바람장미 (월평균)&#x27;, fontsize=14, fontweight=&#x27;bold&#x27;, pad=20)
+ax4.set_legend(title=&#x27;풍속 (m/s)&#x27;, loc=&#x27;upper left&#x27;, bbox_to_anchor=(1.08, 1),
+               fontsize=9, title_fontsize=10)
+ax4.set_title(&#x27;등고선 채움형 바람장미 (월평균)&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;,
+              pad=14)
 
 fig.suptitle(&#x27;바람장미 분석 - 일평균 vs 월평균 비교&#x27;,
-             fontsize=18, fontweight=&#x27;bold&#x27;, y=1.01)
+             fontsize=12, fontweight=&#x27;bold&#x27;, y=0.99)
 
 plt.tight_layout()
-plt.subplots_adjust(top=0.93, hspace=0.3, wspace=0.3)
+plt.subplots_adjust(top=0.84, hspace=0.45, wspace=0.15, right=0.76)
 
 plt.show()
 
@@ -860,21 +917,26 @@ print(f&quot;평균 풍속: {df[&#x27;speed&#x27;].mean():.2f} m/s&quot;)
 
 print(&quot;\n--- 일평균 데이터 ---&quot;)
 print(f&quot;일평균 데이터 개수: {len(df_daily)}&quot;)
-print(f&quot;일평균 풍속 범위: {df_daily[&#x27;speed&#x27;].min():.1f} - {df_daily[&#x27;speed&#x27;].max():.1f} m/s&quot;)
-print(f&quot;일평균 풍향 범위: {df_daily[&#x27;direction&#x27;].min():.1f} - {df_daily[&#x27;direction&#x27;].max():.1f} degrees&quot;)
+print(f&quot;일평균 풍속 범위: {df_daily[&#x27;speed&#x27;].min():.1f} - &quot;
+      f&quot;{df_daily[&#x27;speed&#x27;].max():.1f} m/s&quot;)
+print(f&quot;일평균 풍향 범위: {df_daily[&#x27;direction&#x27;].min():.1f} - &quot;
+      f&quot;{df_daily[&#x27;direction&#x27;].max():.1f} degrees&quot;)
 print(f&quot;일평균 풍속: {df_daily[&#x27;speed&#x27;].mean():.2f} m/s&quot;)
 
 print(&quot;\n--- 월평균 데이터 ---&quot;)
 print(f&quot;월평균 데이터 개수: {len(df_monthly)}&quot;)
-print(f&quot;월평균 풍속 범위: {df_monthly[&#x27;speed&#x27;].min():.1f} - {df_monthly[&#x27;speed&#x27;].max():.1f} m/s&quot;)
-print(f&quot;월평균 풍향 범위: {df_monthly[&#x27;direction&#x27;].min():.1f} - {df_monthly[&#x27;direction&#x27;].max():.1f} degrees&quot;)
+print(f&quot;월평균 풍속 범위: {df_monthly[&#x27;speed&#x27;].min():.1f} - &quot;
+      f&quot;{df_monthly[&#x27;speed&#x27;].max():.1f} m/s&quot;)
+print(f&quot;월평균 풍향 범위: {df_monthly[&#x27;direction&#x27;].min():.1f} - &quot;
+      f&quot;{df_monthly[&#x27;direction&#x27;].max():.1f} degrees&quot;)
 print(f&quot;월평균 풍속: {df_monthly[&#x27;speed&#x27;].mean():.2f} m/s&quot;)
 
 print(&quot;\n--- 월별 바람 데이터 세부사항 ---&quot;)
 df_monthly_display = df_monthly.copy()
 df_monthly_display[&#x27;Month&#x27;] = df_monthly_display.index.strftime(&#x27;%Y-%m&#x27;)
 for idx, row in df_monthly_display.iterrows():
-    print(f&quot;{row[&#x27;Month&#x27;]}: 풍향 {row[&#x27;direction&#x27;]:.1f}°, 풍속 {row[&#x27;speed&#x27;]:.2f} m/s&quot;)</code></pre>
+    print(f&quot;{row[&#x27;Month&#x27;]}: 풍향 {row[&#x27;direction&#x27;]:.1f}°, &quot;
+          f&quot;풍속 {row[&#x27;speed&#x27;]:.2f} m/s&quot;)</code></pre>
 <script>
 document.querySelectorAll('button.copy').forEach(function (b) {
   b.addEventListener('click', function () {

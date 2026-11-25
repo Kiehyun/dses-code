@@ -11,7 +11,7 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>I-01. 공통 함수 모듈 dses_utils 이해하기</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/01-21/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅰ-1">Ⅰ-1</a> <a href="#code-Ⅰ-2">Ⅰ-2</a> <a href="#code-Ⅰ-3">Ⅰ-3</a> <a href="#code-Ⅰ-4">Ⅰ-4</a> <a href="#code-Ⅰ-5">Ⅰ-5</a> <a href="#code-Ⅰ-6">Ⅰ-6</a> <a href="#code-Ⅰ-7">Ⅰ-7</a> <a href="#code-Ⅰ-8">Ⅰ-8</a> <a href="#code-Ⅰ-9">Ⅰ-9</a></p>
+<p class="jump"><a href="#code-Ⅰ-1">Ⅰ-1</a> <a href="#code-Ⅰ-2">Ⅰ-2</a> <a href="#code-Ⅰ-3">Ⅰ-3</a> <a href="#code-Ⅰ-4">Ⅰ-4</a> <a href="#code-Ⅰ-5">Ⅰ-5</a> <a href="#code-Ⅰ-6">Ⅰ-6</a> <a href="#code-Ⅰ-7">Ⅰ-7</a> <a href="#code-Ⅰ-8">Ⅰ-8</a> <a href="#code-Ⅰ-9">Ⅰ-9</a> <a href="#code-Ⅰ-10">Ⅰ-10</a></p>
 <h2 id="code-Ⅰ-1">code Ⅰ-1. <button class="copy">복사</button></h2><pre><code># 필요한 모듈 정의 (버전 명시 가능)
 packages_str = &quot;numpy, pandas, matplotlib, version_information&quot;</code></pre>
 <h2 id="code-Ⅰ-2">code Ⅰ-2. <button class="copy">복사</button></h2><pre><code># 공통 함수(dses_utils) 불러오기 — 코랩/로컬 모두 동작(별도 설치 불필요)
@@ -19,19 +19,21 @@ import os, sys, importlib, urllib.request
 
 _url = &quot;https://raw.githubusercontent.com/Kiehyun/dses_utils/main/dses_utils.py&quot;
 try:
-    _new = urllib.request.urlopen(_url, timeout=10).read()  # 최신 내용을 메모리로 받아옴
-    _old = open(&quot;dses_utils.py&quot;, &quot;rb&quot;).read() if os.path.exists(&quot;dses_utils.py&quot;) else None
-    if _new != _old:  # 내용이 다를 때만 덮어씀
+    # 최신 내용을 메모리로 받아옴
+    _new = urllib.request.urlopen(_url, timeout=10).read()
+    _old = (open(&quot;dses_utils.py&quot;, &quot;rb&quot;).read()
+            if os.path.exists(&quot;dses_utils.py&quot;) else None)
+    if _new != _old:                                        # 내용이 다를 때만 덮어씀
         with open(&quot;dses_utils.py&quot;, &quot;wb&quot;) as _f:
             _f.write(_new)
-        if &quot;dses_utils&quot; in sys.modules:                       # 이미 불러왔다면 다시 불러옴
+        if &quot;dses_utils&quot; in sys.modules:                     # 이미 불러왔다면 다시 불러옴
             importlib.reload(sys.modules[&quot;dses_utils&quot;])
 except Exception:
-    pass  # 인터넷이 안 되면 기존에 받아둔 dses_utils.py 사용
+    pass                                                    # 오프라인이면 받아둔 파일 사용
 
 import dses_utils as du
-du.check_and_install(packages_str)  # 패키지 확인·설치와 버전 출력
-du.set_korean_font()                # 그래프의 한글 글꼴 설정
+du.check_and_install(packages_str)                          # 패키지 확인·설치와 버전 출력
+du.set_korean_font()                                        # 그래프의 한글 글꼴 설정
 proj_dir = du.make_project_dir(du.current_notebook_name())  # 데이터 저장 폴더 생성</code></pre>
 <h2 id="code-Ⅰ-3">code Ⅰ-3. <button class="copy">복사</button></h2><pre><code>src = &#x27;&#x27;&#x27;&quot;&quot;&quot;단위 변환 함수 모음(연습용 모듈).&quot;&quot;&quot;
 
@@ -57,7 +59,7 @@ print(&quot;맨 앞 경로:&quot;, sys.path[0])
 import my_units
 
 print(&quot;불러온 파일:&quot;, Path(my_units.__file__).name)
-print(&quot;15 °C =&quot;, my_units.c_to_k(15.0), &quot;K&quot;)
+print(&quot;15°C =&quot;, my_units.c_to_k(15.0), &quot;K&quot;)
 help(my_units.k_to_c)</code></pre>
 <h2 id="code-Ⅰ-5">code Ⅰ-5. <button class="copy">복사</button></h2><pre><code>import importlib
 
@@ -70,13 +72,27 @@ def c_to_f(c):
     return c * 9 / 5 + 32
 &#x27;&#x27;&#x27;, encoding=&quot;utf-8&quot;)
 
-import my_units                      # 기억해 둔 모듈을 그대로 돌려준다
+import my_units                       # 기억해 둔 모듈을 그대로 돌려준다
 print(&quot;import 뒤 c_to_f 있음:&quot;, hasattr(my_units, &quot;c_to_f&quot;))
 
 importlib.reload(my_units)            # 파일을 다시 읽어 새로 실행한다
 print(&quot;reload 뒤 c_to_f 있음:&quot;, hasattr(my_units, &quot;c_to_f&quot;))
-print(&quot;15 °C =&quot;, my_units.c_to_f(15.0), &quot;°F&quot;)</code></pre>
-<h2 id="code-Ⅰ-6">code Ⅰ-6. <button class="copy">복사</button></h2><pre><code>import inspect
+print(f&quot;15°C = {my_units.c_to_f(15.0)}°F&quot;)</code></pre>
+<h2 id="code-Ⅰ-6">code Ⅰ-6. <button class="copy">복사</button></h2><pre><code>import numpy as np
+
+print(&quot;모듈 설명:&quot;, my_units.__doc__)
+names = [n for n in dir(my_units) if not n.startswith(&quot;_&quot;)]
+print(&quot;공개 이름:&quot;, names)
+
+temps_c = np.array([-40.0, 0.0, 15.0, 36.5, 100.0])   # 섭씨온도
+temps_k = my_units.c_to_k(temps_c)                    # 배열도 한 번에
+print(&quot;켈빈:&quot;, temps_k)
+print(&quot;화씨:&quot;, my_units.c_to_f(temps_c))
+
+back = my_units.k_to_c(temps_k)                       # 다시 섭씨로
+print(&quot;왕복 변환 일치:&quot;, np.allclose(back, temps_c))
+print(&quot;-40°C는 -40°F인가:&quot;, my_units.c_to_f(-40.0) == -40.0)</code></pre>
+<h2 id="code-Ⅰ-7">code Ⅰ-7. <button class="copy">복사</button></h2><pre><code>import inspect
 
 print(&quot;불러온 파일:&quot;, Path(du.__file__).name)
 for name, f in inspect.getmembers(du, inspect.isfunction):
@@ -87,7 +103,7 @@ for name, f in inspect.getmembers(du, inspect.isfunction):
 
 print()
 print(&quot;download의 인자:&quot;, inspect.signature(du.download))</code></pre>
-<h2 id="code-Ⅰ-7">code Ⅰ-7. <button class="copy">복사</button></h2><pre><code>import importlib.util
+<h2 id="code-Ⅰ-8">code Ⅰ-8. <button class="copy">복사</button></h2><pre><code>import importlib.util
 
 for pypi, mod in list(du._PYPI_TO_IMPORT.items())[:5]:
     print(f&quot;{pypi:16} → import {mod}&quot;)
@@ -97,7 +113,7 @@ for mod in [&quot;numpy&quot;, &quot;pandas&quot;, &quot;sklearn&quot;, &quot;�
     found = importlib.util.find_spec(mod) is not None
     print(f&quot;{mod:12} {&#x27;설치됨&#x27; if found else &#x27;없음&#x27;}&quot;)
 print(&quot;\n지금 쓰는 파이썬 환경:&quot;, Path(sys.prefix).name)   # 가상환경 폴더 이름</code></pre>
-<h2 id="code-Ⅰ-8">code Ⅰ-8. <button class="copy">복사</button></h2><pre><code>import pandas as pd
+<h2 id="code-Ⅰ-9">code Ⅰ-9. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 
 df = pd.DataFrame({
     &quot;월&quot;: range(1, 13),
@@ -109,7 +125,7 @@ df.to_csv(csv_path, index=False, encoding=&quot;utf-8&quot;)
 
 fpaths = du.list_files(proj_dir, &quot;csv&quot;)
 lines = du.preview_text(fpaths[0], n=5)</code></pre>
-<h2 id="code-Ⅰ-9">code Ⅰ-9. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅰ-10">code Ⅰ-10. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(8.5, 4.2))
 ax.plot(df[&quot;월&quot;], df[&quot;평균기온(°C)&quot;], &quot;o-&quot;)

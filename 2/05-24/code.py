@@ -90,14 +90,16 @@ pd.DataFrame({
     "age_Ma_SJ1977": age_sj / 1e6,
     "diff_percent": (age_sj / age_min - 1) * 100,
     "age_Ma_no_branching": age_wrong / 1e6,
-}).round({"age_Ma": 2, "age_Ma_SJ1977": 2, "diff_percent": 2, "age_Ma_no_branching": 2})
+}).round({"age_Ma": 2, "age_Ma_SJ1977": 2, "diff_percent": 2,
+          "age_Ma_no_branching": 2})
 
 # %% code Ⅴ-22.
 measurement_error = np.linspace(-0.03, 0.03, 61)
 rows = []
 
 fig, ax = plt.subplots(figsize=(8.6, 4.4))
-for true_remaining, color in [(0.75, "tab:blue"), (0.25, "darkorange"), (0.05, "tab:red")]:
+for true_remaining, color in [(0.75, "tab:blue"), (0.25, "darkorange"),
+                              (0.05, "tab:red")]:
     measured_remaining = true_remaining + measurement_error
     # 연대를 반감기 단위로 (반감기 = 1)
     age_hl = age_from_remaining_fraction(measured_remaining, 1.0)
@@ -122,7 +124,7 @@ pd.DataFrame(rows).round(3)
 # %% code Ⅴ-23.
 url = "https://data.goettingen-research-online.de/api/access/datafile/40582"
 raw_file = DATA_DIR / "Ball_2022_intraplate_volcanics.csv"
-if not raw_file.exists():  # 이미 받아 둔 파일은 다시 받지 않음
+if not raw_file.exists():                   # 이미 받아 둔 파일은 다시 받지 않음
     response = requests.get(url, timeout=180)
     response.raise_for_status()
     raw_file.write_bytes(response.content)  # 받은 바이트 그대로 저장
@@ -134,7 +136,8 @@ kor = ball[ball["Region"] == "Korea"].copy()
 province_ko = {
     "Jeju Island": "제주도", "Jeju Island / Ilchulbong": "제주도",
     "Udo": "우도(제주)", "Ulleung": "울릉도", "Baengnyeong": "백령도",
-    "Chongok": "한탄강 일대", "Chatan": "한탄강 일대", "Jeongok Basalt": "한탄강 일대",
+    "Chongok": "한탄강 일대", "Chatan": "한탄강 일대",
+    "Jeongok Basalt": "한탄강 일대",
     "Gyeonggi": "경기 지역",
 }
 kor["region"] = kor["Province"].map(province_ko)
@@ -148,7 +151,8 @@ pd.crosstab(kor["region"], kor["Method"], margins=True, margins_name="합계")
 # %% code Ⅴ-24.
 fig, ax = plt.subplots(figsize=(8.5, 4.2))
 bins = np.arange(0, 7.0, 0.25)
-ax.hist([kor.loc[kor["is_radiometric"], "Age"], kor.loc[~kor["is_radiometric"], "Age"]],
+ax.hist([kor.loc[kor["is_radiometric"], "Age"],
+         kor.loc[~kor["is_radiometric"], "Age"]],
         bins=bins, stacked=True, color=["crimson", "lightgray"],
         label=["방사성 연대(Ar-Ar, K-Ar)", "층서 연대(지층 연대를 붙임)"])
 ax.set_title("우리나라 신생대 화산암 시료의 연대 분포")

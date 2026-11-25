@@ -66,35 +66,43 @@ for ax, k in zip(axes.ravel(), order):
     ax.axis("off")
 axes.ravel()[-1].axis("off")
 plt.tight_layout()
+fig.text(0.995, 0.005, "Image credit: SDSS", ha="right", va="bottom",
+         fontsize=7, color="gray")                            # 사진 출처 표시
 du.save_figure(plt.gcf(), proj_dir / f"{proj_dir.name}_01")
 plt.show()
 
 # %% code Ⅲ-3.
-answer = pd.DataFrame({"은하": [list(order).index(k) + 1 for k in range(len(galaxies))],
-                       "이름": galaxies["name"], "허블 형": galaxies["hubble"], "종류": galaxies["kind"]})
+answer = pd.DataFrame({
+    "은하": [list(order).index(k) + 1 for k in range(len(galaxies))],
+    "이름": galaxies["name"], "허블 형": galaxies["hubble"],
+    "종류": galaxies["kind"]})
 answer.sort_values("은하").reset_index(drop=True)
 
 # %% code Ⅲ-4.
-place = {  # 이름: (x, y) — 그림 좌표(0~1)
+place = {                                                            # 이름: (x, y) 그림 좌표
     "M87": (0.03, 0.42), "M49": (0.16, 0.42), "NGC 5866": (0.31, 0.42),
-    "M65": (0.47, 0.70), "M51": (0.62, 0.70), "M101": (0.77, 0.70),
-    "M95": (0.47, 0.14), "M109": (0.62, 0.14), "NGC 4449": (0.88, 0.42),
+    "M65": (0.50, 0.70), "M51": (0.645, 0.70), "M101": (0.79, 0.70),
+    "M95": (0.50, 0.14), "M109": (0.645, 0.14), "NGC 4449": (0.88, 0.42),
 }
 fig = plt.figure(figsize=(7.5, 3.8))
 bg = fig.add_axes([0, 0, 1, 1])
 bg.axis("off")
-bg.plot([0.08, 0.40], [0.53, 0.53], color="gray", lw=4)           # 손잡이
-bg.plot([0.40, 0.48, 0.92], [0.53, 0.80, 0.80], color="gray", lw=4)  # 위 갈래
-bg.plot([0.40, 0.48, 0.77], [0.53, 0.25, 0.25], color="gray", lw=4)  # 아래 갈래
+bg.plot([0.08, 0.46], [0.53, 0.53], color="gray", lw=4)              # 손잡이
+bg.plot([0.46, 0.50, 0.94], [0.53, 0.80, 0.80], color="gray", lw=4)  # 위 갈래
+bg.plot([0.46, 0.50, 0.79], [0.53, 0.25, 0.25], color="gray", lw=4)  # 아래 갈래
 for name, (x, y) in place.items():
     g = galaxies.set_index("name").loc[name]
     ax = fig.add_axes([x, y, 0.13, 0.22])
     ax.imshow(cutout(g.ra, g.dec, g.scale, name.replace(" ", "")))
     ax.set_title(f"{name} ({g.hubble})", fontsize=10)
     ax.axis("off")
-for text, (x, y) in {"타원 은하 E": (0.10, 0.36), "렌즈형 S0": (0.33, 0.36), "나선 은하 S (a→c)": (0.80, 0.84),
-                     "막대 나선 은하 SB": (0.79, 0.21), "불규칙 은하 Irr": (0.90, 0.36)}.items():
+for text, (x, y) in {"타원 은하 E": (0.10, 0.36), "렌즈형 S0": (0.33, 0.36),
+                     "나선 은하 S (a→c)": (0.80, 0.84),
+                     "막대 나선 은하 SB": (0.79, 0.21),
+                     "불규칙 은하 Irr": (0.90, 0.36)}.items():
     bg.text(x, y, text, fontsize=13, weight="bold", ha="left")
+bg.text(0.995, 0.005, "Image credit: SDSS", ha="right", va="bottom",
+        fontsize=7, color="gray")                                    # 사진 출처 표시
 du.save_figure(plt.gcf(), proj_dir / f"{proj_dir.name}_02")
 plt.show()
 
@@ -115,7 +123,8 @@ print(zoo["type"].value_counts())
 from astropy.cosmology import FlatLambdaCDM
 
 cosmo = FlatLambdaCDM(H0=70, Om0=0.3)
-zoo["u_r"] = (zoo["modelMag_u"] - zoo["extinction_u"]) - (zoo["modelMag_r"] - zoo["extinction_r"])
+zoo["u_r"] = ((zoo["modelMag_u"] - zoo["extinction_u"])
+              - (zoo["modelMag_r"] - zoo["extinction_r"]))
 zoo["conc"] = zoo["petroR90_r"] / zoo["petroR50_r"]
 d_pc = cosmo.luminosity_distance(zoo["z"].values).to("pc").value
 zoo["M_r"] = zoo["modelMag_r"] - zoo["extinction_r"] - 5 * np.log10(d_pc / 10)
@@ -195,12 +204,14 @@ spectra = [  # (이름, plate, mjd, fiber, z)
 ]
 LINES = {"Hβ": 4861, "[OIII]": 5007, "Hα": 6563, "[NII]": 6584, "Mg II": 2798,
          "Hγ": 4341}
+# 선 이름을 놓을 쪽(가까운 두 선은 이름을 좌우로 나눔)
+SIDE = {"Hβ": "right", "Hα": "right", "[OIII]": "left", "[NII]": "left"}
 
 def spectrum(plate, mjd, fiber):
     f = Path(proj_dir) / f"spec-{plate:04d}-{mjd}-{fiber:04d}.fits"
     if not f.exists():
-        url = (f"https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/{plate:04d}/"
-               f"spec-{plate:04d}-{mjd}-{fiber:04d}.fits")
+        url = ("https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/"
+               f"{plate:04d}/spec-{plate:04d}-{mjd}-{fiber:04d}.fits")
         f.write_bytes(get(url).content)
     with fits.open(f) as h:
         d = h[1].data
@@ -216,10 +227,9 @@ for ax, (name, plate, mjd, fiber, z) in zip(axes, spectra):
     for line, lam in LINES.items():
         if rest.min() < lam < rest.max():
             ax.axvline(lam, color="crimson", ls=":", lw=0.8)
-            # 가까운 두 선은 높이를 달리
-            ax.text(lam, top * (0.9 if line in ("[OIII]", "[NII]") else 1.02), line,
-                    color="crimson", fontsize=9,
-                    ha="center")
+            ha = SIDE.get(line, "center")
+            label = {"right": line + " ", "left": " " + line}.get(ha, line)
+            ax.text(lam, top * 1.02, label, color="crimson", fontsize=9, ha=ha)
     ax.set_ylim(0, top * 1.15)
     ax.set_ylabel("밝기")
     ax.set_title(f"{name} (z = {z})", fontsize=11, loc="left")
@@ -234,8 +244,10 @@ bpt = sql("""
 SELECT TOP 20000 l.h_alpha_flux, l.h_beta_flux, l.oiii_5007_flux, l.nii_6584_flux, s.z
 FROM galSpecLine AS l JOIN SpecObj AS s ON s.specObjID = l.specObjID
 WHERE s.z BETWEEN 0.02 AND 0.2
-  AND l.h_alpha_flux > 5 * l.h_alpha_flux_err AND l.h_beta_flux > 3 * l.h_beta_flux_err
-  AND l.oiii_5007_flux > 3 * l.oiii_5007_flux_err AND l.nii_6584_flux > 3 * l.nii_6584_flux_err
+  AND l.h_alpha_flux > 5 * l.h_alpha_flux_err AND l.h_beta_flux > 3 *
+      l.h_beta_flux_err
+  AND l.oiii_5007_flux > 3 * l.oiii_5007_flux_err AND l.nii_6584_flux > 3 *
+      l.nii_6584_flux_err
 """, "bpt_sample")
 x = np.log10(bpt["nii_6584_flux"] / bpt["h_alpha_flux"])
 y = np.log10(bpt["oiii_5007_flux"] / bpt["h_beta_flux"])
@@ -251,8 +263,10 @@ seyfert = agn & (y > 1.05 * x + 0.45)
 liner = agn & ~seyfert
 
 fig, ax = plt.subplots(figsize=(5.0, 4.4))
-for mask, c, label in [(sf, "royalblue", "별 생성 은하"), (comp, "seagreen", "중간(복합)"),
-                       (seyfert, "crimson", "세이퍼트"), (liner, "darkorange", "라이너")]:
+for mask, c, label in [(sf, "royalblue", "별 생성 은하"),
+                       (comp, "seagreen", "중간(복합)"),
+                       (seyfert, "crimson", "세이퍼트"),
+                       (liner, "darkorange", "라이너")]:
     ax.scatter(x[mask], y[mask], s=2, alpha=0.3, color=c,
                label=f"{label} {mask.mean() * 100:.0f}%")
 v1 = np.linspace(-2, 0.0, 200)
@@ -272,9 +286,11 @@ plt.show()
 
 # %% code Ⅲ-12.
 zdist = pd.concat([
-    sql("SELECT z, class FROM SpecObj WHERE class = 'QSO' AND zWarning = 0 AND fiberID % 25 = 0",
+    sql("SELECT z, class FROM SpecObj WHERE class = 'QSO' AND zWarning = 0 "
+        "AND fiberID % 25 = 0",
         "redshift_qso"),
-    sql("SELECT z, class FROM SpecObj WHERE class = 'GALAXY' AND zWarning = 0 AND fiberID % 100 = 0",
+    sql("SELECT z, class FROM SpecObj WHERE class = 'GALAXY' AND zWarning = 0 "
+        "AND fiberID % 100 = 0",
         "redshift_galaxy"),
 ])
 
@@ -292,15 +308,18 @@ ax.grid(alpha=0.3)
 zz = np.linspace(0, 5, 200)
 tt = cosmo.lookback_time(zz).value
 top = ax.secondary_xaxis("top",
-                         functions=(lambda z: np.interp(z, zz, tt), lambda t: np.interp(t, tt, zz)))
-top.set_xticks([4, 6, 8, 10, 11, 12])   # 가까운 쪽(z < 0.3)은 눈금이 몰리므로 4 Gyr부터
+                         functions=(lambda z: np.interp(z, zz, tt),
+                                    lambda t: np.interp(t, tt, zz)))
+# 가까운 쪽(z < 0.3)은 눈금이 몰리므로 4 Gyr부터
+top.set_xticks([4, 6, 8, 10, 11, 12])
 top.set_xlabel("되돌아본 시간 (10억 년, Gyr)")
 ax.set_title("은하와 퀘이사의 적색편이 분포", fontsize=11)
 du.save_figure(plt.gcf(), proj_dir / f"{proj_dir.name}_07")
 plt.show()
 
 q = zdist[zdist["class"] == "QSO"]["z"]
-print(f"퀘이사 적색편이 중앙값 {q.median():.2f} → 빛이 출발한 지 약 {cosmo.lookback_time(q.median()).value * 10:.0f}억 년")
+print(f"퀘이사 적색편이 중앙값 {q.median():.2f} → 빛이 출발한 지 약 "
+      f"{cosmo.lookback_time(q.median()).value * 10:.0f}억 년")
 
 # %% code Ⅲ-13.
 fig, ax = plt.subplots(1, 2, figsize=(7.5, 3.7))
@@ -311,5 +330,7 @@ ax[1].set_title("전파 은하 M87의 중심부와 제트")
 for a in ax:
     a.axis("off")
 plt.tight_layout()
+fig.text(0.995, 0.005, "Image credit: SDSS", ha="right", va="bottom",
+         fontsize=7, color="gray")   # 사진 출처 표시
 du.save_figure(plt.gcf(), proj_dir / f"{proj_dir.name}_08")
 plt.show()

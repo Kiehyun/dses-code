@@ -11,8 +11,8 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>V-04. 지질도 작성 및 이해</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/05-04/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅴ-34">Ⅴ-34</a> <a href="#code-Ⅴ-35">Ⅴ-35</a> <a href="#code-Ⅴ-36">Ⅴ-36</a> <a href="#code-Ⅴ-37">Ⅴ-37</a> <a href="#code-Ⅴ-38">Ⅴ-38</a> <a href="#code-Ⅴ-39">Ⅴ-39</a> <a href="#code-Ⅴ-40">Ⅴ-40</a></p>
-<h2 id="code-Ⅴ-34">code Ⅴ-34. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
+<p class="jump"><a href="#code-Ⅴ-36">Ⅴ-36</a> <a href="#code-Ⅴ-37">Ⅴ-37</a> <a href="#code-Ⅴ-38">Ⅴ-38</a> <a href="#code-Ⅴ-39">Ⅴ-39</a> <a href="#code-Ⅴ-40">Ⅴ-40</a> <a href="#code-Ⅴ-41">Ⅴ-41</a> <a href="#code-Ⅴ-42">Ⅴ-42</a></p>
+<h2 id="code-Ⅴ-36">code Ⅴ-36. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
 from urllib.parse import urlencode
 import json
 
@@ -40,8 +40,8 @@ map_center = {
     &quot;lng&quot;: places[&quot;lng&quot;].mean(),
 }
 
-features_by_map_id = {}  # map_id → 지질 단위(중복 제거)
-refs = {}                # source_id → 출처 문헌
+features_by_map_id = {}                                              # map_id → 지질 단위
+refs = {}                                                            # source_id → 출처 문헌
 download_log = []
 
 # 지점마다 그 위치의 지질 단위 조회
@@ -76,11 +76,14 @@ download_log = pd.DataFrame(download_log)
 print(f&quot;중복 제거 후 지질 단위 수: {len(feature_collection[&#x27;features&#x27;])}&quot;)
 print(f&quot;파일 크기: {geojson_file.stat().st_size:,} bytes&quot;)
 print(download_log)</code></pre>
-<h2 id="code-Ⅴ-35">code Ⅴ-35. <button class="copy">복사</button></h2><pre><code>clean_geojson_file = Path(proj_dir) / &quot;macrostrat_geologic_units_clean.geojson&quot;
+<h2 id="code-Ⅴ-37">code Ⅴ-37. <button class="copy">복사</button></h2><pre><code>clean_geojson_file = Path(proj_dir) / &quot;macrostrat_geologic_units_clean.geojson&quot;
 clean_geojson_file.write_text(
     json.dumps(feature_collection), encoding=&quot;utf-8&quot;,
 )
 
+# 목록형 속성 liths는 읽지 않는다는 pyogrio 안내(무해)는 숨긴다
+import logging
+logging.getLogger(&#x27;pyogrio&#x27;).setLevel(logging.ERROR)
 gdf = gpd.read_file(clean_geojson_file)
 gdf = gdf.set_crs(&quot;EPSG:4326&quot;, allow_override=True)  # WGS84 경위도
 
@@ -96,7 +99,7 @@ columns_to_show = [
 ]
 
 print(gdf[columns_to_show].head(10))</code></pre>
-<h2 id="code-Ⅴ-36">code Ⅴ-36. <button class="copy">복사</button></h2><pre><code># 대표 시대별 다각형 수
+<h2 id="code-Ⅴ-38">code Ⅴ-38. <button class="copy">복사</button></h2><pre><code># 대표 시대별 다각형 수
 age_summary = (
     gdf.groupby(&quot;best_int_name&quot;, dropna=False)
     .size()
@@ -116,17 +119,19 @@ lith_summary = (
 
 print(age_summary)
 print(lith_summary)</code></pre>
-<h2 id="code-Ⅴ-37">code Ⅴ-37. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅴ-39">code Ⅴ-39. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
 plot_gdf = gdf.copy()
 plot_gdf[&quot;plot_color&quot;] = plot_gdf[&quot;color&quot;].fillna(&quot;#cccccc&quot;)  # 색 없으면 회색
 
-fig, ax = plt.subplots(figsize=(8, 9))
-plot_gdf.plot(ax=ax, color=plot_gdf[&quot;plot_color&quot;], edgecolor=&quot;black&quot;, linewidth=0.4, alpha=0.85)
+fig, ax = plt.subplots(figsize=(4.9, 5.5))
+plot_gdf.plot(ax=ax, color=plot_gdf[&quot;plot_color&quot;], edgecolor=&quot;black&quot;, linewidth=0.4,
+              alpha=0.85)
 
 # 조회 지점과 이름
-ax.scatter(places[&quot;lng&quot;], places[&quot;lat&quot;], color=&quot;red&quot;, marker=&quot;*&quot;, s=120, label=&quot;예시 지점&quot;, zorder=5)
+ax.scatter(places[&quot;lng&quot;], places[&quot;lat&quot;], color=&quot;red&quot;, marker=&quot;*&quot;, s=120,
+           label=&quot;예시 지점&quot;, zorder=5)
 for row in places.itertuples(index=False):
     ax.text(row.lng + 0.08, row.lat, row.name, fontsize=10, zorder=6)
 
@@ -138,7 +143,7 @@ ax.legend(loc=&quot;upper right&quot;)
 ax.set_aspect(1 / np.cos(np.deg2rad(36)))
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;05_04_Geologic_map_basics_01&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅴ-38">code Ⅴ-38. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅴ-40">code Ⅴ-40. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 
 # 대표 시대와 색의 짝(중복 제거)
 # 대표 시대 이름이 없는 단위(예: 선캄브리아)는 t_int_name(가장 젊은 시대)으로 채움
@@ -155,7 +160,8 @@ ax.axis(&quot;off&quot;)
 
 # 시대마다 색 상자 + 이름
 for i, row in enumerate(legend_df.itertuples(index=False)):
-    ax.add_patch(plt.Rectangle((0, i), 0.5, 0.25, color=row.plot_color, ec=&quot;black&quot;, lw=0.4))
+    ax.add_patch(plt.Rectangle((0, i), 0.5, 0.25, color=row.plot_color, ec=&quot;black&quot;,
+                               lw=0.4))
     ax.text(0.65, i + 0.12, row.legend_name, va=&quot;center&quot;, fontsize=10)
 
 ax.set_xlim(0, 3)
@@ -164,9 +170,10 @@ ax.invert_yaxis()  # 위에서 아래로 나열
 ax.set_title(&quot;지질 시대 범례&quot;, loc=&quot;left&quot;)
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;05_04_Geologic_map_basics_02&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅴ-39">code Ⅴ-39. <button class="copy">복사</button></h2><pre><code>import folium
+<h2 id="code-Ⅴ-41">code Ⅴ-41. <button class="copy">복사</button></h2><pre><code>import folium
 
-m = folium.Map(location=[map_center[&quot;lat&quot;], map_center[&quot;lng&quot;]], zoom_start=6, tiles=&quot;CartoDB positron&quot;)
+m = folium.Map(location=[map_center[&quot;lat&quot;], map_center[&quot;lng&quot;]], zoom_start=6,
+               tiles=&quot;CartoDB positron&quot;)
 
 # 마우스를 올리면 보일 속성과 한글 이름
 tooltip = folium.GeoJsonTooltip(
@@ -198,7 +205,7 @@ map_file = Path(proj_dir) / &quot;macrostrat_geologic_map_korea.html&quot;
 m.save(map_file)
 print(f&quot;지도 저장 위치: {map_file}&quot;)
 m</code></pre>
-<h2 id="code-Ⅴ-40">code Ⅴ-40. <button class="copy">복사</button></h2><pre><code># 데이터 출처(source_id)별 다각형 수와 문헌
+<h2 id="code-Ⅴ-42">code Ⅴ-42. <button class="copy">복사</button></h2><pre><code># 데이터 출처(source_id)별 다각형 수와 문헌
 source_summary = (
     gdf.groupby(&quot;source_id&quot;)
     .size()

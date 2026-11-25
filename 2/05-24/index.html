@@ -94,12 +94,14 @@ pd.DataFrame({
     &quot;age_Ma_SJ1977&quot;: age_sj / 1e6,
     &quot;diff_percent&quot;: (age_sj / age_min - 1) * 100,
     &quot;age_Ma_no_branching&quot;: age_wrong / 1e6,
-}).round({&quot;age_Ma&quot;: 2, &quot;age_Ma_SJ1977&quot;: 2, &quot;diff_percent&quot;: 2, &quot;age_Ma_no_branching&quot;: 2})</code></pre>
+}).round({&quot;age_Ma&quot;: 2, &quot;age_Ma_SJ1977&quot;: 2, &quot;diff_percent&quot;: 2,
+          &quot;age_Ma_no_branching&quot;: 2})</code></pre>
 <h2 id="code-Ⅴ-22">code Ⅴ-22. <button class="copy">복사</button></h2><pre><code>measurement_error = np.linspace(-0.03, 0.03, 61)
 rows = []
 
 fig, ax = plt.subplots(figsize=(8.6, 4.4))
-for true_remaining, color in [(0.75, &quot;tab:blue&quot;), (0.25, &quot;darkorange&quot;), (0.05, &quot;tab:red&quot;)]:
+for true_remaining, color in [(0.75, &quot;tab:blue&quot;), (0.25, &quot;darkorange&quot;),
+                              (0.05, &quot;tab:red&quot;)]:
     measured_remaining = true_remaining + measurement_error
     # 연대를 반감기 단위로 (반감기 = 1)
     age_hl = age_from_remaining_fraction(measured_remaining, 1.0)
@@ -122,7 +124,7 @@ plt.show()
 pd.DataFrame(rows).round(3)</code></pre>
 <h2 id="code-Ⅴ-23">code Ⅴ-23. <button class="copy">복사</button></h2><pre><code>url = &quot;https://data.goettingen-research-online.de/api/access/datafile/40582&quot;
 raw_file = DATA_DIR / &quot;Ball_2022_intraplate_volcanics.csv&quot;
-if not raw_file.exists():  # 이미 받아 둔 파일은 다시 받지 않음
+if not raw_file.exists():                   # 이미 받아 둔 파일은 다시 받지 않음
     response = requests.get(url, timeout=180)
     response.raise_for_status()
     raw_file.write_bytes(response.content)  # 받은 바이트 그대로 저장
@@ -134,7 +136,8 @@ kor = ball[ball[&quot;Region&quot;] == &quot;Korea&quot;].copy()
 province_ko = {
     &quot;Jeju Island&quot;: &quot;제주도&quot;, &quot;Jeju Island / Ilchulbong&quot;: &quot;제주도&quot;,
     &quot;Udo&quot;: &quot;우도(제주)&quot;, &quot;Ulleung&quot;: &quot;울릉도&quot;, &quot;Baengnyeong&quot;: &quot;백령도&quot;,
-    &quot;Chongok&quot;: &quot;한탄강 일대&quot;, &quot;Chatan&quot;: &quot;한탄강 일대&quot;, &quot;Jeongok Basalt&quot;: &quot;한탄강 일대&quot;,
+    &quot;Chongok&quot;: &quot;한탄강 일대&quot;, &quot;Chatan&quot;: &quot;한탄강 일대&quot;,
+    &quot;Jeongok Basalt&quot;: &quot;한탄강 일대&quot;,
     &quot;Gyeonggi&quot;: &quot;경기 지역&quot;,
 }
 kor[&quot;region&quot;] = kor[&quot;Province&quot;].map(province_ko)
@@ -146,7 +149,8 @@ print(f&quot;우리나라 시료 수: {len(kor):,}&quot;)
 pd.crosstab(kor[&quot;region&quot;], kor[&quot;Method&quot;], margins=True, margins_name=&quot;합계&quot;)</code></pre>
 <h2 id="code-Ⅴ-24">code Ⅴ-24. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(8.5, 4.2))
 bins = np.arange(0, 7.0, 0.25)
-ax.hist([kor.loc[kor[&quot;is_radiometric&quot;], &quot;Age&quot;], kor.loc[~kor[&quot;is_radiometric&quot;], &quot;Age&quot;]],
+ax.hist([kor.loc[kor[&quot;is_radiometric&quot;], &quot;Age&quot;],
+         kor.loc[~kor[&quot;is_radiometric&quot;], &quot;Age&quot;]],
         bins=bins, stacked=True, color=[&quot;crimson&quot;, &quot;lightgray&quot;],
         label=[&quot;방사성 연대(Ar-Ar, K-Ar)&quot;, &quot;층서 연대(지층 연대를 붙임)&quot;])
 ax.set_title(&quot;우리나라 신생대 화산암 시료의 연대 분포&quot;)

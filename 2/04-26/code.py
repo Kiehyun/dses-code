@@ -1,7 +1,7 @@
 # 지구과학 데이터 사이언스 2 | IV-06. 기후변화의 원인 가르기
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅳ-88.
+# %% code Ⅳ-90.
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -24,7 +24,7 @@ for name, url in URLS.items():
         du.download(url, F[name])
 print("내려받기 끝:", ", ".join(URLS))
 
-# %% code Ⅳ-89.
+# %% code Ⅳ-91.
 # 1) 기온 편차
 g = pd.read_csv(F["gistemp.csv"], skiprows=1, na_values="***")
 months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
@@ -66,14 +66,14 @@ for name, x in [("기온", temp), ("CO2", co2), ("ENSO", enso), ("화산", volc)
     x = x.dropna()
     print(f"{name:5s} {x.index[0]:%Y-%m} ~ {x.index[-1]:%Y-%m}  ({len(x):,}개월)")
 
-# %% code Ⅳ-90.
+# %% code Ⅳ-92.
 df = pd.concat({"temp": temp, "co2": co2, "enso": enso, "volc": volc, "sun": sun},
                axis=1)
 df = df.loc["1979-01-01":].dropna()
 df["co2_forcing"] = 5.35 * np.log(df["co2"] / 278.0)
 print(f"분석 기간: {df.index[0]:%Y-%m} ~ {df.index[-1]:%Y-%m} ({len(df)}개월)")
 
-panels = [("temp", "기온 편차 (°C)", "crimson"), ("co2", "CO₂ (ppm)", "black"),
+panels = [("temp", "기온 편차 (°C)", "crimson"), ("co2", "CO$_2$ (ppm)", "black"),
           ("enso", "니뇨 3.4 편차 (°C)", "teal"), ("volc",
                                                   "화산 에어로졸\n광학 두께",
                                                   "saddlebrown"),
@@ -93,7 +93,7 @@ plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_01"))
 plt.show()
 
-# %% code Ⅳ-91.
+# %% code Ⅳ-93.
 def design(lags):
     l1, l2, l3 = lags
     X = pd.DataFrame({
@@ -128,15 +128,16 @@ se = np.sqrt(np.diag(s2 * np.linalg.inv(X.values.T @ X.values)))
 r1 = np.corrcoef(resid[:-1], resid[1:])[0, 1]
 se_adj = se * np.sqrt((1 + r1) / (1 - r1))
 
-print(f"가장 잘 맞는 지연: ENSO {best[0]}개월, 화산 {best[1]}개월, 태양 {best[2]}개월")
+print(f"가장 잘 맞는 지연: ENSO {best[0]}개월, 화산 {best[1]}개월, "
+      f"태양 {best[2]}개월")
 print(f"결정계수 R² = {r2:.3f},  잔차의 이웃 달 상관 r1 = {r1:.2f}")
 print("           계수     표준오차   보정 표준오차")
 for name, b, e1, e2 in zip(X.columns, coef, se, se_adj):
     print(f"  {name:4s} {b:+9.4f}   {e1:8.4f}   {e2:8.4f}")
-print(f"CO2 계수 × 3.7 = {coef[1] * 3.7:.2f} ± {2 * se_adj[1] * 3.7:.2f} °C "
+print(f"CO2 계수 × 3.7 = {coef[1] * 3.7:.2f} ± {2 * se_adj[1] * 3.7:.2f}°C "
       "(보정 표준오차 2배 범위)")
 
-# %% code Ⅳ-92.
+# %% code Ⅳ-94.
 contrib = pd.DataFrame({name: X[name] * b for name,
                         b in zip(X.columns, coef) if name != "상수"})
 contrib = contrib - contrib.mean()
@@ -150,7 +151,7 @@ ax[0].set_ylabel("기온 편차 (°C)")
 ax[0].legend()
 for name in contrib:
     ax[1].plot(contrib.index, contrib[name], color=colors[name], lw=1.2,
-               label=name)
+               label=name.replace("CO2", "CO$_2$"))
 ax[1].set_ylabel("요인별 기여 (°C)")
 ax[1].legend(ncol=4)
 for a in ax:
@@ -160,7 +161,7 @@ plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_02"))
 plt.show()
 
-# %% code Ⅳ-93.
+# %% code Ⅳ-95.
 years = (y.index.year + (y.index.month - 0.5) / 12).values
 trend = {"관측 기온": np.polyfit(years, y.values, 1)[0] * 10}
 for name in contrib:
@@ -182,7 +183,7 @@ du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_03"))
 plt.show()
 print(trend.round(3))
 
-# %% code Ⅳ-94.
+# %% code Ⅳ-96.
 # CO2 강제력 대신 시간(연도)을 넣은 모형 — 지연은 앞에서 고른 best 그대로
 X_t, y_t = design(best)
 X_t = X_t.rename(columns={"CO2": "시간"})
@@ -191,35 +192,35 @@ coef_t, *_ = np.linalg.lstsq(X_t.values, y_t.values, rcond=None)
 yhat_t = X_t.values @ coef_t
 r2_t = 1 - ((y_t - yhat_t) ** 2).sum() / ((y_t - y_t.mean()) ** 2).sum()
 
-r_ct = np.corrcoef(X["CO2"], X_t["시간"])[0, 1]  # CO2 강제력과 시간의 상관
-r_pred = np.corrcoef(yhat, yhat_t)[0, 1]          # 두 모형 예측값의 상관
+r_ct = np.corrcoef(X["CO2"], X_t["시간"])[0, 1]               # CO2 강제력과 시간의 상관
+r_pred = np.corrcoef(yhat, yhat_t)[0, 1]                      # 두 모형 예측값의 상관
 
 print(f"CO2 강제력과 시간의 상관 r = {r_ct:.4f}")
-print(f"CO2 모형  R² = {r2:.3f}   CO2 항의 추세 기여 {trend['CO2']:+.3f} °C/10년")
-print(f"시간 모형 R² = {r2_t:.3f}   시간 계수          {coef_t[1] * 10:+.3f} °C/10년")
+print(f"CO2 모형  R² = {r2:.3f}   CO2 항의 추세 기여 {trend['CO2']:+.3f}°C/10년")
+print(f"시간 모형 R² = {r2_t:.3f}   시간 계수          {coef_t[1] * 10:+.3f}°C/10년")
 print(f"두 모형 예측값의 상관 r = {r_pred:.4f}")
 
-# %% code Ⅳ-95.
+# %% code Ⅳ-97.
 sun_trend = np.polyfit(years, X["태양"].values, 1)[0] * 10
 co2_change = df["co2"].iloc[-12:].mean() - df["co2"].iloc[:12].mean()
 peak_enso = df["enso"].idxmax()
 cards = pd.DataFrame([
-    ("E1", "관측 기온 추세", f"{trend['관측 기온']:+.3f} °C/10년"),
-    ("E2", "CO₂ 항의 추세 기여", f"{trend['CO2']:+.3f} °C/10년"),
-    ("E3", "태양 항의 추세 기여", f"{trend['태양']:+.3f} °C/10년"),
+    ("E1", "관측 기온 추세", f"{trend['관측 기온']:+.3f}°C/10년"),
+    ("E2", "CO₂ 항의 추세 기여", f"{trend['CO2']:+.3f}°C/10년"),
+    ("E3", "태양 항의 추세 기여", f"{trend['태양']:+.3f}°C/10년"),
     ("E4", "흑점 수 자체의 추세", f"{sun_trend:+.1f} 개/10년"),
-    ("E5", "ENSO 항의 추세 기여", f"{trend['ENSO']:+.3f} °C/10년"),
+    ("E5", "ENSO 항의 추세 기여", f"{trend['ENSO']:+.3f}°C/10년"),
     ("E6", "가장 강한 엘니뇨 시기",
-     f"{peak_enso:%Y년 %m월} (니뇨 3.4 {df['enso'].max():+.1f} °C)"),
-    ("E7", "화산 항의 추세 기여", f"{trend['화산']:+.3f} °C/10년"),
+     f"{peak_enso:%Y년 %m월} (니뇨 3.4 {df['enso'].max():+.1f}°C)"),
+    ("E7", "화산 항의 추세 기여", f"{trend['화산']:+.3f}°C/10년"),
     ("E8", "CO₂ 농도 증가(첫 해 → 마지막 해)", f"{co2_change:+.0f} ppm"),
     ("E9", "모형의 설명력", f"R² = {r2:.2f}"),
 ], columns=["번호", "증거", "값"])
 cards
 
-# %% code Ⅳ-96.
-pre = temp.loc["1880":"1900"].mean()  # 산업화 이전 기준(GISTEMP는 1880년부터)
-offset = -pre                         # 1951~1980년 기준 → 산업화 이전 기준
+# %% code Ⅳ-98.
+pre = temp.loc["1880":"1900"].mean()                 # 산업화 이전 기준(GISTEMP는 1880년부터)
+offset = -pre                                        # 1951~1980년 기준 → 산업화 이전 기준
 base = (coef[0] + coef[2] * df["enso"].mean()
         + coef[3] * volc.loc["1979":].mean() + coef[4] * sun.loc["1979":].mean())
 
@@ -228,9 +229,9 @@ c_now = df["co2"].iloc[-12:].mean()
 fy = np.arange(last_year, 2061)
 
 def scenario(stop_year):
-    if stop_year is None:                   # 지금처럼: 해마다 2.5 ppm
+    if stop_year is None:                            # 지금처럼: 해마다 2.5 ppm
         rate = np.full(len(fy), 2.5)
-    else:                                   # stop_year까지 증가 폭을 0으로 줄임
+    else:                                            # stop_year까지 증가 폭을 0으로 줄임
         rate = 2.5 * np.clip((stop_year - fy) / (stop_year - last_year), 0, 1)
     return c_now + np.concatenate([[0], np.cumsum(rate[1:])])
 
@@ -250,15 +251,15 @@ for (name, cc), color in zip(scen.items(),
     ax[0].plot(fy, cc, color=color, label=name)
     t_proj = base + coef[1] * 5.35 * np.log(cc / 278.0) + offset
     ax[1].plot(fy, t_proj, color=color, lw=2,
-               label=f"{name}: 2060년 {t_proj[-1]:.2f} °C")
+               label=f"{name}: 2060년 {t_proj[-1]:.2f}°C")
 for lv in (1.5, 2.0):
     ax[1].axhline(lv, color="k", ls=":", lw=1)
-    ax[1].text(1951, lv + 0.03, f"{lv} °C", fontsize=9)
-ax[0].set_ylabel("CO₂ (ppm)")
-ax[0].set_title("CO₂ 농도 시나리오")
+    ax[1].text(1951, lv + 0.03, f"{lv}°C", fontsize=9)
+ax[0].set_ylabel("CO$_2$ (ppm)")
+ax[0].set_title("CO$_2$ 농도 시나리오")
 ax[1].set_ylabel("산업화 이전 대비 기온 (°C)")
 ax[1].set_title("단순 모형으로 어림한 전 지구 기온")
-ax[1].set_ylim(bottom=-0.7)                    # 아래쪽 범례 자리
+ax[1].set_ylim(bottom=-0.7)                          # 아래쪽 범례 자리
 for a in ax:
     a.grid(alpha=0.3)
     a.legend(fontsize=8, loc="lower right" if a is ax[1] else "best")

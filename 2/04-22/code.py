@@ -67,7 +67,7 @@ def draw_skewt_paper(skew, xlim=(-40, 40), ylim=(1050, 100), *,
     # 등온선 — 오른쪽 위로 기울어진 직선
     if 'isotherm' in draw:
         color, ls, lw, _ = LINE_STYLE['isotherm']
-        for t in np.arange(-160, 61, isotherm_step):      # 화면 밖에서 들어오는 선까지
+        for t in np.arange(-160, 61, isotherm_step):            # 화면 밖에서 들어오는 선까지
             skew.ax.axvline(t, color=color, linestyle=ls,
                             linewidth=lw * (1.8 if t == 0 else 1.0), alpha=0.6)
 
@@ -81,7 +81,8 @@ def draw_skewt_paper(skew, xlim=(-40, 40), ylim=(1050, 100), *,
     if 'moist' in draw:
         color, ls, lw, _ = LINE_STYLE['moist']
         skew.plot_moist_adiabats(t0=np.arange(-40, 45, moist_step) * units.degC,
-                                 colors=color, linestyles=ls, linewidths=lw, alpha=1.0)
+                                 colors=color, linestyles=ls, linewidths=lw,
+                                 alpha=1.0)
 
     # 포화 혼합비선 + 값 표시
     if 'mixing' in draw:
@@ -91,7 +92,8 @@ def draw_skewt_paper(skew, xlim=(-40, 40), ylim=(1050, 100), *,
         skew.plot_mixing_lines(mixing_ratio=w, pressure=p_line,
                                colors=color, linestyles=ls, linewidths=lw, alpha=1.0)
         if p_top <= mixing_label_p <= p_bottom:
-            t_lab = dewpoint(vapor_pressure(mixing_label_p * units.hPa, w)).to(units.degC)
+            t_lab = (dewpoint(vapor_pressure(mixing_label_p * units.hPa, w))
+                     .to(units.degC))
             for value, t in zip(mixing_ratios, t_lab.magnitude):
                 if xlim[0] < t < xlim[1]:
                     skew.ax.text(t, mixing_label_p, f'{value:g}', color=color,
@@ -109,15 +111,16 @@ def draw_skewt_paper(skew, xlim=(-40, 40), ylim=(1050, 100), *,
     # 같은 선이 수십 개이므로 종류마다 하나씩만 범례에 넣는다
     if legend:
         handles = [Line2D([], [], color=LINE_STYLE[k][0], linestyle=LINE_STYLE[k][1],
-                          linewidth=max(LINE_STYLE[k][2], 1.2), label=LINE_STYLE[k][3])
+                          linewidth=max(LINE_STYLE[k][2], 1.2),
+                          label=LINE_STYLE[k][3])
                    for k in draw]
         skew.ax.legend(handles=handles, loc='upper right', fontsize=7.5)
     return skew
 
 # %% code Ⅳ-31.
 # 단열선도 전체 그리기 (지상 1050 hPa ~ 100 hPa)
-xxlim = [-40, 40]    # 기온 축 범위 (°C)
-yylim = [1050, 100]  # 기압 축 범위 (hPa)
+xxlim = [-40, 40]                       # 기온 축 범위 (°C)
+yylim = [1050, 100]                     # 기압 축 범위 (hPa)
 
 fig = plt.figure(figsize=(5.4, 4.6))
 skew = SkewT(fig, rotation=45)          # rotation : 등온선을 기울이는 각도
@@ -125,27 +128,30 @@ skew = SkewT(fig, rotation=45)          # rotation : 등온선을 기울이는 �
 draw_skewt_paper(skew, xlim=xxlim, ylim=yylim)
 
 plt.tight_layout()
-plt.savefig(f'{str(proj_dir)}/SkewTlogP_paper_{xxlim[0]}_{xxlim[1]}_{yylim[0]}_{yylim[1]}_kr.png',
+plt.savefig(f'{str(proj_dir)}/SkewTlogP_paper_'
+            f'{xxlim[0]}_{xxlim[1]}_{yylim[0]}_{yylim[1]}_kr.png',
             dpi=150)
-plt.savefig(f'{str(proj_dir)}/SkewTlogP_paper_{xxlim[0]}_{xxlim[1]}_{yylim[0]}_{yylim[1]}_kr.pdf')
+plt.savefig(f'{str(proj_dir)}/SkewTlogP_paper_'
+            f'{xxlim[0]}_{xxlim[1]}_{yylim[0]}_{yylim[1]}_kr.pdf')
 plt.show()
 plt.close()
 
 # %% code Ⅳ-32.
 # 아래쪽 일부만 확대해 보기 — 범위와 간격만 바꾸어 같은 함수 호출
-xxlim = [-30, 10]    # 기온 축 범위 (°C)
-yylim = [1050, 700]  # 기압 축 범위 (hPa)
+xxlim = [-30, 10]                     # 기온 축 범위 (°C)
+yylim = [1050, 700]                   # 기압 축 범위 (hPa)
 
 fig = plt.figure(figsize=(6.0, 3.2))
 skew = SkewT(fig, rotation=45)
 
 draw_skewt_paper(skew, xlim=xxlim, ylim=yylim,
-                 isotherm_step=5,     # 확대했으므로 등온선을 5 °C 간격으로 촘촘히
+                 isotherm_step=5,     # 확대했으므로 등온선을 5°C 간격으로 촘촘히
                  dry_step=5,
                  mixing_label_p=900)
 
 plt.tight_layout()
-plt.savefig(f'{str(proj_dir)}/SkewTlogP_crop_{xxlim[0]}_{xxlim[1]}_{yylim[0]}_{yylim[1]}_kr.png',
+plt.savefig(f'{str(proj_dir)}/SkewTlogP_crop_'
+            f'{xxlim[0]}_{xxlim[1]}_{yylim[0]}_{yylim[1]}_kr.png',
             dpi=150)
 plt.show()
 plt.close()
@@ -178,7 +184,8 @@ print(f"파일 크기: {os.path.getsize(pdf_path) / 1e3:.0f} KB")
 # 2) 첫 쪽을 그림으로 바꾸기
 doc = pymupdf.open(pdf_path)
 page = doc[0]
-print(f"쪽 수: {doc.page_count},  용지 크기: {page.rect.width:.0f} x {page.rect.height:.0f} pt")
+print(f"쪽 수: {doc.page_count},  "
+      f"용지 크기: {page.rect.width:.0f} x {page.rect.height:.0f} pt")
 
 pix = page.get_pixmap(dpi=110)          # dpi 를 올리면 더 또렷해집니다
 pix.save(png_path)
@@ -209,14 +216,12 @@ plt.show()
 import matplotlib.pyplot as plt
 from metpy.plots import SkewT
 
-# 새 그림 만들기
 fig = plt.figure(figsize=(5.4, 4.6)) 
 
 # 온도축과 기압축 범위 지정
-xxlim = [-50, 50]       #온도축
-yylim = [1050.1, 99.9]  #기압축
+xxlim = [-50, 50]       # 온도축
+yylim = [1050.1, 99.9]  # 기압축
 
-# 온도축 기울기 지정
 skew = SkewT(fig, rotation=45)
 
 skew.ax.set_title('Skew T-log P 단열선도\n', fontsize=10) 
@@ -224,17 +229,17 @@ skew.ax.set_xlabel(r'기온 (${\degree \mathrm{C}}$)', fontsize=9)
 skew.ax.set_ylabel(r'기압 (${\mathrm{hPa}}$)', fontsize=9)
 
 # 등온선(isotherm) 그리는 함수 정의
-def add_isothermal(skew) :
+def add_isothermal(skew):
  # 등온선의 녹색 영역 표시
-    for t in range(-160, 61, 40) :
+    for t in range(-160, 61, 40):
         skew.ax.axvspan(t, t + 20, color='green', alpha=0.10, linewidth=0)
 
  # 갈색 등온선 그리기
-    for t in range(-160, 61, 2) :
-        if t % 10 :
+    for t in range(-160, 61, 2):
+        if t % 10:
             skew.ax.axvline(t, color='brown', linestyle='-', linewidth=0.25,
                             alpha=0.35)
-    for t in range(-160, 61, 10) :
+    for t in range(-160, 61, 10):
         skew.ax.axvline(t, color='brown', linestyle='-', linewidth=1.0,
                         alpha=0.85)
     skew.ax.axvline(0, color='brown', linestyle='-', linewidth=1.8,
@@ -246,8 +251,7 @@ def add_isothermal(skew) :
                         labelcolor='brown')
     skew.ax.tick_params(axis="y", labelsize=8, pad=0.5)
 
- #등온선 글자
-    # 10 °C 간격으로 적기
+ # 등온선 글자
     for i in range(0, 36, 2):
         if i < 16:
             plt.text(-i*5-10.5, 1050 / 10**(i/35), '{0}'.format(-i*5-10), 
@@ -257,12 +261,11 @@ def add_isothermal(skew) :
             plt.text(-i*5+29.5, 1050 / 10**(i/35), '{0}'.format(-i*5+30), 
                 horizontalalignment='left', verticalalignment='center', 
                 fontsize=7, rotation=45, color='brown', alpha=0.7)
-        if i > 7 : 
+        if i > 7: 
             plt.text(-i*5+69.5, 1050 / 10**(i/35), '{0}'.format(-i*5+70), 
                 horizontalalignment='left', verticalalignment='center', 
                 fontsize=7, rotation=45, color='brown', alpha=0.7)    
 
-#등온선 그리는 함수
 add_isothermal(skew)
 
 plt.show()
@@ -276,8 +279,8 @@ from metpy.plots import SkewT
 fig = plt.figure(figsize=(5.4, 4.6)) 
 
 # 온도축과 기압축 범위 지정
-xxlim = [-50, 50]       #온도축
-yylim = [1050.1, 99.9]  #기압축
+xxlim = [-50, 50]                          # 온도축
+yylim = [1050.1, 99.9]                     # 기압축
 
 # 온도축 기울기 지정
 skew = SkewT(fig, rotation=45)
@@ -295,22 +298,25 @@ def add_isobar(skew):
 
  # 50 hPa 간격
     yts2 = list(np.arange(1050, 99, -50))  # 50 hPa 간격 (굵은 선) 표시
-    yticklabels=[]
-    i=0
-    for ytick in yts2 : 
-        # 눈금 글자는 100 hPa 간격만 — 로그 눈금이라 아래쪽에서 50 hPa 간격 글자가 겹침
+    yticklabels = []
+    i = 0
+    for ytick in yts2: 
+        # 눈금 글자는 100 hPa 간격만 — 로그 눈금이라
+        # 아래쪽에서 50 hPa 간격 글자가 겹침
         yticklabels.append(ytick if ytick % 100 == 0 else '')
         for j in range(4):
             yticklabels.append('')
-        skew.plot([ytick, ytick], [-150,100], 'k', linewidth=0.6)
+        skew.plot([ytick, ytick], [-150, 100], 'k', linewidth=0.6)
     
- #등압선 글자
-        if ytick >= 200 : 
-            plt.text(-20-(np.log(1050)-np.log(1050-i*50))*35, ytick, '{0}'.format(ytick), 
+ # 등압선 글자
+        if ytick >= 200: 
+            plt.text(-20-(np.log(1050)-np.log(1050-i*50))*35, ytick,
+                '{0}'.format(ytick),
                 horizontalalignment='left', verticalalignment='center', 
                 fontsize=7, color='black', alpha=.30)
-        if ytick >= 500 : 
-            plt.text(20-(np.log(1050)-np.log(1050-i*50))*35, ytick, '{0}'.format(ytick), 
+        if ytick >= 500: 
+            plt.text(20-(np.log(1050)-np.log(1050-i*50))*35, ytick,
+                '{0}'.format(ytick),
                 horizontalalignment='left', verticalalignment='center', 
                 fontsize=7, color='black', alpha=.30)
 
@@ -318,7 +324,7 @@ def add_isobar(skew):
     
     return skew
 
-#등압선 그리는 함수
+# 등압선 그리는 함수
 add_isobar(skew)
  
 plt.show()
@@ -334,8 +340,8 @@ from metpy.units import units
 fig = plt.figure(figsize=(5.4, 4.6))
 
 # 온도축과 기압축 범위 지정
-xxlim = [-50, 50]       #온도축
-yylim = [1050.1, 99.9]  #기압축
+xxlim = [-50, 50]       # 온도축
+yylim = [1050.1, 99.9]  # 기압축
 
 # 온도축 기울기 지정
 skew = SkewT(fig, rotation=45)
@@ -355,14 +361,17 @@ def add_dry_adiabats(skew, t0=np.arange(-30, 180, 10), label_p=530,
                            alpha=1.0, label='건조 단열선')
 
     # 글자 위치 계산
-    t_at_label = mpcalc.dry_lapse(label_p * units.hPa, t0 * units.degC,
-                                  reference_pressure=1000 * units.hPa).to(units.degC).magnitude
+    t_at_label = (mpcalc.dry_lapse(label_p * units.hPa, t0 * units.degC,
+                                   reference_pressure=1000 * units.hPa)
+                  .to(units.degC).magnitude)
 
     # label_every 개마다 글자 적기
     for t_start, t_lab in list(zip(t0, np.atleast_1d(t_at_label)))[::label_every]:
         skew.ax.text(t_lab, label_p, f'{t_start:g}',
-                     ha='center', va='center', fontsize=7, color='orange', clip_on=True,
-                     bbox=dict(boxstyle='round,pad=0.1', fc='white', ec='none', alpha=0.85))
+                     ha='center', va='center', fontsize=7, color='orange',
+                     clip_on=True,
+                     bbox=dict(boxstyle='round,pad=0.1', fc='white', ec='none',
+                               alpha=0.85))
     return skew
 
 # 건조 단열선 그리기
@@ -385,8 +394,8 @@ from metpy.units import units
 fig = plt.figure(figsize=(5.4, 4.6))
 
 # 온도축과 기압축 범위 지정
-xxlim = [-50, 50]       #온도축
-yylim = [1050.1, 99.9]  #기압축
+xxlim = [-50, 50]       # 온도축
+yylim = [1050.1, 99.9]  # 기압축
 
 # 온도축 기울기 지정
 skew = SkewT(fig, rotation=45)
@@ -401,9 +410,9 @@ def add_moist_adiabats(skew, t0=np.arange(-30, 40, 2), label_p=530,
                        label_every=1):
     """습윤 단열선을 그리고, 선마다 1000 hPa 기준 온도를 적는다.
 
-    t0 에 100 °C 가 넘는 값을 넣으면 포화수증기압이 대기압보다 커져
+    t0 에 100°C가 넘는 값을 넣으면 포화수증기압이 대기압보다 커져
     계산이 되지 않는다(MetPy 가 'ODE Integration failed' 오류를 낸다).
-    실제 대기에서 뜻이 있는 -30 ~ 40 °C 범위만 쓴다.
+    실제 대기에서 뜻이 있는 -30~40°C 범위만 쓴다.
     """
     t0 = np.asarray(t0)
     skew.plot_moist_adiabats(t0=t0 * units.degC,
@@ -421,12 +430,14 @@ def add_moist_adiabats(skew, t0=np.arange(-30, 40, 2), label_p=530,
         if np.isnan(t_lab):
             continue
         skew.ax.text(t_lab, label_p, f'{t_start:g}',
-                     ha='center', va='center', fontsize=7, color='green', clip_on=True,
-                     bbox=dict(boxstyle='round,pad=0.1', fc='white', ec='none', alpha=0.85))
+                     ha='center', va='center', fontsize=7, color='green',
+                     clip_on=True,
+                     bbox=dict(boxstyle='round,pad=0.1', fc='white', ec='none',
+                               alpha=0.85))
     return skew
 
-# 습윤 단열선 그리기
-add_moist_adiabats(skew)
+# 습윤 단열선 그리기 — 선이 2°C 간격으로 촘촘하므로 글자는 5개마다(10°C 간격)
+add_moist_adiabats(skew, label_every=5)
 
 # 축 범위 지정
 skew.ax.set_xlim(xxlim[0], xxlim[1])
@@ -445,8 +456,8 @@ from metpy.units import units
 fig = plt.figure(figsize=(5.4, 4.6))
 
 # 온도축과 기압축 범위 지정
-xxlim = [-50, 50]       #온도축
-yylim = [1050.1, 99.9]  #기압축
+xxlim = [-50, 50]                                # 온도축
+yylim = [1050.1, 99.9]                           # 기압축
 
 # 온도축 기울기 지정
 skew = SkewT(fig, rotation=45)
@@ -457,7 +468,8 @@ skew.ax.set_ylabel(r'기압 (${\mathrm{hPa}}$)', fontsize=9)
 skew.ax.tick_params(labelsize=8)
 
 # 포화 혼합비선 그리는 함수 정의
-def add_mixing_lines(skew, mixing_ratios=(0.1, 0.2, 0.4, 1, 2, 3, 5, 8, 12, 16, 20, 24),
+def add_mixing_lines(skew,
+                     mixing_ratios=(0.1, 0.2, 0.4, 1, 2, 3, 5, 8, 12, 16, 20, 24),
                      p_range=(1050, 400), label_p=850, label_every=1):
     """포화 혼합비선을 그리고, 선마다 혼합비 값(g/kg)을 적는다."""
     w = np.array(mixing_ratios) / 1000.          # g/kg -> kg/kg
@@ -471,10 +483,12 @@ def add_mixing_lines(skew, mixing_ratios=(0.1, 0.2, 0.4, 1, 2, 3, 5, 8, 12, 16, 
     t_at_label = mpcalc.dewpoint(
         mpcalc.vapor_pressure(label_p * units.hPa, w)).to(units.degC).magnitude
 
-    for value, t_lab in list(zip(mixing_ratios, np.atleast_1d(t_at_label)))[::label_every]:
+    for value, t_lab in list(zip(mixing_ratios,
+                                 np.atleast_1d(t_at_label)))[::label_every]:
         skew.ax.text(t_lab, label_p, f'{value:g}',
                      ha='center', va='center', fontsize=7, color='blue', clip_on=True,
-                     bbox=dict(boxstyle='round,pad=0.1', fc='white', ec='none', alpha=0.85))
+                     bbox=dict(boxstyle='round,pad=0.1', fc='white', ec='none',
+                               alpha=0.85))
     return skew
 
 # 포화 혼합비선 그리기
@@ -497,8 +511,8 @@ from metpy.units import units
 fig = plt.figure(figsize=(5.4, 4.6)) 
 
 # 온도축과 기압축 범위 지정
-xxlim = [-50, 50]       #온도축
-yylim = [1050.1, 99.9]  #기압축
+xxlim = [-50, 50]       # 온도축
+yylim = [1050.1, 99.9]  # 기압축
 
 # 온도축 기울기 지정
 skew = SkewT(fig, rotation=45)
@@ -507,10 +521,10 @@ skew.ax.set_title('Skew T-log P 단열선도\n', fontsize=10)
 skew.ax.set_xlabel(r'기온 (${\degree \mathrm{C}}$)', fontsize=9)
 skew.ax.set_ylabel(r'기압 (${\mathrm{hPa}}$)', fontsize=9)
 
-#등온선 그리는 함수
+# 등온선 그리는 함수
 add_isothermal(skew)
 
-#기압축 그리는 함수
+# 기압축 그리는 함수
 add_isobar(skew)
 
 # 건조 단열선 — 라벨은 300 hPa 높이에
@@ -522,7 +536,7 @@ add_moist_adiabats(skew, label_p=600, label_every=5)
 # 포화 혼합비선 — 라벨은 850 hPa 높이에
 add_mixing_lines(skew, label_p=850, label_every=2)
 
-#legend 추가
+# legend 추가
 plt.legend(loc='upper left', fontsize=7)
 
 plt.show()
@@ -532,13 +546,14 @@ plt.show()
 import pandas as pd
 
 # CSV 파일을 데이터프레임으로 읽기
-df = pd.read_csv(str(fpaths[0]), thousands = ',', encoding= 'euc-kr')
+df = pd.read_csv(str(fpaths[0]), thousands=',', encoding='euc-kr')
 print("행 · 열 :", df.shape)
 df.head()
 
 # %% code Ⅳ-42.
 # 기온·이슬점이 모두 NaN인 행 제거
-df = df.dropna(subset=('기온(°C)', '이슬점온도(°C)'), how='all').reset_index(drop=True)
+df = (df.dropna(subset=('기온(°C)', '이슬점온도(°C)'), how='all')
+        .reset_index(drop=True))
 print("행 · 열 :", df.shape)
 df.head()
 
@@ -587,12 +602,34 @@ df_selected_time = df_selected_time.sort_values('기압(hPa)', ascending=False)
 print("층 수 :", len(df_selected_time))   # 앞 셀과 같은 46개 층
 
 # %% code Ⅳ-48.
+lv = df[df['기압(hPa)'] == 850]                 # 850 hPa 층만
+cols = ['기온(°C)', '이슬점온도(°C)']
+monthly = lv.groupby(lv['dt_YmdHM'].dt.month)[cols].mean().round(1)
+print(monthly.T.to_string())                     # 행: 기온·이슬점, 열: 월
+cases = ['2018-01-12 12:00', '2018-08-28 12:00']
+print(lv[lv['일시(UTC)'].isin(cases)].set_index('일시(UTC)')[cols])
+
+fig, ax = plt.subplots(figsize=(8, 3.4))
+ax.plot(lv['dt_YmdHM'], lv['기온(°C)'], lw=0.6, color='tab:red',
+        label='기온')
+ax.plot(lv['dt_YmdHM'], lv['이슬점온도(°C)'], lw=0.6, color='tab:green',
+        label='이슬점온도')
+for t in cases:
+    ax.axvline(pd.to_datetime(t), color='k', ls=':', lw=1)
+ax.set_ylabel('온도 (°C)')
+ax.set_title('2018년 오산 850 hPa 기온과 이슬점온도')
+ax.grid(alpha=0.3)
+ax.legend(loc='lower center', ncol=2)
+plt.show()
+
+# %% code Ⅳ-49.
 import numpy as np
 import metpy.calc as mpcalc
 from metpy.units import units as u
 
 # MetPy로 단위가 붙은 물리량 만들기 — 46개 층을 다 찍으면 길어서 앞 5개 층만 출력
-for col, unit in [('기압(hPa)', u.hPa), ('기온(°C)', u.degC), ('이슬점온도(°C)', u.degC),
+for col, unit in [('기압(hPa)', u.hPa), ('기온(°C)', u.degC),
+                  ('이슬점온도(°C)', u.degC),
                   ('풍속(knot)', u.knots), ('풍향(deg)', u.degrees)]:
     q = df_selected_time[col].values * unit
     print(f"{col:12s}: {q[:5]}")
@@ -604,18 +641,19 @@ def show_levels(cols):
     """정한 기압 층(levels)에서 cols 열만 보여 준다."""
     return df_selected_time.set_index('기압(hPa)').loc[levels, cols]
 
-# %% code Ⅳ-49.
+# %% code Ⅳ-50.
 import numpy as np
 import metpy.calc as mpcalc
 from metpy.units import units as u
 
 # 바람 벡터 계산
-df_selected_time['u_wind'], df_selected_time['v_wind'] = mpcalc.wind_components(df_selected_time['풍속(knot)'].values * u.knots, 
-                          np.deg2rad(df_selected_time['풍향(deg)'].values * u.deg))
+df_selected_time['u_wind'], df_selected_time['v_wind'] = mpcalc.wind_components(
+    df_selected_time['풍속(knot)'].values * u.knots,
+    np.deg2rad(df_selected_time['풍향(deg)'].values * u.deg))
 
 show_levels(['u_wind', 'v_wind'])
 
-# %% code Ⅳ-50.
+# %% code Ⅳ-51.
 import numpy as np
 import metpy.calc as mpcalc
 from metpy.units import units as u
@@ -626,7 +664,7 @@ df_selected_time['wet_bulb_T'] = \
                 df_selected_time['기온(°C)'].values * u.degC,
                 df_selected_time['이슬점온도(°C)'].values * u.degC)
 
-# %% code Ⅳ-51.
+# %% code Ⅳ-52.
 import numpy as np
 import metpy.calc as mpcalc
 from metpy.units import units as u
@@ -638,48 +676,55 @@ df_selected_time['potential_T'] = \
 
 show_levels(['potential_T'])
 
-# %% code Ⅳ-52.
+# %% code Ⅳ-53.
 # 상대습도 계산
 df_selected_time['relative_humidity_from_dewpoint'] = \
-        mpcalc.relative_humidity_from_dewpoint(df_selected_time['기온(°C)'].values * u.degC,
+        mpcalc.relative_humidity_from_dewpoint(
+                df_selected_time['기온(°C)'].values * u.degC,
                 df_selected_time['이슬점온도(°C)'].values * u.degC)
 
 show_levels(['relative_humidity_from_dewpoint'])
 
-# %% code Ⅳ-53.
+# %% code Ⅳ-54.
 # 혼합비 계산 (단위 kg/kg)
 df_selected_time['saturation_mixing_ratio'] = \
         mpcalc.saturation_mixing_ratio(df_selected_time['기압(hPa)'].values * u.hPa,
                 df_selected_time['기온(°C)'].values * u.degC)
 df_selected_time['mixing_ratio_from_relative_humidity'] = \
-        mpcalc.mixing_ratio_from_relative_humidity(df_selected_time['기압(hPa)'].values * u.hPa,
-                df_selected_time['기온(°C)'].values * u.degC,                                   
+        mpcalc.mixing_ratio_from_relative_humidity(
+                df_selected_time['기압(hPa)'].values * u.hPa,
+                df_selected_time['기온(°C)'].values * u.degC,
                 # 0~1 비율
-                df_selected_time['relative_humidity_from_dewpoint'].values * u.dimensionless)
+                df_selected_time['relative_humidity_from_dewpoint'].values
+                * u.dimensionless)
         
 show_levels(['saturation_mixing_ratio',
              'mixing_ratio_from_relative_humidity'])
 
-# %% code Ⅳ-54.
+# %% code Ⅳ-55.
 # 수증기압 계산 — 두 값 모두 hPa로 맞춘 뒤 숫자만 저장
 df_selected_time['saturation_vapor_pressure(hPa)'] = \
-        mpcalc.saturation_vapor_pressure(df_selected_time['기온(°C)'].values * u.degC).to('hPa').m
+        mpcalc.saturation_vapor_pressure(
+                df_selected_time['기온(°C)'].values * u.degC).to('hPa').m
 df_selected_time['vapor_pressure(hPa)'] = \
         mpcalc.vapor_pressure(df_selected_time['기압(hPa)'].values * u.hPa, 
-                df_selected_time['mixing_ratio_from_relative_humidity'].values * u.dimensionless).to('hPa').m
+                df_selected_time['mixing_ratio_from_relative_humidity'].values
+                * u.dimensionless).to('hPa').m
 
 show_levels(['saturation_vapor_pressure(hPa)', 'vapor_pressure(hPa)'])
 
-# %% code Ⅳ-55.
+# %% code Ⅳ-56.
 # 상대습도 계산 (결과는 0~1 비율, 100을 곱하면 %)
 df_selected_time['relative_humidity_from_mixing_ratio'] =\
-        mpcalc.relative_humidity_from_mixing_ratio(df_selected_time['기압(hPa)'].values * u.hPa,
+        mpcalc.relative_humidity_from_mixing_ratio(
+                df_selected_time['기압(hPa)'].values * u.hPa,
                 df_selected_time['기온(°C)'].values * u.degC,
-                df_selected_time['mixing_ratio_from_relative_humidity'].values * u.dimensionless)
+                df_selected_time['mixing_ratio_from_relative_humidity'].values
+                * u.dimensionless)
 
 show_levels(['relative_humidity_from_mixing_ratio'])
 
-# %% code Ⅳ-56.
+# %% code Ⅳ-57.
 import numpy as np
 import metpy.calc as mpcalc
 from metpy.units import units as u
@@ -687,17 +732,20 @@ from metpy.units import units as u
 # 가온도 계산
 df_selected_time['virtual_temperature'] =\
         mpcalc.virtual_temperature(df_selected_time['기온(°C)'].values * u.degC,
-                df_selected_time['mixing_ratio_from_relative_humidity'].values * u.dimensionless)
+                df_selected_time['mixing_ratio_from_relative_humidity'].values
+                * u.dimensionless)
     
 # 가온위 계산
 df_selected_time['virtual_potential_temperature'] =\
-        mpcalc.virtual_potential_temperature(df_selected_time['기압(hPa)'].values * u.hPa, 
+        mpcalc.virtual_potential_temperature(
+                df_selected_time['기압(hPa)'].values * u.hPa,
                 df_selected_time['기온(°C)'].values * u.degC,
-                df_selected_time['mixing_ratio_from_relative_humidity'].values * u.dimensionless)
+                df_selected_time['mixing_ratio_from_relative_humidity'].values
+                * u.dimensionless)
 
 show_levels(['virtual_temperature', 'virtual_potential_temperature'])
 
-# %% code Ⅳ-57.
+# %% code Ⅳ-58.
 import numpy as np
 import metpy.calc as mpcalc
 import matplotlib.pyplot as plt
@@ -708,8 +756,8 @@ from metpy.units import units as u
 fig = plt.figure(figsize=(5.8, 5.0)) 
 
 # 온도축과 기압축 범위 지정
-xxlim = [-50, 50]       #온도축
-yylim = [1050.1, 99.9]  #기압축
+xxlim = [-50, 50]                                        # 온도축
+yylim = [1050.1, 99.9]                                   # 기압축
 
 # 온도축 기울기 지정
 skew = SkewT(fig, rotation=45)
@@ -718,10 +766,10 @@ skew.ax.set_title('Skew T-log P 단열선도\n', fontsize=10)
 skew.ax.set_xlabel(r'기온 (${\degree \mathrm{C}}$)', fontsize=9)
 skew.ax.set_ylabel(r'기압 (${\mathrm{hPa}}$)', fontsize=9)
 
-#등온선 그리는 함수
+# 등온선 그리는 함수
 add_isothermal(skew)
 
-#기압축 그리는 함수
+# 기압축 그리는 함수
 add_isobar(skew)
 
 # 건조 단열선 — 라벨은 300 hPa 높이에
@@ -734,16 +782,16 @@ add_moist_adiabats(skew, label_p=600, label_every=5)
 add_mixing_lines(skew, label_p=850, label_every=2)
 
 # 관측값에 단위 붙이기 — 아래 계산에서 되풀이해 쓴다
-p = df_selected_time['기압(hPa)'].values * u.hPa  # 기압
-T = df_selected_time['기온(°C)'].values * u.degC  # 기온
+p = df_selected_time['기압(hPa)'].values * u.hPa         # 기압
+T = df_selected_time['기온(°C)'].values * u.degC         # 기온
 Td = df_selected_time['이슬점온도(°C)'].values * u.degC  # 이슬점
 
 # 기온: 원을 찍고 실선으로 잇기
-skew.plot(p, T, 'ro', markersize = 8, fillstyle='none', label='기온')
+skew.plot(p, T, 'ro', markersize=8, fillstyle='none', label='기온')
 skew.plot(p, T, 'r')
 
 # 이슬점: 삼각형을 찍고 파선으로 잇기
-skew.plot(p, Td, 'g^', markersize = 8, fillstyle='none', label='이슬점')
+skew.plot(p, Td, 'g^', markersize=8, fillstyle='none', label='이슬점')
 skew.plot(p, Td, 'g', linestyle='--')
 
 # 기압에 따른 바람 표시
@@ -759,16 +807,16 @@ skew.shade_cape(p, T, prof)
 
 # 상승응결고도(LCL)·자유대류고도(LFC)·평형고도(EL) 계산
 lcl_pressure, lcl_temperature = mpcalc.lcl(p[0], T[0], Td[0])
-skew.plot(lcl_pressure, lcl_temperature, 'ko',                 # LCL: 검은 원
-          markersize = 8, fillstyle='none', label='LCL')
+skew.plot(lcl_pressure, lcl_temperature, 'ko',           # LCL: 검은 원
+          markersize=8, fillstyle='none', label='LCL')
 
 LFC_pressure, LFC_temperature = mpcalc.lfc(p, T, Td, prof)
-skew.plot(LFC_pressure, LFC_temperature, 'rx',                 # LFC: 빨간 x
-          markersize = 8, fillstyle='none', label='LFC')
+skew.plot(LFC_pressure, LFC_temperature, 'rx',           # LFC: 빨간 x
+          markersize=8, fillstyle='none', label='LFC')
 
 EL_pressure, EL_temperature = mpcalc.el(p, T, Td, prof)
-skew.plot(EL_pressure, EL_temperature, 'bo',                   # EL: 파란 원
-          markersize = 8, fillstyle='none', label='EL')
+skew.plot(EL_pressure, EL_temperature, 'bo',             # EL: 파란 원
+          markersize=8, fillstyle='none', label='EL')
 
 # 가장 불안정한 공기덩이 — 지면에서 300 hPa 두께 안에서 상당온위가 가장 높은 층
 mup_pressure, mup_temperature, mup_dewTemperature, mup_index = \
@@ -780,19 +828,21 @@ skew.plot(mup_pressure, mup_temperature, 'bs', markersize=8, fillstyle='none',
 precipitable_water = mpcalc.precipitable_water(p, Td)
 cape, cin = mpcalc.cape_cin(p, T, Td, prof)
 print(f'CAPE : {cape.m:.1f} J/kg,  CIN : {cin.m:.1f} J/kg')
-print(f'LCL : {lcl_pressure.m:.1f} hPa,  LFC : {LFC_pressure.m:.1f} hPa,  EL : {EL_pressure.m:.1f} hPa')
-print(f'가장 불안정한 공기덩이 : {mup_pressure.m:.1f} hPa,  가강수량 : {precipitable_water.m:.1f} mm')
+print(f'LCL : {lcl_pressure.m:.1f} hPa,  LFC : {LFC_pressure.m:.1f} hPa,  '
+      f'EL : {EL_pressure.m:.1f} hPa')
+print(f'가장 불안정한 공기덩이 : {mup_pressure.m:.1f} hPa,  '
+      f'가강수량 : {precipitable_water.m:.1f} mm')
 
 # 글자를 넣을 아래 여백 먼저 확보
 fig.subplots_adjust(bottom=0.27)
 
 # 그림 아래 설명글
 info_left = [
-    (f'LCL : {lcl_pressure.m:.1f} hPa, {lcl_temperature.m:.1f} °C', 'o',
+    (f'LCL : {lcl_pressure.m:.1f} hPa, {lcl_temperature.m:.1f}°C', 'o',
      'black'),
-    (f'LFC : {LFC_pressure.m:.1f} hPa, {LFC_temperature.m:.1f} °C', 'x',
+    (f'LFC : {LFC_pressure.m:.1f} hPa, {LFC_temperature.m:.1f}°C', 'x',
      'red'),
-    (f'EL  : {EL_pressure.m:.1f} hPa, {EL_temperature.m:.1f} °C', 'o',
+    (f'EL  : {EL_pressure.m:.1f} hPa, {EL_temperature.m:.1f}°C', 'o',
      'blue'),
     (f'가강수량 : {precipitable_water.m:.1f} mm', '', ''),
     (f'가장 불안정한 공기덩이 : {mup_pressure.m:.1f} hPa', '□', 'blue'),
@@ -809,7 +859,7 @@ TOP, STEP, SIZE = 0.15, 0.027, 8
 
 for k, (text, mark, mcolor) in enumerate(info_left):
     y = TOP - k * STEP
-    if mark:                       # 그림에서 쓰는 기호를 글 앞에 함께 보여 준다
+    if mark:                                             # 그림 기호를 글 앞에 함께 표시
         fig.text(0.055, y, mark, fontsize=SIZE, color=mcolor, ha='center',
                  va='top')
     fig.text(0.075, y, text, fontsize=SIZE, ha='left', va='top')
@@ -826,7 +876,7 @@ plt.savefig(f"{proj_dir}/{fpaths[0].stem}_{target_date.strftime('%Y%m%d_%HUTC')}
 
 plt.show()
 
-# %% code Ⅳ-58.
+# %% code Ⅳ-59.
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -844,7 +894,7 @@ def sounding_indices(sel):
     p = sel['기압(hPa)'].values * u.hPa
     T = sel['기온(°C)'].values * u.degC
     Td = sel['이슬점온도(°C)'].values * u.degC
-    prof = mpcalc.parcel_profile(p, T[0], Td[0]).to(u.degC)     # 상승 경로
+    prof = mpcalc.parcel_profile(p, T[0], Td[0]).to(u.degC)  # 상승 경로
     cape, cin = mpcalc.cape_cin(p, T, Td, prof)
     lcl_p, lcl_t = mpcalc.lcl(p[0], T[0], Td[0])
     lfc_p, lfc_t = mpcalc.lfc(p, T, Td, prof)
@@ -862,8 +912,8 @@ u_s, v_s = mpcalc.wind_components(sel_s['풍속(knot)'].values * u.knots,
                                   sel_s['풍향(deg)'].values * u.deg)
 
 fig = plt.figure(figsize=(5.8, 5.0))
-xxlim = [-50, 50]       # 온도축 (기준선 함수가 이 값을 씀)
-yylim = [1050.1, 99.9]  # 기압축
+xxlim = [-50, 50]                                            # 온도축(기준선 함수도 씀)
+yylim = [1050.1, 99.9]                                       # 기압축
 skew = SkewT(fig, rotation=45)
 skew.ax.set_title('Skew T-log P 단열선도\n', fontsize=10)
 skew.ax.set_xlabel(r'기온 (${\degree \mathrm{C}}$)', fontsize=9)
@@ -898,15 +948,16 @@ skew.plot(r_s['EL'] * u.hPa, r_s['EL_T'] * u.degC, 'bo', markersize=8,
           fillstyle='none', label='EL')
 
 print(f"CAPE : {r_s['CAPE']:.1f} J/kg,  CIN : {r_s['CIN']:.1f} J/kg")
-print(f"LCL : {r_s['LCL']:.1f} hPa,  LFC : {r_s['LFC']:.1f} hPa,  EL : {r_s['EL']:.1f} hPa")
+print(f"LCL : {r_s['LCL']:.1f} hPa,  LFC : {r_s['LFC']:.1f} hPa,  "
+      f"EL : {r_s['EL']:.1f} hPa")
 print(f"가강수량 : {r_s['PW']:.1f} mm")
 
 # 그림 아래 설명글
 fig.subplots_adjust(bottom=0.27)
 info_left = [
-    (f"LCL : {r_s['LCL']:.1f} hPa, {r_s['LCL_T']:.1f} °C", 'o', 'black'),
-    (f"LFC : {r_s['LFC']:.1f} hPa, {r_s['LFC_T']:.1f} °C", 'x', 'red'),
-    (f"EL  : {r_s['EL']:.1f} hPa, {r_s['EL_T']:.1f} °C", 'o', 'blue'),
+    (f"LCL : {r_s['LCL']:.1f} hPa, {r_s['LCL_T']:.1f}°C", 'o', 'black'),
+    (f"LFC : {r_s['LFC']:.1f} hPa, {r_s['LFC_T']:.1f}°C", 'x', 'red'),
+    (f"EL  : {r_s['EL']:.1f} hPa, {r_s['EL_T']:.1f}°C", 'o', 'blue'),
     (f"CAPE : {r_s['CAPE']:.0f} J/kg,  CIN : {r_s['CIN']:.0f} J/kg", '', ''),
     (f"가강수량 : {r_s['PW']:.1f} mm", '', ''),
 ]
@@ -925,12 +976,13 @@ for k, text in enumerate(info_right):
     fig.text(0.56, TOP - k * STEP, text, fontsize=SIZE, ha='left', va='top')
 
 plt.legend(loc='upper left', fontsize=7)
-stamp = pd.Timestamp(summer_time).strftime('%Y%m%d_%HUTC')    # 파일 이름에 쓸 수 있는 꼴
+# 파일 이름에 쓸 수 있는 꼴
+stamp = pd.Timestamp(summer_time).strftime('%Y%m%d_%HUTC')
 plt.savefig(f'{proj_dir}/{fpaths[0].stem}_{stamp}.pdf')
 plt.savefig(f'{proj_dir}/{fpaths[0].stem}_{stamp}.png', dpi=150)
 plt.show()
 
-# %% code Ⅳ-59.
+# %% code Ⅳ-60.
 rows = {}
 for label, t in [('겨울 2018-01-12 12 UTC', '2018-01-12 12:00'),
                  ('여름 2018-08-28 12 UTC', '2018-08-28 12:00')]:

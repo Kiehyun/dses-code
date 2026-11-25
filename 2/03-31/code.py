@@ -1,7 +1,7 @@
 # 지구과학 데이터 사이언스 2 | III-11. 소행성 관측 계획 수립하기
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅲ-267.
+# %% code Ⅲ-273.
 import pandas as pd
 
 def classify_asteroid(a, e):
@@ -48,10 +48,11 @@ samples = [
 df_orbit = pd.DataFrame(samples, columns=["name", "a(au)", "e"])
 df_orbit["q(au)"] = (df_orbit["a(au)"] * (1 - df_orbit["e"])).round(3)
 df_orbit["Q(au)"] = (df_orbit["a(au)"] * (1 + df_orbit["e"])).round(3)
-df_orbit["group"] = [classify_asteroid(a, e) for a, e in zip(df_orbit["a(au)"], df_orbit["e"])]
+df_orbit["group"] = [classify_asteroid(a, e) for a,
+                     e in zip(df_orbit["a(au)"], df_orbit["e"])]
 df_orbit
 
-# %% code Ⅲ-268.
+# %% code Ⅲ-274.
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -63,10 +64,18 @@ ax.plot(a_grid, 1 - 1.017 / a_grid, "r--", label="q = 1.017 au (지구 궤도 �
 ax.axvline(1.0, color="gray", ls=":", label="a = 1.0 au")
 ax.axvspan(2.0, 3.3, color="tab:blue", alpha=0.12, label="소행성대")
 
+# 점이 몰린 소행성은 이름을 떨어진 자리(데이터 좌표)에 적고 가는 선으로 잇는다
+label_xy = {"99942 Apophis": (0.65, 0.26), "2062 Aten": (0.65, 0.12),
+            "101955 Bennu": (1.05, 0.03)}
 for _, row in df_orbit[df_orbit["a(au)"] < 6].iterrows():
     ax.plot(row["a(au)"], row["e"], "ko", ms=4)
-    ax.annotate(row["name"], (row["a(au)"], row["e"]),
-                textcoords="offset points", xytext=(4, 3), fontsize=8)
+    if row["name"] in label_xy:
+        ax.annotate(row["name"], (row["a(au)"], row["e"]),
+                    xytext=label_xy[row["name"]], fontsize=8,
+                    arrowprops=dict(arrowstyle="-", color="gray", lw=0.6))
+    else:
+        ax.annotate(row["name"], (row["a(au)"], row["e"]),
+                    textcoords="offset points", xytext=(4, 3), fontsize=8)
 
 ax.set_xlim(0.6, 6)
 ax.set_ylim(0, 0.7)
@@ -76,7 +85,7 @@ ax.set_title("궤도 요소에 따른 소행성 분류")
 ax.legend(fontsize=8, loc="upper right")
 plt.show()
 
-# %% code Ⅲ-269.
+# %% code Ⅲ-275.
 from datetime import datetime, timedelta, timezone
 from astropy.time import Time
 
@@ -97,16 +106,16 @@ print([d.strftime("%m-%d") for d in datetime_range(datetime(2024, 12, 1),
                                                    datetime(2024, 12, 4),
                                                    timedelta(days=1))])
 
-# %% code Ⅲ-270.
+# %% code Ⅲ-276.
 t = Time(dt_utc, location=("127d", "37d"))
 print("세계시      :", t.utc.iso)
 print("율리우스일  :", t.jd)
 print("평균 항성시 :", t.sidereal_time("mean"))
 
-# %% code Ⅲ-271.
+# %% code Ⅲ-277.
 #############################################
 # 변수
-mpc_code='P64' # 관측 위치: 경기과학고 천문대, 수원 [코드 P64]
+mpc_code = 'P64'  # 관측 위치: 경기과학고 천문대, 수원 [코드 P64]
 
 import astropy.units as u
 from astropy.coordinates import EarthLocation
@@ -127,35 +136,37 @@ obs_date = t_obs.strftime('%Y%m%d')
 print("obs_date :", obs_date)
 
 # 변수 설정
-elev_min=60
-time_min=15
-vmag_min=6
-vmag_max=13
-list_num=100
-sort='trans'
+elev_min = 60
+time_min = 15
+vmag_min = 6
+vmag_max = 13
+list_num = 100
+sort = 'trans'
 
-# %% code Ⅲ-272.
+# %% code Ⅲ-278.
 # API 주소 정의
 url = 'https://ssd-api.jpl.nasa.gov/sbwobs.api'
 
 # 이 API 요청에 맞는 주소 만들기
-url += f"?sb-kind=a&mpc-code={mpc_code}&obs-time={obs_datetime}&elev-min={elev_min}&time-min={time_min}"
-url += f"&vmag-max={vmag_max}&vmag-min={vmag_min}&optical=true&fmt-ra-dec=true&mag-required=true&output-sort={sort}&maxoutput={list_num}"
+url += (f"?sb-kind=a&mpc-code={mpc_code}&obs-time={obs_datetime}"
+        f"&elev-min={elev_min}&time-min={time_min}")
+url += (f"&vmag-max={vmag_max}&vmag-min={vmag_min}&optical=true&fmt-ra-dec=true"
+        f"&mag-required=true&output-sort={sort}&maxoutput={list_num}")
 
 print("url :", url)
 
-# %% code Ⅲ-273.
+# %% code Ⅲ-279.
 import json
 import requests
 
 response = requests.get(url, timeout=60)
 data = response.json()          # JSON 응답을 파이썬 딕셔너리로
 
-# %% code Ⅲ-274.
+# %% code Ⅲ-280.
 print("type(data) :", type(data))
 print("data.keys() :", list(data.keys()))
 
-# %% code Ⅲ-275.
+# %% code Ⅲ-281.
 print(data['obs_constraints'])
 print(data['sb_constraints'])
 print(data['fields'])
@@ -165,7 +176,7 @@ print(len(data['fields']))
 print(len(data['data'][0]))
 print(len(data['data']))  # 행(소행성) 수
 
-# %% code Ⅲ-276.
+# %% code Ⅲ-282.
 import pandas as pd
 
 df = pd.DataFrame.from_dict(data['data'])
@@ -174,10 +185,10 @@ df['OBSdate(UT)'] = obs_date
 print("len(df) :", len(df))
 df.head()                         # 앞의 5행만 표시
 
-# %% code Ⅲ-277.
-df.to_csv(str(proj_dir/ f'asteroid_{obs_date}.csv'))
+# %% code Ⅲ-283.
+df.to_csv(str(proj_dir / f'asteroid_{obs_date}.csv'))
 
-# %% code Ⅲ-278.
+# %% code Ⅲ-284.
 url_neo = ("https://ssd-api.jpl.nasa.gov/sbwobs.api"
            f"?sb-kind=a&sb-group=neo&mpc-code={mpc_code}&obs-time={obs_datetime}"
            "&elev-min=30&vmag-max=18&output-sort=vmag&maxoutput=20")
@@ -191,18 +202,18 @@ if data_neo.get("data"):
 else:
     print("조건에 맞는 근지구소행성이 없습니다:", data_neo.get("message", ""))
 
-# %% code Ⅲ-279.
+# %% code Ⅲ-285.
 # 여러 날의 관측 후보 목록을 하루 간격으로 받아 CSV로 저장
 #############################################
 # 변수
-mpc_code='P64' # 관측 위치: 경기과학고 천문대, 수원 [코드 P64]
+mpc_code = 'P64'  # 관측 위치: 경기과학고 천문대, 수원 [코드 P64]
 
-elev_min=60
-time_min=15
-vmag_min=6
-vmag_max=15
-list_num=500
-sort='trans'
+elev_min = 60
+time_min = 15
+vmag_min = 6
+vmag_max = 15
+list_num = 500
+sort = 'trans'
 #############################################
 
 # 관측하는 밤의 현지 21시(KST) = UTC 12시로 요청해야 그날 밤 목록을 받음
@@ -217,7 +228,7 @@ print("dts", dts)
 
 df_all = pd.DataFrame()
 
-for dt in dts :
+for dt in dts:
     # 날짜와 시간 사이에 구분자 T를 넣는 것 잊지 말 것
     obs_datetime = dt.strftime('%Y-%m-%dT%H:%M:%S')
     obs_date = dt.strftime('%Y%m%d')
@@ -226,8 +237,10 @@ for dt in dts :
     url = 'https://ssd-api.jpl.nasa.gov/sbwobs.api'
 
     # 이 API 요청에 맞는 주소 만들기
-    url += f"?sb-kind=a&mpc-code={mpc_code}&obs-time={str(obs_datetime)}&elev-min={elev_min}&time-min={time_min}"
-    url += f"&vmag-max={vmag_max}&vmag-min={vmag_min}&optical=true&fmt-ra-dec=true&mag-required=true&output-sort={sort}&maxoutput={list_num}"
+    url += (f"?sb-kind=a&mpc-code={mpc_code}&obs-time={str(obs_datetime)}"
+            f"&elev-min={elev_min}&time-min={time_min}")
+    url += (f"&vmag-max={vmag_max}&vmag-min={vmag_min}&optical=true&fmt-ra-dec=true"
+            f"&mag-required=true&output-sort={sort}&maxoutput={list_num}")
 
     # API 요청을 보내고 JSON 응답 해석
     response = requests.get(url, timeout=60)
@@ -243,31 +256,33 @@ for dt in dts :
 
     df.to_csv(str(proj_dir/f"asteroid_{dt.strftime('%Y%m%d')}.csv"))
 
-    df_all = pd.concat([df_all, df], axis = 0)
+    df_all = pd.concat([df_all, df], axis=0)
 
 df_all.reset_index(inplace=True)
 print("len(df_all) :", len(df_all))
 
-df_all.to_csv(str(proj_dir/f"asteroid_{dts[0].strftime('%Y%m%d')}-{dts[-1].strftime('%Y%m%d')}.csv"))
+df_all.to_csv(str(proj_dir/f"asteroid_{dts[0].strftime('%Y%m%d')}-"
+                           f"{dts[-1].strftime('%Y%m%d')}.csv"))
 df_all.head()
 
-# %% code Ⅲ-280.
-#print("df :", df)
-#print("df['Full name'] :", df['Full name'])
+# %% code Ⅲ-286.
+# print("df :", df)
+# print("df['Full name'] :", df['Full name'])
 print("df['Full name'][0] :", df['Full name'][0])
 
-#import re
-#asteroid_names = re.findall('\(([^)]+)', df['Full name'][0]) #extracts string in bracket()
-#print (asteroid_names[0])
+# import re
+# asteroid_names = re.findall('\(([^)]+)', df['Full name'][0]) #extracts string in
+# bracket()
+# print (asteroid_names[0])
 
 asteroid_id = df['Full name'][0].split(" ")[0]   # 이름 앞의 번호만 잘라 내기
 print("asteroid_id :", asteroid_id)
 obs_date = df['OBSdate(UT)'][0]
 
-# %% code Ⅲ-281.
+# %% code Ⅲ-287.
 from astroquery.mpc import MPC
 
-# %% code Ⅲ-282.
+# %% code Ⅲ-288.
 # KST 18시 = UTC 09시
 t_start = Time(f"{obs_date[:4]}-{obs_date[4:6]}-{obs_date[6:]} 09:00:00")
 eph = MPC.get_ephemeris(asteroid_id, location='P64', start=t_start, number=15,
@@ -277,10 +292,10 @@ eph = MPC.get_ephemeris(asteroid_id, location='P64', start=t_start, number=15,
 print("type(eph): ", type(eph))
 print("eph: ", eph)
 
-# %% code Ⅲ-283.
+# %% code Ⅲ-289.
 print(f"Proper motion: {eph['Proper motion'].quantity.to('arcmin/h').max():.03f}")
 
-# %% code Ⅲ-284.
+# %% code Ⅲ-290.
 from astropy.coordinates import SkyCoord, AltAz, get_sun, get_body
 import matplotlib.dates as mdates
 
@@ -298,7 +313,8 @@ alt_moon = get_body("moon", t_fine, site).transform_to(frame_fine).alt
 # 가로축은 KST
 kst = lambda t: [d.replace(tzinfo=None) for d in t.to_datetime(timezone=KST)]
 fig, ax = plt.subplots(figsize=(7.5, 3.8))
-ax.plot(kst(t_eph), aa_ast.alt.deg, "o-", color="tab:blue", label=f"{asteroid_id} (소행성)")
+ax.plot(kst(t_eph), aa_ast.alt.deg, "o-", color="tab:blue",
+        label=f"{asteroid_id} (소행성)")
 ax.plot(kst(t_fine), alt_sun.deg, color="tab:orange", label="태양")
 ax.plot(kst(t_fine), alt_moon.deg, "--", color="gray", label="달")
 ax.fill_between(kst(t_fine), -90, 90, where=alt_sun.deg < -18, color="k", alpha=0.08,
@@ -315,21 +331,21 @@ plt.tight_layout()
 plt.show()
 
 i_max = int(np.argmax(aa_ast.alt.deg))
-print(f"가장 높을 때: {kst(t_eph)[i_max]:%m-%d %H:%M} KST, 고도 {aa_ast.alt.deg[i_max]:.1f}°, "
-      f"방위 {aa_ast.az.deg[i_max]:.1f}°")
+print(f"가장 높을 때: {kst(t_eph)[i_max]:%m-%d %H:%M} KST, "
+      f"고도 {aa_ast.alt.deg[i_max]:.1f}°, 방위 {aa_ast.az.deg[i_max]:.1f}°")
 
-# %% code Ⅲ-285.
+# %% code Ⅲ-291.
 df_eph = eph.to_pandas()
 df_eph['Asteroid ID'] = asteroid_id
 
 df_eph['Asteroid name'] = df['Full name'][0]
-df_eph.to_csv(str(proj_dir/ f'asteroid_{asteroid_id}.csv'))
+df_eph.to_csv(str(proj_dir / f'asteroid_{asteroid_id}.csv'))
 df_eph
 
-# %% code Ⅲ-286.
+# %% code Ⅲ-292.
 import re
 
-n_eph = 5                        # 책에서는 앞의 5개만(전체는 len(df))
+n_eph = 5                                             # 책에서는 앞의 5개만(전체는 len(df))
 saved = []
 for i, row in df.head(n_eph).iterrows():
     # 정규식으로 소행성 이름 추출
@@ -343,7 +359,7 @@ for i, row in df.head(n_eph).iterrows():
     eph = MPC.get_ephemeris(
         asteroid_id,
         location='P64',
-        start=t_start,        # 관측일 저녁 18시(KST)부터
+        start=t_start,                                # 관측일 저녁 18시(KST)부터
         number=15,
         ra_format={'sep': ':', 'unit': 'hourangle', 'precision': 1},
         dec_format={'sep': ':', 'precision': 0},

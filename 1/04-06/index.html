@@ -11,18 +11,28 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>IV-06. 기상위성 천리안 이미지 RGB 합성</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/04-06/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅳ-99">Ⅳ-99</a> <a href="#code-Ⅳ-100">Ⅳ-100</a> <a href="#code-Ⅳ-101">Ⅳ-101</a> <a href="#code-Ⅳ-102">Ⅳ-102</a> <a href="#code-Ⅳ-103">Ⅳ-103</a> <a href="#code-Ⅳ-104">Ⅳ-104</a> <a href="#code-Ⅳ-105">Ⅳ-105</a> <a href="#code-Ⅳ-106">Ⅳ-106</a> <a href="#code-Ⅳ-107">Ⅳ-107</a> <a href="#code-Ⅳ-108">Ⅳ-108</a></p>
-<h2 id="code-Ⅳ-99">code Ⅳ-99. <button class="copy">복사</button></h2><pre><code># 국가기상위성센터에서 2019-07-10 10:45 영상 다섯 채널 내려받기
+<p class="jump"><a href="#code-Ⅳ-106">Ⅳ-106</a> <a href="#code-Ⅳ-107">Ⅳ-107</a> <a href="#code-Ⅳ-108">Ⅳ-108</a> <a href="#code-Ⅳ-109">Ⅳ-109</a> <a href="#code-Ⅳ-110">Ⅳ-110</a> <a href="#code-Ⅳ-111">Ⅳ-111</a> <a href="#code-Ⅳ-112">Ⅳ-112</a> <a href="#code-Ⅳ-113">Ⅳ-113</a> <a href="#code-Ⅳ-114">Ⅳ-114</a> <a href="#code-Ⅳ-115">Ⅳ-115</a> <a href="#code-Ⅳ-116">Ⅳ-116</a> <a href="#code-Ⅳ-117">Ⅳ-117</a></p>
+<h2 id="code-Ⅳ-106">code Ⅳ-106. <button class="copy">복사</button></h2><pre><code># 국가기상위성센터에서 2019-07-10 10:45 영상 다섯 채널 내려받기
 from pathlib import Path
 
-du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/coms_mi_le1b_vis_en010ge_201907101045.png&quot;, Path(proj_dir) / &#x27;coms_mi_le1b_vis_en010ge_201907101045.png&#x27;)
-du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/coms_mi_le1b_ir01_en040ge_201907101045.png&quot;, Path(proj_dir) / &#x27;coms_mi_le1b_ir01_en040ge_201907101045.png&#x27;)
-du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/coms_mi_le1b_ir02_en040ge_201907101045.png&quot;, Path(proj_dir) / &#x27;coms_mi_le1b_ir02_en040ge_201907101045.png&#x27;)
-du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/coms_mi_le1b_swir_en040ge_201907101045.png&quot;, Path(proj_dir) / &#x27;coms_mi_le1b_swir_en040ge_201907101045.png&#x27;)
-du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/coms_mi_le1b_wv_en040ge_201907101045.png&quot;, Path(proj_dir) / &#x27;coms_mi_le1b_wv_en040ge_201907101045.png&#x27;)</code></pre>
-<h2 id="code-Ⅳ-100">code Ⅳ-100. <button class="copy">복사</button></h2><pre><code># 내려받은 원본 영상만(이 노트북이 만든 합성 · 이어 붙인 그림은 빼고)
+du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/&quot;
+            f&quot;coms_mi_le1b_vis_en010ge_201907101045.png&quot;,
+            Path(proj_dir) / &#x27;coms_mi_le1b_vis_en010ge_201907101045.png&#x27;)
+du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/&quot;
+            f&quot;coms_mi_le1b_ir01_en040ge_201907101045.png&quot;,
+            Path(proj_dir) / &#x27;coms_mi_le1b_ir01_en040ge_201907101045.png&#x27;)
+du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/&quot;
+            f&quot;coms_mi_le1b_ir02_en040ge_201907101045.png&quot;,
+            Path(proj_dir) / &#x27;coms_mi_le1b_ir02_en040ge_201907101045.png&#x27;)
+du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/&quot;
+            f&quot;coms_mi_le1b_swir_en040ge_201907101045.png&quot;,
+            Path(proj_dir) / &#x27;coms_mi_le1b_swir_en040ge_201907101045.png&#x27;)
+du.download(f&quot;http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/&quot;
+            f&quot;coms_mi_le1b_wv_en040ge_201907101045.png&quot;,
+            Path(proj_dir) / &#x27;coms_mi_le1b_wv_en040ge_201907101045.png&#x27;)</code></pre>
+<h2 id="code-Ⅳ-107">code Ⅳ-107. <button class="copy">복사</button></h2><pre><code># 내려받은 원본 영상만(이 노트북이 만든 합성 · 이어 붙인 그림은 빼고)
 fpaths = [p for p in du.list_files(proj_dir, &quot;png&quot;) if &quot;_le1b_&quot; in str(p)]</code></pre>
-<h2 id="code-Ⅳ-101">code Ⅳ-101. <button class="copy">복사</button></h2><pre><code>from PIL import Image
+<h2 id="code-Ⅳ-108">code Ⅳ-108. <button class="copy">복사</button></h2><pre><code>from PIL import Image
 
 # 파일 이름의 채널 표시로 고른다(순서에 기대지 않음)
 pick = lambda ch: next(p for p in fpaths if f&quot;_{ch}_&quot; in str(p))
@@ -39,7 +49,7 @@ blue = Image.open(ir2_filename)
 
 print(&quot;type(red) :&quot;, type(red))
 print(&quot;red :&quot;, red)</code></pre>
-<h2 id="code-Ⅳ-102">code Ⅳ-102. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅳ-109">code Ⅳ-109. <button class="copy">복사</button></h2><pre><code>import numpy as np
 red_arr = np.array(red)  # 이미지 → ndarray
 print(&quot;type(red_arr) : {}&quot;.format(type(red_arr)))
 print(red_arr.shape)     # (세로, 가로, 채널)
@@ -49,24 +59,24 @@ red = red.convert(&#x27;L&#x27;)
 green = green.convert(&#x27;L&#x27;)
 blue = blue.convert(&#x27;L&#x27;)
 
-print (type(red))
-print (red)
+print(type(red))
+print(red)
 
 redA = np.array(red)
 print(redA.shape)
-print (type(red))
-print (red)</code></pre>
-<h2 id="code-Ⅳ-103">code Ⅳ-103. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+print(type(red))
+print(red)</code></pre>
+<h2 id="code-Ⅳ-110">code Ⅳ-110. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 
-print (&#x27;*&#x27;*80)
-print (&#x27;display COMS_MI image&#x27;)
+print(&#x27;*&#x27;*80)
+print(&#x27;display COMS_MI image&#x27;)
 
-fig = plt.figure(figsize=(10,8))
-plt.imshow(red, cmap = &#x27;gray&#x27;, interpolation = &#x27;None&#x27;)
+fig = plt.figure(figsize=(6.9, 5.5))
+plt.imshow(red, cmap=&#x27;gray&#x27;, interpolation=&#x27;None&#x27;)
 
 plt.xticks([]), plt.yticks([])  # 눈금 숨기기
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-104">code Ⅳ-104. <button class="copy">복사</button></h2><pre><code>from PIL import Image
+<h2 id="code-Ⅳ-111">code Ⅳ-111. <button class="copy">복사</button></h2><pre><code>from PIL import Image
 
 print(&quot;변환 전 크기&quot;)
 print(&quot;red size  :&quot;, red.size)
@@ -93,11 +103,11 @@ rgb = Image.merge(&quot;RGB&quot;, (red, green, blue))
 
 rgb.save(f&quot;{proj_dir}/coms_mi_rgb_201907101045.png&quot;)
 
-print (&quot;type(rgb) :&quot;, type(rgb))
-print (&quot;rgb :&quot;, rgb)
+print(&quot;type(rgb) :&quot;, type(rgb))
+print(&quot;rgb :&quot;, rgb)
 
 # 2행 2열: VIS, IR1 / IR2, RGB
-fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+fig, axes = plt.subplots(2, 2, figsize=(6.6, 5.5))
 
 vis_img = Image.open(vis_filename)
 ir1_img = Image.open(ir1_filename)
@@ -119,24 +129,49 @@ for ax in axes.flat:
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-105">code Ⅳ-105. <button class="copy">복사</button></h2><pre><code>print (&quot;red.width:{}&quot;.format(red.width))
-print (&quot;red.height:{}&quot;.format(red.height))</code></pre>
-<h2 id="code-Ⅳ-106">code Ⅳ-106. <button class="copy">복사</button></h2><pre><code># 가로로 두 장 붙일 빈 RGB 이미지(너비 2배)
-new_im=Image.new(&#x27;RGB&#x27;, (red.width*2,red.height*1))
-print (type(new_im))
+<h2 id="code-Ⅳ-112">code Ⅳ-112. <button class="copy">복사</button></h2><pre><code># 다섯 채널 영상을 밝기(0~255) 배열로
+ch_names = [&#x27;VIS&#x27;, &#x27;IR1&#x27;, &#x27;IR2&#x27;, &#x27;SWIR&#x27;, &#x27;WV&#x27;]
+ch_files = [vis_filename, ir1_filename, ir2_filename, swir_filename,
+            wv_filename]
+ch_arrs = [np.array(Image.open(f).convert(&#x27;L&#x27;), dtype=float)
+           for f in ch_files]
+# 채널끼리 화소 밝기의 상관계수
+corr = np.corrcoef([a.ravel() for a in ch_arrs])
+print(&#x27;      &#x27; + &#x27;&#x27;.join(f&#x27;{n:&gt;6}&#x27; for n in ch_names))
+for n, row in zip(ch_names, corr):
+    print(f&#x27;{n:&gt;6}&#x27; + &#x27;&#x27;.join(f&#x27;{v:6.2f}&#x27; for v in row))</code></pre>
+<h2 id="code-Ⅳ-113">code Ⅳ-113. <button class="copy">복사</button></h2><pre><code># 영상 가운데 줄을 따라 VIS와 IR1의 밝기 비교
+y0 = ch_arrs[0].shape[0] // 2
+fig, ax = plt.subplots(figsize=(8, 2.5))
+ax.plot(ch_arrs[0][y0], color=&#x27;darkorange&#x27;, lw=0.8, label=&#x27;VIS(가시)&#x27;)
+ax.plot(ch_arrs[1][y0], color=&#x27;royalblue&#x27;, lw=0.8, label=&#x27;IR1(적외 1)&#x27;)
+ax.set_xlabel(&#x27;가로 위치 (화소)&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;밝기&#x27;, fontsize=12)
+ax.legend(loc=&#x27;upper center&#x27;, ncol=2)
+plt.tight_layout()
+plt.show()
+# 지구 원판(IR1 &gt; 0) 안에서 VIS가 거의 검은(10 이하) 화소의 비율
+disk = ch_arrs[1] &gt; 0
+dark = disk &amp; (ch_arrs[0] &lt;= 10)
+print(f&#x27;VIS가 거의 검은 화소: {dark.sum() / disk.sum() * 100:.1f} %&#x27;)</code></pre>
+<h2 id="code-Ⅳ-114">code Ⅳ-114. <button class="copy">복사</button></h2><pre><code>print(&quot;red.width:{}&quot;.format(red.width))
+print(&quot;red.height:{}&quot;.format(red.height))</code></pre>
+<h2 id="code-Ⅳ-115">code Ⅳ-115. <button class="copy">복사</button></h2><pre><code># 가로로 두 장 붙일 빈 RGB 이미지(너비 2배)
+new_im = Image.new(&#x27;RGB&#x27;, (red.width*2, red.height*1))
+print(type(new_im))
 
 new_im.paste(red, (0, 0))  # 붙일 위치(왼쪽 위 모서리)
 new_im.paste(green, (green.width, 0))
-print (type(new_im))
-print (new_im)</code></pre>
-<h2 id="code-Ⅳ-107">code Ⅳ-107. <button class="copy">복사</button></h2><pre><code># 세로로 두 장 붙일 빈 RGB 이미지(높이 2배)
-new_im=Image.new(&#x27;RGB&#x27;, (red.width*1,red.height*2))
+print(type(new_im))
+print(new_im)</code></pre>
+<h2 id="code-Ⅳ-116">code Ⅳ-116. <button class="copy">복사</button></h2><pre><code># 세로로 두 장 붙일 빈 RGB 이미지(높이 2배)
+new_im = Image.new(&#x27;RGB&#x27;, (red.width*1, red.height*2))
 new_im.paste(red, (0, 0))
 new_im.paste(green, (0, green.height))
-print (type(new_im))
-print (new_im)
+print(type(new_im))
+print(new_im)
 new_im  # 셀의 마지막 값이 이미지면 화면에 표시</code></pre>
-<h2 id="code-Ⅳ-108">code Ⅳ-108. <button class="copy">복사</button></h2><pre><code># 여섯 장을 2행 3열로 이어 붙이기
+<h2 id="code-Ⅳ-117">code Ⅳ-117. <button class="copy">복사</button></h2><pre><code># 여섯 장을 2행 3열로 이어 붙이기
 from PIL import Image
 img_filenames = [vis_filename, ir1_filename, ir2_filename, swir_filename, wv_filename,
         f&quot;{proj_dir}/coms_mi_rgb_201907101045.png&quot;]
@@ -144,8 +179,8 @@ images = [Image.open(f) for f in img_filenames]
 w, h = images[0].width, images[0].height  # 모두 같은 크기라고 가정
 new_im = Image.new(&#x27;RGB&#x27;, (w*3, h*2))
 for idx, im in enumerate(images):
-    x= (idx % 3) * w   # 열 위치
-    y= (idx // 3) * h  # 행 위치
+    x = (idx % 3) * w                     # 열 위치
+    y = (idx // 3) * h                    # 행 위치
     new_im.paste(im, (x, y))
 new_im.save(f&quot;{proj_dir}/coms_mi_6ch_stitched.png&quot;)
 print(f&quot;{proj_dir}/coms_mi_6ch_stitched.png is created&quot;)

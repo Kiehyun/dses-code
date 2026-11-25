@@ -1,7 +1,7 @@
 # 지구과학 데이터 사이언스 1 | V-04. 지질도 작성 및 이해
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅴ-34.
+# %% code Ⅴ-36.
 from pathlib import Path
 from urllib.parse import urlencode
 import json
@@ -30,8 +30,8 @@ map_center = {
     "lng": places["lng"].mean(),
 }
 
-features_by_map_id = {}  # map_id → 지질 단위(중복 제거)
-refs = {}                # source_id → 출처 문헌
+features_by_map_id = {}                                              # map_id → 지질 단위
+refs = {}                                                            # source_id → 출처 문헌
 download_log = []
 
 # 지점마다 그 위치의 지질 단위 조회
@@ -67,12 +67,15 @@ print(f"중복 제거 후 지질 단위 수: {len(feature_collection['features']
 print(f"파일 크기: {geojson_file.stat().st_size:,} bytes")
 print(download_log)
 
-# %% code Ⅴ-35.
+# %% code Ⅴ-37.
 clean_geojson_file = Path(proj_dir) / "macrostrat_geologic_units_clean.geojson"
 clean_geojson_file.write_text(
     json.dumps(feature_collection), encoding="utf-8",
 )
 
+# 목록형 속성 liths는 읽지 않는다는 pyogrio 안내(무해)는 숨긴다
+import logging
+logging.getLogger('pyogrio').setLevel(logging.ERROR)
 gdf = gpd.read_file(clean_geojson_file)
 gdf = gdf.set_crs("EPSG:4326", allow_override=True)  # WGS84 경위도
 
@@ -89,7 +92,7 @@ columns_to_show = [
 
 print(gdf[columns_to_show].head(10))
 
-# %% code Ⅴ-36.
+# %% code Ⅴ-38.
 # 대표 시대별 다각형 수
 age_summary = (
     gdf.groupby("best_int_name", dropna=False)
@@ -111,18 +114,20 @@ lith_summary = (
 print(age_summary)
 print(lith_summary)
 
-# %% code Ⅴ-37.
+# %% code Ⅴ-39.
 import numpy as np
 import matplotlib.pyplot as plt
 
 plot_gdf = gdf.copy()
 plot_gdf["plot_color"] = plot_gdf["color"].fillna("#cccccc")  # 색 없으면 회색
 
-fig, ax = plt.subplots(figsize=(8, 9))
-plot_gdf.plot(ax=ax, color=plot_gdf["plot_color"], edgecolor="black", linewidth=0.4, alpha=0.85)
+fig, ax = plt.subplots(figsize=(4.9, 5.5))
+plot_gdf.plot(ax=ax, color=plot_gdf["plot_color"], edgecolor="black", linewidth=0.4,
+              alpha=0.85)
 
 # 조회 지점과 이름
-ax.scatter(places["lng"], places["lat"], color="red", marker="*", s=120, label="예시 지점", zorder=5)
+ax.scatter(places["lng"], places["lat"], color="red", marker="*", s=120,
+           label="예시 지점", zorder=5)
 for row in places.itertuples(index=False):
     ax.text(row.lng + 0.08, row.lat, row.name, fontsize=10, zorder=6)
 
@@ -135,7 +140,7 @@ ax.set_aspect(1 / np.cos(np.deg2rad(36)))
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "05_04_Geologic_map_basics_01"))
 plt.show()
 
-# %% code Ⅴ-38.
+# %% code Ⅴ-40.
 import matplotlib.pyplot as plt
 
 # 대표 시대와 색의 짝(중복 제거)
@@ -153,7 +158,8 @@ ax.axis("off")
 
 # 시대마다 색 상자 + 이름
 for i, row in enumerate(legend_df.itertuples(index=False)):
-    ax.add_patch(plt.Rectangle((0, i), 0.5, 0.25, color=row.plot_color, ec="black", lw=0.4))
+    ax.add_patch(plt.Rectangle((0, i), 0.5, 0.25, color=row.plot_color, ec="black",
+                               lw=0.4))
     ax.text(0.65, i + 0.12, row.legend_name, va="center", fontsize=10)
 
 ax.set_xlim(0, 3)
@@ -163,10 +169,11 @@ ax.set_title("지질 시대 범례", loc="left")
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "05_04_Geologic_map_basics_02"))
 plt.show()
 
-# %% code Ⅴ-39.
+# %% code Ⅴ-41.
 import folium
 
-m = folium.Map(location=[map_center["lat"], map_center["lng"]], zoom_start=6, tiles="CartoDB positron")
+m = folium.Map(location=[map_center["lat"], map_center["lng"]], zoom_start=6,
+               tiles="CartoDB positron")
 
 # 마우스를 올리면 보일 속성과 한글 이름
 tooltip = folium.GeoJsonTooltip(
@@ -199,7 +206,7 @@ m.save(map_file)
 print(f"지도 저장 위치: {map_file}")
 m
 
-# %% code Ⅴ-40.
+# %% code Ⅴ-42.
 # 데이터 출처(source_id)별 다각형 수와 문헌
 source_summary = (
     gdf.groupby("source_id")

@@ -1,7 +1,7 @@
 # 지구과학 데이터 사이언스 2 | III-04. FITS 파일 다루기
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅲ-38.
+# %% code Ⅲ-39.
 # 파일 ID와 저장 경로를 리스트로 정의
 files = [
     ('1V7cWf_scSRdDclb-ciz5CU6dajDIEUyk', 'm42-001L.fit'),
@@ -24,11 +24,11 @@ for file_id, output_path in files:
     du.download(f"https://docs.google.com/uc?export=download&id={file_id}",
                 proj_dir / output_path)
 
-# %% code Ⅲ-39.
+# %% code Ⅲ-40.
 fpaths = du.list_files(proj_dir, "fit*")
 print(f"fpaths[0]: {fpaths[0]}")
 
-# %% code Ⅲ-40.
+# %% code Ⅲ-41.
 from pathlib import Path
 from astropy.io import fits
 
@@ -42,7 +42,7 @@ print("hdul :", hdul)
 print("len(hdul) :", len(hdul))
 print("type(hdul[0]) :", type(hdul[0]))
 
-# %% code Ⅲ-41.
+# %% code Ⅲ-42.
 print("type(hdul[0].header) :", type(hdul[0].header))
 print("hdul[0].header :", f"헤더 카드 {len(hdul[0].header)}개")
 
@@ -57,7 +57,29 @@ print("hdul[0].data.dtype :", hdul[0].data.dtype)
 print("hdul[0].data.shape :", hdul[0].data.shape)
 print("hdul[0].data :", hdul[0].data)
 
-# %% code Ⅲ-42.
+# %% code Ⅲ-43.
+hdr = hdul[0].header
+pix_um = hdr["XPIXSZ"]                            # 화소 크기(µm)
+focal_mm = hdr["FOCALLEN"]                        # 초점 거리(mm)
+scale = 206265 * (pix_um * 1e-3) / focal_mm       # 화소 척도(″/화소)
+ny, nx = hdul[0].data.shape
+
+print(f"노출 {hdr['EXPTIME']:.0f}초, 필터 {hdr['FILTER'].strip()}, "
+      f"공기량 {hdr['AIRMASS']:.2f}")
+print(f"화소 척도: {scale:.2f}″/화소")
+print(f"시야: {nx * scale / 60:.0f}′ × {ny * scale / 60:.0f}′ "
+      f"({nx * scale / 3600:.2f}° × {ny * scale / 3600:.2f}°)")
+
+# %% code Ⅲ-44.
+import numpy as np
+
+img = hdul[0].data.astype(float)
+p1, p50, p99 = np.percentile(img, [1, 50, 99])
+print(f"최솟값 {img.min():.0f}, 중앙값 {p50:.0f}, 최댓값 {img.max():.0f}")
+print(f"1~99 백분위수: {p1:.0f} ~ {p99:.0f}")
+print(f"최댓값과 같은 화소: {(img == img.max()).sum():,}개")
+
+# %% code Ⅲ-45.
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -69,16 +91,16 @@ im1 = axes[0].imshow(hdul[0].data, origin='lower')
 axes[0].set_title('Default colormap')
 fig.colorbar(im1, ax=axes[0], fraction=0.035, pad=0.04)
 
-# 두 번째 subplot - 그레이스케일 + 가우시안 보간
+# 두 번째 subplot - 그레이스케일 + 가우스 보간
 im2 = axes[1].imshow(hdul[0].data, cmap='gray', interpolation='gaussian',
                      origin='lower')
 axes[1].set_title('Gray colormap with Gaussian interpolation')
 fig.colorbar(im2, ax=axes[1], fraction=0.035, pad=0.04)
 
-plt.tight_layout()
+plt.tight_layout(w_pad=3)   # 두 칸 사이 띄우기
 plt.show()
 
-# %% code Ⅲ-43.
+# %% code Ⅲ-46.
 from astropy.visualization import (MinMaxInterval, SqrtStretch, LogStretch,
                                    ImageNormalize)
 
@@ -102,18 +124,19 @@ axs[1].set_title('Log Normalization', fontsize=10)
 
 # 컬러바 추가
 fig.colorbar(im0, ax=axs[0], fraction=0.035, pad=0.04)
-fig.colorbar(im1, ax=axs[1], fraction=0.035, pad=0.04)
+cb1 = fig.colorbar(im1, ax=axs[1], fraction=0.035, pad=0.04)
+cb1.set_ticks([5000, 10000, 20000, 60000])   # 로그 눈금은 위쪽에 몰리므로 직접 지정
 
-plt.tight_layout()
+plt.tight_layout(w_pad=3)                    # 두 칸 사이 띄우기
 plt.show()
 
-# %% code Ⅲ-44.
+# %% code Ⅲ-47.
 from warnings import warn
 from astropy.visualization import (
     ImageNormalize, LinearStretch, ZScaleInterval, simple_norm,
 )
 
-# %% code Ⅲ-45.
+# %% code Ⅲ-48.
 def znorm(image, stretch=LinearStretch(), **kwargs):
     """
     이미지에 ZScale 간격과 스트레칭을 적용한 정규화 객체를 생성합니다.
@@ -135,7 +158,7 @@ def znorm(image, stretch=LinearStretch(), **kwargs):
     return ImageNormalize(image, interval=ZScaleInterval(**kwargs),
                           stretch=stretch)
 
-# %% code Ⅲ-46.
+# %% code Ⅲ-49.
 def zimshow(
     ax,
     image,
@@ -176,7 +199,7 @@ def zimshow(
     )
     return im
 
-# %% code Ⅲ-47.
+# %% code Ⅲ-50.
 def norm_imshow(
     ax,
     data,
@@ -249,8 +272,8 @@ def norm_imshow(
  # ZScale 정규화를 사용하는 경우
     if zscale:
         zs = ImageNormalize(data, interval=ZScaleInterval())
-        min_cut = vmin = zs.vmin  # ZScale의 최솟값 사용
-        max_cut = vmax = zs.vmax  # ZScale의 최댓값 사용
+        min_cut = vmin = zs.vmin      # ZScale의 최솟값 사용
+        max_cut = vmax = zs.vmax      # ZScale의 최댓값 사용
 
  # vmin 또는 vmax가 명시적으로 설정된 경우
     if vmin is not None or vmax is not None:
@@ -269,14 +292,14 @@ def norm_imshow(
             log_a=log_a,              # 로그 스트레칭 매개변수
             invalid=invalid           # 유효하지 않은 값 처리
         )
-        try:   # astropy 6.1부터 최소·최대 절단값의 인자 이름이 vmin · vmax
+        try:                          # astropy 6.1부터 인자 이름이 vmin · vmax
             norm = simple_norm(vmin=min_cut, vmax=max_cut, **kw)
-        except TypeError:   # 옛 판 astropy는 min_cut · max_cut
+        except TypeError:             # 옛 버전 astropy는 min_cut · max_cut
             norm = simple_norm(min_cut=min_cut, max_cut=max_cut, **kw)
         im = ax.imshow(data, origin=origin, norm=norm, **kwargs)
     return im
 
-# %% code Ⅲ-48.
+# %% code Ⅲ-51.
 fig, axs = plt.subplots(1, 2, figsize=(7.5, 2.5),
                        sharex=False, sharey=False, gridspec_kw=None)
 
@@ -289,12 +312,12 @@ axs[0].set_title('Normalization', fontsize=9)
 im1 = zimshow(axs[1], hdul[0].data, origin='lower')
 axs[1].set_title(f'Zimshow', fontsize=9)
 
-fig.colorbar(im0, ax = axs[0], fraction=0.035, pad=0.04)
-fig.colorbar(im1, ax = axs[1], fraction=0.035, pad=0.04)
+fig.colorbar(im0, ax=axs[0], fraction=0.035, pad=0.04)
+fig.colorbar(im1, ax=axs[1], fraction=0.035, pad=0.04)
 
-plt.tight_layout()
+plt.tight_layout(w_pad=3)   # 두 칸 사이 띄우기
 
-# %% code Ⅲ-49.
+# %% code Ⅲ-52.
 print("fpaths[2]", (fpaths[2]))
 hdul2 = fits.open(str(fpaths[2]))
 
@@ -307,12 +330,12 @@ axs[0].set_title('coolwarm colormap', fontsize=8)
 im1 = zimshow(axs[1], hdul2[0].data, origin='lower', cmap='gray')
 axs[1].set_title('gray colormap', fontsize=8)
 
-fig.suptitle(f'{str(fpaths[2])}', fontsize=8)
-fig.colorbar(im0, ax = axs[0], fraction=0.031, pad=0.04)
-fig.colorbar(im1, ax = axs[1], fraction=0.031, pad=0.04)
-plt.tight_layout()
+fig.suptitle(fpaths[2].name, fontsize=8)   # 경로 대신 파일 이름만
+fig.colorbar(im0, ax=axs[0], fraction=0.031, pad=0.04)
+fig.colorbar(im1, ax=axs[1], fraction=0.031, pad=0.04)
+plt.tight_layout(w_pad=3)
 
-# %% code Ⅲ-50.
+# %% code Ⅲ-53.
 import numpy as np
 import matplotlib.pyplot as plt
 from astropy.nddata import Cutout2D
@@ -322,19 +345,20 @@ hdul = fits.open(str(fpaths[0]))
 
 fig_set = plt.figure(figsize=(7.5, 3.8))
 
-ax0 = plt.subplot2grid((2,4), (0,0), colspan=2, rowspan=2, fig=fig_set)
+ax0 = plt.subplot2grid((2, 4), (0, 0), colspan=2, rowspan=2, fig=fig_set)
 im0 = zimshow(ax0, hdul[0].data, origin='lower')
-plt.colorbar(im0, ax = ax0, fraction=0.0345, pad=0.04)
-ax0.set_title(textwrap.fill(fpaths[0].name, 40), fontsize=9)   # 긴 파일 이름은 두 줄로
+plt.colorbar(im0, ax=ax0, fraction=0.0345, pad=0.04)
+# 긴 파일 이름은 두 줄로
+ax0.set_title(textwrap.fill(fpaths[0].name, 40), fontsize=9)
 
 cutsizes = 101
 
 # 1/4 영역
-ax20 = plt.subplot2grid((2,4), (0,2), fig=fig_set)
+ax20 = plt.subplot2grid((2, 4), (0, 2), fig=fig_set)
 cut_hdu = Cutout2D(
-            data = hdul[0].data,
-            position = (500, 500),
-            size=(cutsizes, cutsizes)  # CCD 영역 잘라 내기
+            data=hdul[0].data,
+            position=(500, hdul[0].data.shape[0] - 500),   # 왼쪽 위
+            size=(cutsizes, cutsizes)                      # CCD 영역 잘라 내기
             )
 im20 = zimshow(ax20, cut_hdu.data, origin='lower')
 ax20.set_ylabel('pixels')
@@ -343,24 +367,25 @@ ax20.set_title(f'1/4 image area', fontsize=9)
 plt.colorbar(im20, ax=ax20, fraction=0.0455, pad=0.04)
 
 # 2/4 영역
-ax21 = plt.subplot2grid((2,4), (0,3), fig=fig_set)
+ax21 = plt.subplot2grid((2, 4), (0, 3), fig=fig_set)
 cut_hdu = Cutout2D(
-            data = hdul[0].data,
-            position = (hdul[0].data.shape[1] - 500, 500),
-            size=(cutsizes, cutsizes)  # CCD 영역 잘라 내기
+            data=hdul[0].data,
+            position=(hdul[0].data.shape[1] - 500,
+                      hdul[0].data.shape[0] - 500),        # 오른쪽 위
+            size=(cutsizes, cutsizes)                      # CCD 영역 잘라 내기
             )
-im21 = zimshow(ax21 ,cut_hdu.data, origin='lower')
+im21 = zimshow(ax21, cut_hdu.data, origin='lower')
 ax21.set_ylabel('pixels')
 ax21.grid(ls=':')
 ax21.set_title(f'2/4 image area', fontsize=9)
 plt.colorbar(im21, ax=ax21, fraction=0.0455, pad=0.04)
 
 # 3/4 영역
-ax30 = plt.subplot2grid((2,4), (1,2), fig=fig_set)
+ax30 = plt.subplot2grid((2, 4), (1, 2), fig=fig_set)
 cut_hdu = Cutout2D(
-            data = hdul[0].data,
-            position = (500, hdul[0].data.shape[0] - 500),
-            size=(cutsizes, cutsizes)  # CCD 영역 잘라 내기
+            data=hdul[0].data,
+            position=(500, 500),                           # 왼쪽 아래
+            size=(cutsizes, cutsizes)                      # CCD 영역 잘라 내기
             )
 im30 = zimshow(ax30, cut_hdu.data, origin='lower')
 ax30.set_ylabel('pixels')
@@ -369,12 +394,11 @@ ax30.set_title(f'3/4 image area', fontsize=9)
 plt.colorbar(im30, ax=ax30, fraction=0.0455, pad=0.04)
 
 # 4/4 영역
-ax31 = plt.subplot2grid((2,4), (1,3), fig=fig_set)
+ax31 = plt.subplot2grid((2, 4), (1, 3), fig=fig_set)
 cut_hdu = Cutout2D(
-            data = hdul[0].data,
-            position = (hdul[0].data.shape[1] - 500,
-                        hdul[0].data.shape[0] - 500),
-            size=(cutsizes, cutsizes)  # CCD 영역 잘라 내기
+            data=hdul[0].data,
+            position=(hdul[0].data.shape[1] - 500, 500),   # 오른쪽 아래
+            size=(cutsizes, cutsizes)                      # CCD 영역 잘라 내기
             )
 im31 = zimshow(ax31, cut_hdu.data, origin='lower')
 ax31.set_ylabel('pixels')
@@ -385,7 +409,7 @@ plt.colorbar(im31, ax=ax31, fraction=0.0455, pad=0.04)
 plt.tight_layout()
 plt.show()
 
-# %% code Ⅲ-51.
+# %% code Ⅲ-54.
 import matplotlib.patches as patches
 from astropy.nddata import Cutout2D
 import textwrap
@@ -397,7 +421,7 @@ def plot_image_with_cutouts(fpath, location, cutsizes=101):
     fig_set = plt.figure(figsize=(7.5, 3.8))
 
     def add_subplot(position, data, title):
-        ax = plt.subplot2grid((2,4), position, fig=fig_set)
+        ax = plt.subplot2grid((2, 4), position, fig=fig_set)
         im = zimshow(ax, data, origin='lower')
         ax.set_ylabel('pixels')
         ax.grid(ls=':')
@@ -413,13 +437,14 @@ def plot_image_with_cutouts(fpath, location, cutsizes=101):
         ax1.text(x, y, label)
 
  # 전체 이미지
-    ax1 = plt.subplot2grid((2,4), (0,0), colspan=2, rowspan=2, fig=fig_set)
+    ax1 = plt.subplot2grid((2, 4), (0, 0), colspan=2, rowspan=2, fig=fig_set)
     im1 = zimshow(ax1, data, origin='lower')
     plt.colorbar(im1, ax=ax1, fraction=0.0345, pad=0.04)
-    ax1.set_title(textwrap.fill(fpath.name, 40), fontsize=9)   # 긴 파일 이름은 두 줄로
+    # 긴 파일 이름은 두 줄로
+    ax1.set_title(textwrap.fill(fpath.name, 40), fontsize=9)
 
  # 4개의 부분 이미지
-    positions = [(0,2), (0,3), (1,2), (1,3)]
+    positions = [(0, 2), (0, 3), (1, 2), (1, 3)]
     corners = [(location, data.shape[0] - location),
                 (data.shape[1] - location, data.shape[0] - location),
                 (location, location),
@@ -438,11 +463,11 @@ def plot_image_with_cutouts(fpath, location, cutsizes=101):
 # 함수 사용 예
 # plot_image_with_cutouts('path_to_your_fits_file.fits', location)
 
-# %% code Ⅲ-52.
+# %% code Ⅲ-55.
 # 함수 사용 예
 plot_image_with_cutouts(fpaths[0], 500)
 
-# %% code Ⅲ-53.
+# %% code Ⅲ-56.
 from astropy.modeling.functional_models import Moffat1D, Gaussian1D
 from scipy.special import gamma as G
 import numpy as np
@@ -454,16 +479,16 @@ def norm_moffat(width, power):
     return G(power) / (width * np.sqrt(np.pi) * G(power - 1/2))
 
 def HWHM_moffat(width, power):
-    return width * np.sqrt( 2**(1/power) - 1)
+    return width * np.sqrt(2**(1/power) - 1)
 
-x       = np.arange(0,8,0.1)
+x       = np.arange(0, 8, 0.1)
 sigma   = np.array([1, 2])
 width   = np.array([2, 5])
 power   = np.array([1.5, 2.5])
 
 plt.figure(figsize=(7.5, 3.6))
-ax1 = plt.subplot(1,2,1)
-ax2 = plt.subplot(1,2,2)
+ax1 = plt.subplot(1, 2, 1)
+ax2 = plt.subplot(1, 2, 2)
 for s in sigma:
     gauss  = Gaussian1D(amplitude=1, mean=0, stddev=s)
     ax1.plot(x, norm_gauss(s)*gauss(x), ls=":",
@@ -476,9 +501,11 @@ for w in width:
         moffat = Moffat1D(amplitude=1, x_0=0, gamma=w, alpha=p)
         HWHM   = HWHM_moffat(w, p)
         ax1.plot(x, norm_moffat(w, p) * moffat(x), lw=2,
-                 label='width={0:.0f}, power={1:.1f}, HWHM={2:.1f}'.format(w, p, HWHM))
+                 label='width={0:.0f}, power={1:.1f}, HWHM={2:.1f}'
+                       .format(w, p, HWHM))
         ax2.plot(x, -2.5*np.log10(norm_moffat(w, p) * moffat(x)), lw=2,
-                 label='width={0:.0f}, power={1:.1f}, HWHM={2:.1f}'.format(w, p, HWHM))
+                 label='width={0:.0f}, power={1:.1f}, HWHM={2:.1f}'
+                       .format(w, p, HWHM))
 
 ax1.grid(ls=":")
 ax2.grid(ls=":")
@@ -490,16 +517,16 @@ ax1.legend(*ax2.get_legend_handles_labels(), fontsize=8, loc='upper right')
 plt.tight_layout()
 plt.show()
 
-# %% code Ⅲ-54.
+# %% code Ⅲ-57.
 # 함수 사용 예
 plot_image_with_cutouts(fpaths[0], 700)
 
-# %% code Ⅲ-55.
+# %% code Ⅲ-58.
 import matplotlib.pyplot as plt
 hdul = fits.open(str(fpaths[0]))
 data = hdul[0].data
 
-row_index = 910  # 특정 행 인덱스
+row_index = 910                 # 특정 행 인덱스
 row_data = data[row_index, :]
 
 plt.figure(figsize=(7.5, 1.9))  # 가로 길이를 길게 설정
@@ -511,12 +538,13 @@ plt.grid(True, which='both')    # 그리드 추가
 plt.minorticks_on()             # 마이너 틱 추가
 plt.show()
 
-# %% code Ⅲ-56.
+# %% code Ⅲ-59.
 import matplotlib.pyplot as plt
 
 def plot_row_pixels(fpath, row_index, col_center, width):
   """
-  FITS 파일에서 한 행의 화소값을 꺼내, 지정한 열을 가운데 두고 앞뒤 width 화소만 그립니다.
+  FITS 파일에서 한 행의 화소값을 꺼내, 지정한 열을 가운데 두고 앞뒤 width 화소만
+  그립니다.
 
   Args:
     fpath: FITS 파일 경로
@@ -532,9 +560,9 @@ def plot_row_pixels(fpath, row_index, col_center, width):
   plt.plot(row_data)
   plt.xlabel("Column Number")
   plt.ylabel("Pixel Value")
-  plt.title(f"Pixel Values of Row {row_index}, center pixel {col_center}\n {fpath.name}",
-            fontsize = 10)
-  plt.grid(True)  # 그리드 추가
+  plt.title(f"Pixel Values of Row {row_index}, center pixel {col_center}\n"
+            f" {fpath.name}", fontsize=10)
+  plt.grid(True)                # 그리드 추가
 
  # 마이너 틱과 레이블 추가
   plt.minorticks_on()
@@ -544,13 +572,13 @@ def plot_row_pixels(fpath, row_index, col_center, width):
   plt.show()
 
 # 예시 사용
-row_number = 910  # 추출할 행 번호
-col_center = 420  # 중심 화소 번호
-width = 50        # 가로 화소 너비
+row_number = 910                # 추출할 행 번호
+col_center = 420                # 중심 화소 번호
+width = 50                      # 가로 화소 너비
 
 plot_row_pixels(fpaths[0], row_number, col_center, width)
 
-# %% code Ⅲ-57.
+# %% code Ⅲ-60.
 def plot_row_pixels_fwhm(fpath, row_number, col_center, width):
     """
     FITS 파일에서 한 행의 화소값을 꺼내 앞뒤 width 화소만 그리고,
@@ -597,9 +625,9 @@ def plot_row_pixels_fwhm(fpath, row_number, col_center, width):
     plt.ylim(0, peak_value*1.1)
     plt.xlabel("Column Number")
     plt.ylabel("Pixel Value")
-    plt.title(f"Pixel Values of Row {row_number}, center pixel {col_center}\n {fpath.name}",
-              fontsize = 10)
-    plt.grid(True)  # 그리드 추가
+    plt.title(f"Pixel Values of Row {row_number}, center pixel {col_center}\n"
+              f" {fpath.name}", fontsize=10)
+    plt.grid(True)                # 그리드 추가
 
  # 마이너 틱과 레이블 추가
     plt.minorticks_on()
@@ -610,13 +638,14 @@ def plot_row_pixels_fwhm(fpath, row_number, col_center, width):
 
 plot_row_pixels_fwhm(fpaths[0], row_number, col_center, width)
 
-# %% code Ⅲ-58.
+# %% code Ⅲ-61.
 import matplotlib.pyplot as plt
 
 def plot_row_pixels_fwhm_from_background(fpath, row_number, col_center, width):
     """
     FITS 파일에서 한 행의 화소값을 꺼내 앞뒤 width 화소만 그리고,
-    하늘 배경(구간의 중앙값)을 기준으로 한 최댓값의 절반에서 FWHM(화소)을 재어 함께 표시합니다.
+    하늘 배경(구간의 중앙값)을 기준으로 한 최댓값의 절반에서 FWHM(화소)을 재어 함께
+    표시합니다.
 
     Args:
     fpath: FITS 파일 경로
@@ -657,13 +686,13 @@ def plot_row_pixels_fwhm_from_background(fpath, row_number, col_center, width):
                 label=f'half maximum from background value= {half_max:.0f}')
     plt.axhline(y=np.median(y), color='m', linestyle='--',
                 label=f'background value = {np.median(y):.0f}')
-    plt.legend()
+    plt.legend(loc='upper left', fontsize=9)
     plt.ylim(0, peak_value*1.1)
     plt.xlabel("Column Number")
     plt.ylabel("Pixel Value")
-    plt.title(f"Pixel Values of Row {row_number}, center pixel {col_center}\n {fpath.name}",
-              fontsize = 10)
-    plt.grid(True)  # 그리드 추가
+    plt.title(f"Pixel Values of Row {row_number}, center pixel {col_center}\n"
+              f" {fpath.name}", fontsize=10)
+    plt.grid(True)                # 그리드 추가
 
  # 마이너 틱과 레이블 추가
     plt.minorticks_on()
@@ -674,21 +703,28 @@ def plot_row_pixels_fwhm_from_background(fpath, row_number, col_center, width):
 
 plot_row_pixels_fwhm_from_background(fpaths[0], row_number, col_center, width)
 
-# %% code Ⅲ-59.
+# %% code Ⅲ-62.
 fpath = Path(fpaths[0])                     # 아래 그림 주석의 파일 이름
 hdul = fits.open(str(fpath))
 
 FWHM = 5
 
-# %% code Ⅲ-60.
+# %% code Ⅲ-63.
+import photutils
+# photutils 3.0은 결과 표를 옛 열 이름도 받아 주는 DeprecatedColumnQTable로 돌려줘
+# 출력에 'Deprecated'가 찍힙니다.
+# 이 책의 코드는 새 열 이름만 쓰므로 보통 QTable로 받습니다.
+photutils.future_column_names = True
+
 from photutils.segmentation import detect_threshold
-thresh_snr = detect_threshold(data=hdul[0].data, n_sigma=3)   # 배경 + 3σ (절대 화소값)
+# 배경 + 3σ (절대 화소값)
+thresh_snr = detect_threshold(data=hdul[0].data, n_sigma=3)
 print('type(thresh_snr) :', type(thresh_snr))
 print('thresh_snr.shape :', thresh_snr.shape)
 print('detect_threshold', thresh_snr)
 thresh_snr = thresh_snr[0][0]
 
-# %% code Ⅲ-61.
+# %% code Ⅲ-64.
 from astropy.stats import sigma_clipped_stats
 
 avg, med, std = sigma_clipped_stats(hdul[0].data)  # 기본값은 3σ, 5회 반복
@@ -698,45 +734,46 @@ thresh = 5.*std                                    # 배경 위 5σ
 print("thresh (배경 위 5σ) :", thresh)
 print("detect_threshold − 배경 (배경 위 3σ) :", thresh_snr - med)
 
-# %% code Ⅲ-62.
+# %% code Ⅲ-65.
 from photutils.detection import DAOStarFinder
 
 DAOfind = DAOStarFinder(
-                        fwhm = FWHM,
-                        threshold = thresh,
-                        exclude_border = True,   # 가장자리 거짓 검출 제외
+                        fwhm=FWHM,
+                        threshold=thresh,
+                        exclude_border=True,   # 가장자리 거짓 검출 제외
  # sharpness_range = (0.2, 1.0),   # 기본값
  # roundness_range = (-1.0, 1.0),  # 기본값
  # sigma_radius = 1.5,             # 기본값
  # ratio = 1.0,                    # 1.0: 원형 가우스
                         )
-DAOfound = DAOfind(data_sub)          # 배경을 뺀 영상
-if "xcentroid" in DAOfound.colnames:  # photutils 3.0 전 판이면 열 이름을 새 판에 맞춤
+DAOfound = DAOfind(data_sub)                   # 배경을 뺀 영상
+# photutils 3.0 전 버전이면 열 이름을 새 버전에 맞춤
+if "xcentroid" in DAOfound.colnames:
     DAOfound.rename_columns(["xcentroid", "ycentroid"], ["x_centroid", "y_centroid"])
-print("len(DAOfound) :",len(DAOfound))
+print("len(DAOfound) :", len(DAOfound))
 DAOfound
 
-# %% code Ⅲ-63.
+# %% code Ⅲ-66.
 print("type(DAOfound) :", type(DAOfound))
 print("DAOfound :", DAOfound)
 
-# %% code Ⅲ-64.
+# %% code Ⅲ-67.
 print(f"DAOfound.colnames : {DAOfound.colnames}")
 print(f"(type(DAOfound['x_centroid']) :", type(DAOfound['x_centroid']))
 print(f"DAOfound['x_centroid'] : {DAOfound['x_centroid']}")
 
-# %% code Ⅲ-65.
+# %% code Ⅲ-68.
 df = DAOfound.to_pandas()
 print(type(df))
 df
 
-# %% code Ⅲ-66.
+# %% code Ⅲ-69.
 pos = np.transpose((DAOfound['x_centroid'], DAOfound['y_centroid']))
 print(f"len(pos): {len(pos)}")
 print(f"pos[0]: {pos[0]}")
 pos  # DAOfound로 찾아낸 별의 화소 좌표
 
-# %% code Ⅲ-67.
+# %% code Ⅲ-70.
 from photutils.aperture import CircularAperture as CAp
 
 ap = CAp(pos, r=FWHM*4)
@@ -750,7 +787,7 @@ ap.plot(color='r', lw=1, alpha=0.5)
 
 ###########################################################
 # 설명할 내용 적기
-plt.title("Result of DAOStarfinder", fontsize = 11, ha='center')
+plt.title("Result of DAOStarfinder", fontsize=11, ha='center')
 
 plt.annotate(f'filename: {fpath.stem}', fontsize=8,
     xy=(0, 0), xytext=(-10, -60), va='top', ha='left',
@@ -772,11 +809,11 @@ plt.colorbar(im1, ax=axs, fraction=0.0455, pad=0.04)
 plt.tight_layout()
 plt.show()
 
-# %% code Ⅲ-68.
+# %% code Ⅲ-71.
 DAOfound.sort(['flux'], reverse=True)
 DAOfound
 
-# %% code Ⅲ-69.
+# %% code Ⅲ-72.
 from astropy.nddata import Cutout2D
 
 def plot_star_cutout(data, daofound, idx, cutsize=51):
@@ -812,9 +849,10 @@ def plot_star_cutout(data, daofound, idx, cutsize=51):
   plt.show()
 
 # 사용 예(hdul과 DAOfound가 준비되어 있다고 가정)
-plot_star_cutout(hdul[0].data, DAOfound, 0)  # 첫 번째 별(idx=0)의 잘라낸 이미지 그리기
+# 첫 번째 별(idx=0)의 잘라낸 이미지 그리기
+plot_star_cutout(hdul[0].data, DAOfound, 0)
 
-# %% code Ⅲ-70.
+# %% code Ⅲ-73.
 import matplotlib.gridspec as gridspec
 
 def plot_star_cutouts(data, daofound, star_indices, cutsize=51):
@@ -852,13 +890,15 @@ def plot_star_cutouts(data, daofound, star_indices, cutsize=51):
  # 각 subplot에 colorbar 추가
         plt.colorbar(im, ax=ax, fraction=0.0455, pad=0.04)
 
-    plt.suptitle('Cutout Images of Detected Stars', fontsize=12)   # 간격은 GridSpec이 정함
+    # 간격은 GridSpec이 정함
+    plt.suptitle('Cutout Images of Detected Stars', fontsize=12)
     plt.show()
 
 # 예시 사용법 (hdul과 DAOfound가 있다고 가정)
-plot_star_cutouts(hdul[0].data, DAOfound, [0, 100, 200, 250])  # 0 · 100 · 200 · 250번 별
+# 0 · 100 · 200 · 250번 별
+plot_star_cutouts(hdul[0].data, DAOfound, [0, 100, 200, 250])
 
-# %% code Ⅲ-71.
+# %% code Ⅲ-74.
 import numpy as np
 import matplotlib.pyplot as plt
 from astropy.nddata import Cutout2D
@@ -881,14 +921,15 @@ def plot_3D_star_cutout(data, daofound, idx, cutsize=31):
  # 잘라낸 이미지(cutout) 객체 만들기
     cut_hdu = Cutout2D(data=data, position=(xcentroid, ycentroid),
                        size=(cutsize, cutsize))
-    x, y = np.mgrid[:cut_hdu.data.shape[0],:cut_hdu.data.shape[1]]
+    x, y = np.mgrid[:cut_hdu.data.shape[0], :cut_hdu.data.shape[1]]
 
  # 3D 플롯 생성
-    fig = plt.figure(figsize=(4.5, 3.8))
+    fig = plt.figure(figsize=(5.8, 4.9))
     ax = fig.add_subplot(111, projection='3d')
 
  # Surface plot 생성
-    im = ax.plot_surface(x, y, cut_hdu.data, rstride=1, cstride=1, linewidth=0, antialiased=False,
+    im = ax.plot_surface(x, y, cut_hdu.data, rstride=1, cstride=1, linewidth=0,
+                         antialiased=False,
                 cmap="viridis")
 
     ax.set_ylabel('pixels', fontsize=9)
@@ -901,16 +942,18 @@ def plot_3D_star_cutout(data, daofound, idx, cutsize=31):
     plt.show()
 
 # 사용 예(hdul과 DAOfound가 준비되어 있다고 가정)
-plot_3D_star_cutout(hdul[0].data, DAOfound, 0)  # 첫 번째 별(idx=0)의 잘라낸 이미지 그리기
+# 첫 번째 별(idx=0)의 잘라낸 이미지 그리기
+plot_3D_star_cutout(hdul[0].data, DAOfound, 0)
 
-# %% code Ⅲ-72.
+# %% code Ⅲ-75.
 import numpy as np
 import matplotlib.pyplot as plt
 from astropy.nddata import Cutout2D
 
 def plot_3D_star_cutouts(data, daofound, star_indices, cutsize=31):
     """
-    여러 별(최대 4개)을 2×2 칸에 3차원 곡면으로 그립니다. 세로축 범위는 0~65,535로 같게 맞춥니다.
+    여러 별(최대 4개)을 2×2 칸에 3차원 곡면으로 그립니다. 세로축 범위는 0~65,535로
+    같게 맞춥니다.
 
     Args:
     data: 2차원 천문 영상 데이터
@@ -919,7 +962,7 @@ def plot_3D_star_cutouts(data, daofound, star_indices, cutsize=31):
     cutsize: 잘라 낼 정사각형의 한 변(기본값 31화소)
     """
 
-    fig, axes = plt.subplots(2, 2, figsize=(7.5, 7.5),
+    fig, axes = plt.subplots(2, 2, figsize=(7.5, 5.6),
                              subplot_kw={'projection': '3d'})
     axes = axes.flatten()
 
@@ -931,16 +974,17 @@ def plot_3D_star_cutouts(data, daofound, star_indices, cutsize=31):
  # 잘라낸 이미지(cutout) 객체 만들기
         cut_hdu = Cutout2D(data=data, position=(xcentroid, ycentroid),
                            size=(cutsize, cutsize))
-        x, y = np.mgrid[:cut_hdu.data.shape[0],:cut_hdu.data.shape[1]]
+        x, y = np.mgrid[:cut_hdu.data.shape[0], :cut_hdu.data.shape[1]]
 
  # 곡면 그리기
-        im = axes[i].plot_surface(x, y, cut_hdu.data, rstride=1, cstride=1, linewidth=0, antialiased=False,
+        im = axes[i].plot_surface(x, y, cut_hdu.data, rstride=1, cstride=1,
+                                  linewidth=0, antialiased=False,
                                   cmap="viridis")
         axes[i].set_zlim(0, 65535)
         axes[i].set_ylabel('pixels')
         axes[i].grid(ls=':')
         axes[i].set_title(f'Star #{idx} image area', fontsize=10)
-        plt.colorbar(im, ax=axes[i], fraction=0.025, pad=0.12)
+        plt.colorbar(im, ax=axes[i], fraction=0.03, pad=0.18, shrink=0.7)
 
     plt.tight_layout()
     plt.show()
@@ -948,7 +992,7 @@ def plot_3D_star_cutouts(data, daofound, star_indices, cutsize=31):
 # 사용 예(hdul과 DAOfound가 준비되어 있다고 가정)
 plot_3D_star_cutouts(hdul[0].data, DAOfound, [0, 1, 2, 3])
 
-# %% code Ⅲ-73.
+# %% code Ⅲ-76.
 import numpy as np
 import matplotlib.pyplot as plt
 from astropy.nddata import Cutout2D
@@ -964,12 +1008,13 @@ def peak_label(peak):
     return "어두움"
 
 def plot_3d_surfaces(data, DAOfound, sky, cutsize=31):
-    peak_raw = np.asarray(DAOfound['peak']) + sky        # 배경을 더해 원래 화소값으로
+    peak_raw = np.asarray(DAOfound['peak']) + sky  # 배경을 더해 원래 화소값으로
     # 가장 밝은 별, 그리고 peak가 45000 · 30000 · 10000 ADU에 가장 가까운 별
     indices = [int(np.argmax(peak_raw))]
-    indices += [int(np.argmin(np.abs(peak_raw - level))) for level in (45000, 30000, 10000)]
+    indices += [int(np.argmin(np.abs(peak_raw - level)))
+                for level in (45000, 30000, 10000)]
 
-    fig = plt.figure(figsize=(7.5, 7.5))
+    fig = plt.figure(figsize=(7.5, 5.6))
     for i, index in enumerate(indices):
         ax = fig.add_subplot(2, 2, i+1, projection='3d')
 
@@ -986,23 +1031,26 @@ def plot_3d_surfaces(data, DAOfound, sky, cutsize=31):
 
         ax.set_xlabel('pixels')
         ax.grid(ls=':')
-        ax.set_title(f"{peak_label(peak_raw[index])} (peak {peak_raw[index]:.0f} ADU)", fontsize=10)
-        plt.colorbar(im, ax=ax, fraction=0.025, pad=0.12)
+        ax.set_title(f"{peak_label(peak_raw[index])} "
+                     f"(peak {peak_raw[index]:.0f} ADU)", fontsize=10)
+        plt.colorbar(im, ax=ax, fraction=0.03, pad=0.18, shrink=0.7)
 
     plt.tight_layout()
+    fig.subplots_adjust(hspace=0.3)                # 위 칸 축 이름과 아래 칸 제목 안 겹치게
     plt.show()
 
 # 함수 사용 예
 plot_3d_surfaces(hdul[0].data, DAOfound, sky=med)
 
-# %% code Ⅲ-74.
+# %% code Ⅲ-77.
 import numpy as np
 import matplotlib.pyplot as plt
 from astropy.nddata import Cutout2D
 
 def plot_star_profile_fwhm(data, daofound, idx, cutsize=31):
     """
-    검출한 별 하나를 잘라 가로 · 세로 방향의 평균 밝기 분포를 그리고, 배경을 기준으로 각 방향의 FWHM을 표시합니다.
+    검출한 별 하나를 잘라 가로 · 세로 방향의 평균 밝기 분포를 그리고, 배경을
+    기준으로 각 방향의 FWHM을 표시합니다.
 
     Args:
     data: 2차원 천문 영상 데이터
@@ -1056,7 +1104,7 @@ def plot_star_profile_fwhm(data, daofound, idx, cutsize=31):
     axes[0].set_xlabel('X (pixels)')
     axes[0].set_ylabel('Pixel Value')
     axes[0].set_title('Horizontal Profile')
-    axes[0].legend()
+    axes[0].legend(loc='upper left', fontsize=9, handlelength=1.0)
 
  # 세로 프로파일 그리기
     axes[1].plot(vertical_profile)
@@ -1066,7 +1114,7 @@ def plot_star_profile_fwhm(data, daofound, idx, cutsize=31):
     axes[1].set_xlabel('Y (pixels)')
     axes[1].set_ylabel('Pixel Value')
     axes[1].set_title('Vertical Profile')
-    axes[1].legend()
+    axes[1].legend(loc='upper left', fontsize=9, handlelength=1.0)
 
     plt.tight_layout()
     plt.show()

@@ -11,8 +11,8 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>III-06. FITS 파일 천체 위치 보정</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/03-26/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅲ-134">Ⅲ-134</a> <a href="#code-Ⅲ-135">Ⅲ-135</a> <a href="#code-Ⅲ-136">Ⅲ-136</a> <a href="#code-Ⅲ-137">Ⅲ-137</a> <a href="#code-Ⅲ-138">Ⅲ-138</a> <a href="#code-Ⅲ-139">Ⅲ-139</a> <a href="#code-Ⅲ-140">Ⅲ-140</a> <a href="#code-Ⅲ-141">Ⅲ-141</a> <a href="#code-Ⅲ-142">Ⅲ-142</a> <a href="#code-Ⅲ-143">Ⅲ-143</a> <a href="#code-Ⅲ-144">Ⅲ-144</a> <a href="#code-Ⅲ-145">Ⅲ-145</a> <a href="#code-Ⅲ-146">Ⅲ-146</a> <a href="#code-Ⅲ-147">Ⅲ-147</a> <a href="#code-Ⅲ-148">Ⅲ-148</a> <a href="#code-Ⅲ-149">Ⅲ-149</a> <a href="#code-Ⅲ-150">Ⅲ-150</a> <a href="#code-Ⅲ-151">Ⅲ-151</a> <a href="#code-Ⅲ-152">Ⅲ-152</a> <a href="#code-Ⅲ-153">Ⅲ-153</a> <a href="#code-Ⅲ-154">Ⅲ-154</a> <a href="#code-Ⅲ-155">Ⅲ-155</a> <a href="#code-Ⅲ-156">Ⅲ-156</a></p>
-<h2 id="code-Ⅲ-134">code Ⅲ-134. <button class="copy">복사</button></h2><pre><code># 파일 ID와 저장 경로를 리스트로 정의
+<p class="jump"><a href="#code-Ⅲ-137">Ⅲ-137</a> <a href="#code-Ⅲ-138">Ⅲ-138</a> <a href="#code-Ⅲ-139">Ⅲ-139</a> <a href="#code-Ⅲ-140">Ⅲ-140</a> <a href="#code-Ⅲ-141">Ⅲ-141</a> <a href="#code-Ⅲ-142">Ⅲ-142</a> <a href="#code-Ⅲ-143">Ⅲ-143</a> <a href="#code-Ⅲ-144">Ⅲ-144</a> <a href="#code-Ⅲ-145">Ⅲ-145</a> <a href="#code-Ⅲ-146">Ⅲ-146</a> <a href="#code-Ⅲ-147">Ⅲ-147</a> <a href="#code-Ⅲ-148">Ⅲ-148</a> <a href="#code-Ⅲ-149">Ⅲ-149</a> <a href="#code-Ⅲ-150">Ⅲ-150</a> <a href="#code-Ⅲ-151">Ⅲ-151</a> <a href="#code-Ⅲ-152">Ⅲ-152</a> <a href="#code-Ⅲ-153">Ⅲ-153</a> <a href="#code-Ⅲ-154">Ⅲ-154</a> <a href="#code-Ⅲ-155">Ⅲ-155</a> <a href="#code-Ⅲ-156">Ⅲ-156</a> <a href="#code-Ⅲ-157">Ⅲ-157</a> <a href="#code-Ⅲ-158">Ⅲ-158</a> <a href="#code-Ⅲ-159">Ⅲ-159</a></p>
+<h2 id="code-Ⅲ-137">code Ⅲ-137. <button class="copy">복사</button></h2><pre><code># 파일 ID와 저장 경로를 리스트로 정의
 files = [
     (&quot;1USKkCup8BTHmBVyg8iC4od1gV19v2MEg&quot;,
      &quot;46P-WIRTANEN_LIGHT_R_2018-12-13-17-46-15_&quot;
@@ -29,9 +29,9 @@ files = [
 for file_id, output_path in files:
     du.download(f&quot;https://docs.google.com/uc?export=download&amp;id={file_id}&quot;,
                 PROJ / output_path)</code></pre>
-<h2 id="code-Ⅲ-135">code Ⅲ-135. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(PROJ, &quot;fit*&quot;)</code></pre>
-<h2 id="code-Ⅲ-136">code Ⅲ-136. <button class="copy">복사</button></h2><pre><code>fpaths[0]</code></pre>
-<h2 id="code-Ⅲ-137">code Ⅲ-137. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
+<h2 id="code-Ⅲ-138">code Ⅲ-138. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(PROJ, &quot;fit*&quot;)</code></pre>
+<h2 id="code-Ⅲ-139">code Ⅲ-139. <button class="copy">복사</button></h2><pre><code>fpaths[0]</code></pre>
+<h2 id="code-Ⅲ-140">code Ⅲ-140. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
 from astropy.io import fits
 
 fpath = Path(fpaths[0])
@@ -41,7 +41,7 @@ hdul = fits.open(fpath)
 
 print(&quot;type(hdul) :&quot;, type(hdul))
 print(&quot;hdul :&quot;, hdul)</code></pre>
-<h2 id="code-Ⅲ-138">code Ⅲ-138. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅲ-141">code Ⅲ-141. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 
 from astropy.visualization import (MinMaxInterval, SqrtStretch,
                                    ImageNormalize)
@@ -59,13 +59,13 @@ axs[0].set_title(&#x27;Original&#x27;, fontsize=8)
 im2 = axs[1].imshow(hdul[0].data, origin=&#x27;lower&#x27;, norm=norm)
 axs[1].set_title(&#x27;Normalization&#x27;, fontsize=8)
 
-fig.suptitle(f&#x27;{str(fpaths[0])}&#x27;, fontsize=8)
-fig.colorbar(im1, ax = axs[0], fraction=0.035, pad=0.04)
-fig.colorbar(im2, ax = axs[1], fraction=0.035, pad=0.04)
+fig.suptitle(fpaths[0].name, fontsize=8)   # 경로 대신 파일 이름만
+fig.colorbar(im1, ax=axs[0], fraction=0.035, pad=0.04)
+fig.colorbar(im2, ax=axs[1], fraction=0.035, pad=0.04)
 plt.tight_layout()</code></pre>
-<h2 id="code-Ⅲ-139">code Ⅲ-139. <button class="copy">복사</button></h2><pre><code># 영상 표시 함수 znorm · zimshow · norm_imshow 는 Ⅲ-04 「FITS
+<h2 id="code-Ⅲ-142">code Ⅲ-142. <button class="copy">복사</button></h2><pre><code># 영상 표시 함수 znorm · zimshow · norm_imshow 는 Ⅲ-04 「FITS
 # 파일 다루기」에서 설명했고 dses_utils 에 들어 있음</code></pre>
-<h2 id="code-Ⅲ-140">code Ⅲ-140. <button class="copy">복사</button></h2><pre><code>def checkPSolve(fpath,
+<h2 id="code-Ⅲ-143">code Ⅲ-143. <button class="copy">복사</button></h2><pre><code>def checkPSolve(fpath,
                     **kwargs,
                     ):
     &quot;&quot;&quot;
@@ -85,7 +85,7 @@ plt.tight_layout()</code></pre>
     hdul = fits.open(fpath)
     PSKeys = [&quot;CRVAL1&quot;, &quot;CRVAL2&quot;, &quot;CRPIX1&quot;, &quot;CRPIX2&quot;,
               &quot;CD1_1&quot;, &quot;CD1_2&quot;, &quot;CD2_1&quot;, &quot;CD2_2&quot;,
-              &quot;A_0_0&quot;, &quot;A_0_1&quot;, &quot;A_1_0&quot;,&quot;A_1_1&quot;,
+              &quot;A_0_0&quot;, &quot;A_0_1&quot;, &quot;A_1_0&quot;, &quot;A_1_1&quot;,
               &quot;PC1_1&quot;, &quot;PC1_2&quot;, &quot;PC2_1&quot;, &quot;PC2_2&quot;]
 
     chk = 0
@@ -93,39 +93,44 @@ plt.tight_layout()</code></pre>
     ASTAP = False
     LOCAL = False
 
-    for PSKey in PSKeys :
-        if PSKey in hdul[0].header :
+    for PSKey in PSKeys:
+        if PSKey in hdul[0].header:
             chk += 1
-    if chk &gt; 5 :
+    if chk &gt; 5:
         SOLVE = True
         LOCAL = False
         ASTAP = False
-        try :
+        try:
             for comment in hdul[0].header[&quot;COMMENT&quot;]:
-                if &quot;scale:&quot; in comment :
+                if &quot;scale:&quot; in comment:
                     LOCAL = True
-        except :
+        except:
             LOCAL = False
 
         if &quot;PLTSOLVD&quot; in hdul[0].header:
-            try :
+            try:
                 ASTAP = hdul[0].header[&quot;PLTSOLVD&quot;]
-            except :
+            except:
                 ASTAP = False
-    else :
+    else:
         SOLVE = False
         ASTAP = False
         LOCAL = False
     hdul.close()
 
     return SOLVE, ASTAP, LOCAL</code></pre>
-<h2 id="code-Ⅲ-141">code Ⅲ-141. <button class="copy">복사</button></h2><pre><code>SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[0]))
+<h2 id="code-Ⅲ-144">code Ⅲ-144. <button class="copy">복사</button></h2><pre><code>SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[0]))
 print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)
 SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[1]))
 print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)
 SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[2]))
 print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)</code></pre>
-<h2 id="code-Ⅲ-142">code Ⅲ-142. <button class="copy">복사</button></h2><pre><code>import os
+<h2 id="code-Ⅲ-145">code Ⅲ-145. <button class="copy">복사</button></h2><pre><code>import os
+import warnings
+
+# astropy 8.0에서 astropy.samp 지원 중단 알림이
+# astroquery를 불러올 때 함께 나옴(이 장과 무관)
+warnings.filterwarnings(&quot;ignore&quot;, message=&quot;astropy.samp was deprecated&quot;)
 from astroquery.astrometry_net import AstrometryNet
 
 ast = AstrometryNet()
@@ -136,9 +141,10 @@ if api_key:
     ast.api_key = api_key
     print(&quot;환경 변수 ASTROMETRY_NET_API_KEY 에서 API 키를 읽었습니다.&quot;)
 else:
-    print(&quot;환경 변수 ASTROMETRY_NET_API_KEY 가 없습니다. 새 파일을 위치 보정하려면 키를 설정하세요.\n&quot;
+    print(&quot;환경 변수 ASTROMETRY_NET_API_KEY 가 없습니다. &quot;
+          &quot;새 파일을 위치 보정하려면 키를 설정하세요.\n&quot;
           &quot;(이미 위치 보정된 파일은 키 없이 다룰 수 있습니다)&quot;)</code></pre>
-<h2 id="code-Ⅲ-143">code Ⅲ-143. <button class="copy">복사</button></h2><pre><code>print(fpaths[0])
+<h2 id="code-Ⅲ-146">code Ⅲ-146. <button class="copy">복사</button></h2><pre><code>print(fpaths[0])
 SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[0]))
 print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)
 print(&quot;before solving :&quot;, &quot;헤더 카드&quot;, len(hdul[0].header), &quot;개&quot;)
@@ -146,15 +152,15 @@ print(&quot;before solving :&quot;, &quot;헤더 카드&quot;, len(hdul[0].heade
 solve_timeout = 600
 if SOLVE:
     print(&quot;이미 위치 보정된 파일이므로 다시 풀지 않습니다.&quot;)
-elif not api_key:                       # ast.api_key 는 키가 없으면 RuntimeError를 냄
+elif not api_key:                                       # 키가 없으면 건너뜀
     print(&quot;API 키가 없어 위치 보정을 건너뜁니다.&quot;)
 else:
     wcs_header = ast.solve_from_image(str(fpaths[0]),
-                            solve_timeout = solve_timeout)
-    if wcs_header :
+                            solve_timeout=solve_timeout)
+    if wcs_header:
         with fits.open(str(fpaths[0]), mode=&#x27;update&#x27;) as hdul:
-            for card in wcs_header :
-                if card in (&quot;COMMENT&quot;, &quot;HISTORY&quot;, &quot;&quot;):     # 설명 카드는 건너뜀
+            for card in wcs_header:
+                if card in (&quot;COMMENT&quot;, &quot;HISTORY&quot;, &quot;&quot;):  # 설명 카드는 건너뜀
                     continue
                 hdul[0].header.set(card, wcs_header[card],
                                    wcs_header.comments[card])
@@ -164,19 +170,20 @@ else:
 
         SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[0]))
         print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)</code></pre>
-<h2 id="code-Ⅲ-144">code Ⅲ-144. <button class="copy">복사</button></h2><pre><code>#########################################
+<h2 id="code-Ⅲ-147">code Ⅲ-147. <button class="copy">복사</button></h2><pre><code>#########################################
 # 천체 위치 보정기(AstrometrySolver)
 #########################################
 from astroquery.exceptions import TimeoutError as AQTimeoutError
 
 def AstrometrySolver(fpath,
-                    ast = ast,
-                    submission_id = None,
-                    solve_timeout = 600,
+                    ast=ast,
+                    submission_id=None,
+                    solve_timeout=600,
                     **kwargs,
                     ):
     &quot;&quot;&quot;
-    FITS 파일 하나를 nova.astrometry.net으로 위치 보정하고 결과 WCS를 헤더에 써넣습니다.
+    FITS 파일 하나를 nova.astrometry.net으로 위치 보정하고 결과 WCS를 헤더에
+    써넣습니다.
 
     Parameters
     ----------
@@ -194,24 +201,24 @@ def AstrometrySolver(fpath,
     SOLVE, ASTAP, LOCAL = checkPSolve(str(fpath))
     print(&quot;SOLVE, ASTAP, LOCAL:&quot;, SOLVE, ASTAP, LOCAL)
 
-    if SOLVE :
+    if SOLVE:
         print(f&quot;{fpath.name} is already solved...&quot;)
-    else :
+    else:
         # 키는 위치 보정이 필요할 때만 확인
         if not os.environ.get(&quot;ASTROMETRY_NET_API_KEY&quot;):
             print(&quot;API 키가 없어 위치 보정을 건너뜁니다.&quot;)
             return SOLVE, ASTAP, LOCAL
         try_again = True
 
-        try :
+        try:
             while try_again:
                 try:
                     if not submission_id:
                         wcs_header = ast.solve_from_image(str(fpath),
-                                            solve_timeout = solve_timeout)
+                                            solve_timeout=solve_timeout)
                     else:
-                        wcs_header = ast.monitor_submission(submission_id,
-                                                            solve_timeout = solve_timeout)
+                        wcs_header = ast.monitor_submission(
+                            submission_id, solve_timeout=solve_timeout)
                 # astroquery의 시간 초과 예외(내장 TimeoutError와 다름)
                 except AQTimeoutError as e:
                     submission_id = e.args[1]
@@ -228,7 +235,7 @@ def AstrometrySolver(fpath,
                 print(&quot;fits file solved successfully...&quot;)
 
                 with fits.open(str(fpath), mode=&#x27;update&#x27;) as hdul:
-                    for card in wcs_header :
+                    for card in wcs_header:
                         if card in (&quot;COMMENT&quot;, &quot;HISTORY&quot;, &quot;&quot;):   # 설명 카드는 건너뜀
                             continue
                         hdul[0].header.set(card, wcs_header[card],
@@ -241,16 +248,16 @@ def AstrometrySolver(fpath,
             print(&quot;Err :&quot;, err)
 
     return SOLVE, ASTAP, LOCAL</code></pre>
-<h2 id="code-Ⅲ-145">code Ⅲ-145. <button class="copy">복사</button></h2><pre><code>AstrometrySolver(fpaths[0])
+<h2 id="code-Ⅲ-148">code Ⅲ-148. <button class="copy">복사</button></h2><pre><code>AstrometrySolver(fpaths[0])
 AstrometrySolver(fpaths[1])
 AstrometrySolver(fpaths[2])</code></pre>
-<h2 id="code-Ⅲ-146">code Ⅲ-146. <button class="copy">복사</button></h2><pre><code>SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[0]))
+<h2 id="code-Ⅲ-149">code Ⅲ-149. <button class="copy">복사</button></h2><pre><code>SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[0]))
 print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)
 SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[1]))
 print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)
 SOLVE, ASTAP, LOCAL = checkPSolve(str(fpaths[2]))
 print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)</code></pre>
-<h2 id="code-Ⅲ-147">code Ⅲ-147. <button class="copy">복사</button></h2><pre><code>def show_header(header, n_head=8):
+<h2 id="code-Ⅲ-150">code Ⅲ-150. <button class="copy">복사</button></h2><pre><code>def show_header(header, n_head=8):
     &quot;&quot;&quot;헤더 앞부분과 WCS 관련 카드만 출력하고 나머지는 줄임&quot;&quot;&quot;
     cards = list(header.cards)
     for card in cards[:n_head]:
@@ -265,26 +272,30 @@ print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)</code></pre>
 print(&quot;fpaths[0] :&quot;, fpaths[0])
 hdul0 = fits.open(str(fpaths[0]))
 show_header(hdul0[0].header)</code></pre>
-<h2 id="code-Ⅲ-148">code Ⅲ-148. <button class="copy">복사</button></h2><pre><code>print(&quot;fpaths[1] :&quot;, fpaths[1])
+<h2 id="code-Ⅲ-151">code Ⅲ-151. <button class="copy">복사</button></h2><pre><code>print(&quot;fpaths[1] :&quot;, fpaths[1])
 hdul1 = fits.open(str(fpaths[1]))
 show_header(hdul1[0].header)</code></pre>
-<h2 id="code-Ⅲ-149">code Ⅲ-149. <button class="copy">복사</button></h2><pre><code>print(&quot;fpaths[2] :&quot;, fpaths[2])
+<h2 id="code-Ⅲ-152">code Ⅲ-152. <button class="copy">복사</button></h2><pre><code>print(&quot;fpaths[2] :&quot;, fpaths[2])
 hdul2 = fits.open(str(fpaths[2]))
 show_header(hdul2[0].header)</code></pre>
-<h2 id="code-Ⅲ-150">code Ⅲ-150. <button class="copy">복사</button></h2><pre><code>from astropy import units as u
+<h2 id="code-Ⅲ-153">code Ⅲ-153. <button class="copy">복사</button></h2><pre><code>from astropy import units as u
 from astropy.time import Time
 from astropy.coordinates import SkyCoord
-from astropy.wcs import WCS
+from astropy.wcs import WCS, FITSFixedWarning
+import warnings
+
+# 헤더에 빠진 MJD-OBS 등을 astropy가 채워 넣었다는 알림(좌표 변환과 무관)만 걸러 냄
+warnings.filterwarnings(&quot;ignore&quot;, category=FITSFixedWarning)
 
 wcs0 = WCS(hdul0[0].header)
 wcs1 = WCS(hdul1[0].header)
 wcs2 = WCS(hdul2[0].header)</code></pre>
-<h2 id="code-Ⅲ-151">code Ⅲ-151. <button class="copy">복사</button></h2><pre><code>print(&quot;wcs0 :&quot;, wcs0)
+<h2 id="code-Ⅲ-154">code Ⅲ-154. <button class="copy">복사</button></h2><pre><code>print(&quot;wcs0 :&quot;, wcs0)
 print(&quot;wcs1 :&quot;, wcs1)
 print(&quot;wcs2 :&quot;, wcs2)
 print(&quot;wcs0.world_axis_physical_types :&quot;, wcs0.world_axis_physical_types)
 print(&quot;wcs1.world_axis_physical_types :&quot;, wcs1.world_axis_physical_types)</code></pre>
-<h2 id="code-Ⅲ-152">code Ⅲ-152. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅲ-155">code Ⅲ-155. <button class="copy">복사</button></h2><pre><code>import numpy as np
 from astropy.wcs.utils import proj_plane_pixel_scales
 
 for name, w, h in [(&quot;hdul0&quot;, wcs0, hdul0[0].header),
@@ -296,14 +307,16 @@ for name, w, h in [(&quot;hdul0&quot;, wcs0, hdul0[0].header),
     print(f&quot;{name}: CRVAL = ({w.wcs.crval[0]:.4f}, {w.wcs.crval[1]:.4f}) deg, &quot;
           f&quot;CRPIX = ({w.wcs.crpix[0]:.1f}, {w.wcs.crpix[1]:.1f}), &quot;
           f&quot;화소 축척 = {scale[0]:.3f}″/px, 시야 = {fov_x:.1f}′ × {fov_y:.1f}′&quot;)</code></pre>
-<h2 id="code-Ⅲ-153">code Ⅲ-153. <button class="copy">복사</button></h2><pre><code>fig = plt.figure()
-ax = fig.add_subplot(1, 1, 1, projection=wcs1)   # hdul1(IC434) 영상의 WCS
-im = plt.imshow(hdul1[0].data, origin=&#x27;lower&#x27;, cmap=&quot;viridis&quot;,)
+<h2 id="code-Ⅲ-156">code Ⅲ-156. <button class="copy">복사</button></h2><pre><code>fig = plt.figure()
+ax = fig.add_subplot(1, 1, 1, projection=wcs1)                      # hdul1(IC434) 영상의 WCS
+im = du.zimshow(ax, hdul1[0].data, origin=&#x27;lower&#x27;, cmap=&quot;viridis&quot;)  # zscale
 
 # ax.coords[&#x27;ra&#x27;].set_ticks(spacing=5. * u.arcmin)
 # ax.coords[&#x27;dec&#x27;].set_ticks(spacing=5. * u.arcmin)
-ax.coords[&#x27;ra&#x27;].set_auto_axislabel(True)
-ax.coords[&#x27;dec&#x27;].set_auto_axislabel(True)
+ax.coords[&#x27;ra&#x27;].set_axislabel(&#x27;Right Ascension&#x27;)
+ax.coords[&#x27;dec&#x27;].set_axislabel(&#x27;Declination&#x27;)
+ax.coords[&#x27;ra&#x27;].set_axislabel_position(&#x27;l&#x27;)
+ax.coords[&#x27;dec&#x27;].set_axislabel_position(&#x27;b&#x27;)
 # ax.coords[&#x27;ra&#x27;].set_ticks_position(&#x27;lb&#x27;)
 # ax.coords[&#x27;dec&#x27;].set_ticks_position(&#x27;lb&#x27;)
 ax.coords[&#x27;ra&#x27;].set_ticklabel_visible(True)
@@ -311,136 +324,113 @@ ax.coords[&#x27;ra&#x27;].set_ticklabel(size=8)
 ax.coords[&#x27;dec&#x27;].set_ticklabel(size=8)
 ax.coords[&#x27;ra&#x27;].set_major_formatter(&#x27;hh:mm:ss&#x27;)
 ax.coords[&#x27;dec&#x27;].set_major_formatter(&#x27;dd:mm:ss&#x27;)
-ax.coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;l&#x27;)    #왼쪽, 오른쪽, 아래, 위
-ax.coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;bt&#x27;)  #왼쪽, 오른쪽, 아래, 위
+ax.coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;l&#x27;)                         # 왼쪽, 오른쪽, 아래, 위
+ax.coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;b&#x27;)                        # 왼쪽, 오른쪽, 아래, 위
 
 ax.grid(color=&#x27;white&#x27;, ls=&#x27;dotted&#x27;)
 
 # overlay = ax.get_coords_overlay(&#x27;icrs&#x27;)
 # overlay.grid(color=&#x27;white&#x27;, ls=&#x27;dotted&#x27;)
 
-plt.title(&#x27;Image display using WCS&#x27;, fontsize=11, pad=35)
+plt.title(&#x27;Image display using WCS&#x27;, fontsize=11)
 fig.colorbar(im, fraction=0.035, pad=0.04)
 plt.tight_layout(pad=0.4, w_pad=1, h_pad=1.0)
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-154">code Ⅲ-154. <button class="copy">복사</button></h2><pre><code>fig, axs = plt.subplots(1, 1, sharex=False, sharey=False, gridspec_kw=None,
+<h2 id="code-Ⅲ-157">code Ⅲ-157. <button class="copy">복사</button></h2><pre><code>fig, axs = plt.subplots(1, 1, sharex=False, sharey=False, gridspec_kw=None,
                         subplot_kw={&#x27;projection&#x27;: wcs0})
 
 im = du.zimshow(axs, hdul0[0].data, origin=&#x27;lower&#x27;, cmap=&quot;viridis&quot;)
 
-axs.coords[&#x27;ra&#x27;].set_ticks(spacing=10 * u.arcmin, color=&#x27;green&#x27;)
-axs.coords[&#x27;dec&#x27;].set_ticks(spacing=10 * u.arcmin, color=&#x27;orange&#x27;)
+axs.coords[&#x27;ra&#x27;].set_ticks(spacing=30 * u.arcmin, color=&#x27;green&#x27;)
+axs.coords[&#x27;dec&#x27;].set_ticks(spacing=30 * u.arcmin, color=&#x27;orange&#x27;)
 axs.coords[&#x27;ra&#x27;].display_minor_ticks(True)
 axs.coords[&#x27;dec&#x27;].display_minor_ticks(True)
 axs.coords[&#x27;ra&#x27;].set_ticklabel_visible(True)
 axs.coords[&#x27;dec&#x27;].set_ticklabel_visible(True)
-axs.coords[&#x27;ra&#x27;].set_ticklabel(size=8)
-axs.coords[&#x27;dec&#x27;].set_ticklabel(size=8)
+axs.coords[&#x27;ra&#x27;].set_ticklabel(size=9)
+axs.coords[&#x27;dec&#x27;].set_ticklabel(size=9)
 # axs.coords[&#x27;ra&#x27;].set_minor_frequency(10)
 # axs.coords[&#x27;dec&#x27;].set_minor_frequency(10)
-axs.coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;b&#x27;)   #왼쪽, 오른쪽, 아래, 위
-axs.coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;l&#x27;)  #왼쪽, 오른쪽, 아래, 위
+# 이 영상은 약 84° 돌아가 있어 적경 눈금은 왼쪽, 적위 눈금은 아래 변에 걸린다
+axs.coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;l&#x27;)   # 왼쪽, 오른쪽, 아래, 위
+axs.coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;b&#x27;)  # 왼쪽, 오른쪽, 아래, 위
 axs.coords[&#x27;ra&#x27;].set_major_formatter(&#x27;hh:mm:ss&#x27;)
-axs.coords[&#x27;dec&#x27;].set_major_formatter(&#x27;dd:mm:ss&#x27;)
+axs.coords[&#x27;dec&#x27;].set_major_formatter(&#x27;dd:mm&#x27;)
 # axs.coords[&#x27;ra&#x27;].set_auto_axislabel(True)
 # axs.coords[&#x27;dec&#x27;].set_auto_axislabel(True)
-# axs.coords[&#x27;ra&#x27;].set_axislabel(&#x27;Right Ascension&#x27;)
-# axs.coords[&#x27;dec&#x27;].set_axislabel(&#x27;Declination&#x27;)
-axs.coords[&#x27;ra&#x27;].set_axislabel_position(&#x27;b&#x27;)   #왼쪽, 오른쪽, 아래, 위
-axs.coords[&#x27;dec&#x27;].set_axislabel_position(&#x27;l&#x27;)  #왼쪽, 오른쪽, 아래, 위
+axs.coords[&#x27;ra&#x27;].set_axislabel(&#x27;Right Ascension&#x27;)
+axs.coords[&#x27;dec&#x27;].set_axislabel(&#x27;Declination&#x27;)
+axs.coords[&#x27;ra&#x27;].set_axislabel_position(&#x27;l&#x27;)   # 왼쪽, 오른쪽, 아래, 위
+axs.coords[&#x27;dec&#x27;].set_axislabel_position(&#x27;b&#x27;)  # 왼쪽, 오른쪽, 아래, 위
 
 axs.grid(color=&#x27;white&#x27;, ls=&#x27;dotted&#x27;)
 
-axs.set_title(&#x27;Image display using WCS&#x27;, fontsize=11, pad=30)
+axs.set_title(&#x27;Image display using WCS&#x27;, fontsize=11)
 
 fig.colorbar(im, fraction=0.035, pad=0.04)
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-155">code Ⅲ-155. <button class="copy">복사</button></h2><pre><code>fig, axs = plt.subplots(1, 2, figsize=(7.5, 2.5),
+<h2 id="code-Ⅲ-158">code Ⅲ-158. <button class="copy">복사</button></h2><pre><code>fig, axs = plt.subplots(1, 2, figsize=(7.5, 2.8),
                         sharex=False, sharey=False, gridspec_kw=None,
                         subplot_kw={&#x27;projection&#x27;: wcs1})
 
 im0 = du.zimshow(axs[0], hdul1[0].data, origin=&#x27;lower&#x27;, cmap=&quot;viridis&quot;)
-
-axs[0].set_title(&#x27;Image display using WCS&#x27;, fontsize=10 , pad=30)
-
 im1 = du.zimshow(axs[1], hdul1[0].data, origin=&#x27;lower&#x27;, cmap=&quot;viridis&quot;)
 
-axs[1].coords[&#x27;ra&#x27;].set_auto_axislabel(True)
-axs[1].coords[&#x27;dec&#x27;].set_auto_axislabel(True)
-axs[1].coords[&#x27;ra&#x27;].set_axislabel(&#x27;Right Ascension (J2000.0)&#x27;, minpad=2)
-axs[1].coords[&#x27;dec&#x27;].set_axislabel(&#x27;Declination (J2000.0)&#x27;, minpad=2)
-axs[1].coords[&#x27;ra&#x27;].set_axislabel_position(&#x27;b&#x27;)   #왼쪽, 오른쪽, 아래, 위
-axs[1].coords[&#x27;dec&#x27;].set_axislabel_position(&#x27;l&#x27;)  #왼쪽, 오른쪽, 아래, 위
-axs[1].coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;b&#x27;)   #왼쪽, 오른쪽, 아래, 위
-axs[1].coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;l&#x27;)  #왼쪽, 오른쪽, 아래, 위
+# 이 영상은 약 90° 돌아가 있어 적경 눈금은 왼쪽, 적위 눈금은 아래 변에 걸린다
+for ax in axs:
+    ax.coords[&#x27;ra&#x27;].set_axislabel(&#x27;Right Ascension (J2000.0)&#x27;, minpad=1)
+    ax.coords[&#x27;dec&#x27;].set_axislabel(&#x27;Declination (J2000.0)&#x27;, minpad=1)
+    ax.coords[&#x27;ra&#x27;].set_axislabel_position(&#x27;l&#x27;)   # 왼쪽, 오른쪽, 아래, 위
+    ax.coords[&#x27;dec&#x27;].set_axislabel_position(&#x27;b&#x27;)  # 왼쪽, 오른쪽, 아래, 위
+    ax.coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;l&#x27;)   # 왼쪽, 오른쪽, 아래, 위
+    ax.coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;b&#x27;)  # 왼쪽, 오른쪽, 아래, 위
+    ax.coords[&#x27;ra&#x27;].set_ticklabel(size=9)
+    ax.coords[&#x27;dec&#x27;].set_ticklabel(size=9)
 
 overlay1 = axs[1].get_coords_overlay(&#x27;fk5&#x27;)
 overlay1.grid(color=&#x27;white&#x27;, ls=&#x27;dotted&#x27;)
-# overlay1[0].set_axislabel(&#x27;Right Ascension (J2000.0)&#x27;, minpad=2)
-# overlay1[1].set_axislabel(&#x27;Declination (J2000.0)&#x27;, minpad=2)
-# overlay1[0].set_axislabel_position(&#x27;b&#x27;)
-# overlay1[1].set_axislabel_position(&#x27;l&#x27;)
-# overlay1[0].set_ticklabel_position(&#x27;b&#x27;) #left, right, bottom, top
-# overlay1[1].set_ticklabel_position(&#x27;l&#x27;) #left, right, bottom, top
+for k in (0, 1):                                  # 겹친 격자의 눈금 숫자는 감춘다
+    overlay1[k].set_ticklabel_visible(False)
+    overlay1[k].set_ticks_visible(False)
 
-axs[1].set_title(&#x27;Image display using WCS&#x27;, fontsize=10 , pad=30)
+axs[0].set_title(&#x27;Image display using WCS&#x27;, fontsize=10)
+axs[1].set_title(&#x27;Image display using WCS (FK5 grid)&#x27;, fontsize=10)
 
-fig.colorbar(im0, ax = axs[0], fraction=0.0315, pad=0.04)
-fig.colorbar(im1, ax = axs[1], fraction=0.0315, pad=0.04)
+fig.colorbar(im0, ax=axs[0], fraction=0.0315, pad=0.04)
+fig.colorbar(im1, ax=axs[1], fraction=0.0315, pad=0.04)
 
-plt.tight_layout(pad=0.4, w_pad=1, h_pad=1.0)
+plt.tight_layout(pad=0.4, w_pad=2, h_pad=1.0)
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-156">code Ⅲ-156. <button class="copy">복사</button></h2><pre><code>fig, axs = plt.subplots(2, 1, figsize=(5.3, 8),
+<h2 id="code-Ⅲ-159">code Ⅲ-159. <button class="copy">복사</button></h2><pre><code>fig, axs = plt.subplots(2, 1, figsize=(5.3, 8),
                         sharex=False, sharey=False, gridspec_kw=None,
                         subplot_kw={&#x27;projection&#x27;: wcs2})
 
-im0 = du.zimshow(axs[0], hdul2[0].data, origin=&#x27;lower&#x27;, cmap=&quot;viridis&quot;)
-
-axs[0].coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;b&#x27;)   #왼쪽, 오른쪽, 아래, 위
-axs[0].coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;l&#x27;)  #왼쪽, 오른쪽, 아래, 위
-axs[0].plot_coord(SkyCoord(249.5*u.deg, 36.5*u.deg, frame=&quot;icrs&quot;), &quot;rx&quot;)
-axs[0].plot_coord(SkyCoord(250*u.deg, 36*u.deg, frame=&quot;icrs&quot;), &quot;r+&quot;)
-
-overlay0 = axs[0].get_coords_overlay(&#x27;icrs&#x27;)
-overlay0.grid(color=&#x27;white&#x27;, ls=&#x27;dotted&#x27;)
-overlay0[0].set_axislabel(&#x27;Right Ascension&#x27;, minpad=2)
-overlay0[1].set_axislabel(&#x27;Declination&#x27;, minpad=2)
-overlay0[0].set_axislabel_position(&#x27;b&#x27;)
-overlay0[1].set_axislabel_position(&#x27;l&#x27;)
-overlay0[0].set_ticklabel_position(&#x27;b&#x27;)  #왼쪽, 오른쪽, 아래, 위
-overlay0[1].set_ticklabel_position(&#x27;l&#x27;)  #왼쪽, 오른쪽, 아래, 위
-axs[0].set_title(&#x27;Image display using WCS (ICRS)&#x27;, fontsize=12, pad=30)
-
-im1 = du.zimshow(axs[1], hdul2[0].data, origin=&#x27;lower&#x27;, cmap=&quot;viridis&quot;)
-
-# axs[1].coords[&#x27;ra&#x27;].set_axislabel(&#x27;Right Ascension (J2000.0)&#x27;)
-# axs[1].coords[&#x27;dec&#x27;].set_axislabel(&#x27;Declination (J2000.0)&#x27;)
-# axs[1].coords[&#x27;ra&#x27;].set_axislabel_position(&#x27;b&#x27;) #left, right, bottom, top
-# axs[1].coords[&#x27;dec&#x27;].set_axislabel_position(&#x27;l&#x27;) #left, right, bottom, top
-axs[1].coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;b&#x27;)   #왼쪽, 오른쪽, 아래, 위
-axs[1].coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;l&#x27;)  #왼쪽, 오른쪽, 아래, 위
-axs[1].grid(color=&#x27;white&#x27;, ls=&#x27;:&#x27;)
-
-axs[1].plot_coord(SkyCoord(249.5*u.deg, 36.5*u.deg, frame=&quot;fk5&quot;), &quot;rx&quot;,
+# 이 영상은 약 90° 돌아가 있어 적경 눈금은 왼쪽 변, 적위 눈금은 아래 변에 걸린다
+for ax, frame in zip(axs, [&#x27;icrs&#x27;, &#x27;fk5&#x27;]):
+    im = du.zimshow(ax, hdul2[0].data, origin=&#x27;lower&#x27;, cmap=&quot;viridis&quot;)
+    ax.plot_coord(SkyCoord(249.5*u.deg, 36.5*u.deg, frame=frame), &quot;rx&quot;,
                   markersize=10)
-axs[1].plot_coord(SkyCoord(250*u.deg, 36*u.deg, frame=&quot;fk5&quot;), &quot;r+&quot;,
+    ax.plot_coord(SkyCoord(250*u.deg, 36*u.deg, frame=frame), &quot;r+&quot;,
                   markersize=10)
 
-overlay1 = axs[1].get_coords_overlay(&#x27;fk5&#x27;)
-overlay1.grid(color=&#x27;white&#x27;, ls=&#x27;dotted&#x27;)
-overlay1[0].set_axislabel(&#x27;Right Ascension (J2000.0)&#x27;, minpad=2)
-overlay1[1].set_axislabel(&#x27;Declination (J2000.0)&#x27;, minpad=2)
-overlay1[0].set_axislabel_position(&#x27;b&#x27;)
-overlay1[1].set_axislabel_position(&#x27;l&#x27;)
-overlay1[0].set_ticklabel_position(&#x27;b&#x27;)  #왼쪽, 오른쪽, 아래, 위
-overlay1[1].set_ticklabel_position(&#x27;l&#x27;)  #왼쪽, 오른쪽, 아래, 위
+    ax.coords[&#x27;ra&#x27;].set_ticklabel_position(&#x27;l&#x27;)   # 왼쪽, 오른쪽, 아래, 위
+    ax.coords[&#x27;dec&#x27;].set_ticklabel_position(&#x27;b&#x27;)
+    ax.coords[&#x27;ra&#x27;].set_axislabel(&#x27;Right Ascension&#x27;, minpad=1)
+    ax.coords[&#x27;dec&#x27;].set_axislabel(&#x27;Declination&#x27;, minpad=1)
+    ax.coords[&#x27;ra&#x27;].set_axislabel_position(&#x27;l&#x27;)
+    ax.coords[&#x27;dec&#x27;].set_axislabel_position(&#x27;b&#x27;)
 
-axs[1].set_title(&#x27;Image display using WCS (FK5)&#x27;, fontsize=12, pad=30)
+    # 위 칸은 ICRS, 아래 칸은 FK5 좌표 격자만 겹친다(눈금 숫자는 위에서 한 번만)
+    overlay = ax.get_coords_overlay(frame)
+    overlay.grid(color=&#x27;white&#x27;, ls=&#x27;dotted&#x27;)
+    for k in (0, 1):
+        overlay[k].set_ticklabel_visible(False)
+        overlay[k].set_ticks_visible(False)
 
-fig.colorbar(im0, ax = axs[0], fraction=0.031, pad=0.04)
-fig.colorbar(im1, ax = axs[1], fraction=0.031, pad=0.04)
+    ax.set_title(f&#x27;Image display using WCS ({frame.upper()})&#x27;, fontsize=12)
+    fig.colorbar(im, ax=ax, fraction=0.031, pad=0.04)
 
 plt.tight_layout(pad=1.0, w_pad=1.0, h_pad=1.0)
 plt.show()</code></pre>

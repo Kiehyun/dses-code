@@ -23,7 +23,8 @@ def clean_text(text):
 # 텍스트에서 첫 번째 수치를 추출(과학 표기 포함)
 def first_float(text):
     s = clean_text(text).replace(",", "")
-    m = re.search(r"([-+]?\d*\.?\d+)\s*[x×*]\s*10(?:\^|\s*)\s*([-+]?\d+)", s, flags=re.I)
+    m = re.search(r"([-+]?\d*\.?\d+)\s*[x×*]\s*10(?:\^|\s*)\s*([-+]?\d+)", s,
+                  flags=re.I)
     if m:
         return float(m.group(1)) * (10 ** int(m.group(2)))
     m = re.search(r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", s)
@@ -51,14 +52,16 @@ def bond_albedo(text):
 def get_row_key(df, prefix):
     return next(i for i in df.index if clean_text(i).startswith(prefix))
 
-# 행성 문서는 한 번만 받아 둔다 — 같은 문서를 거듭 요청하면 API가 429(요청 과다)로 막는다
+# 행성 문서는 한 번만 받아 둔다 — 같은 문서를 거듭 요청하면
+# API가 429(요청 과다)로 막는다
 @lru_cache(maxsize=None)
 def get_page_html(page):
     for wait in (0, 5, 15, 30):
         time.sleep(wait)
         r = requests.get(
             "https://en.wikipedia.org/w/api.php",
-            params={"action": "parse", "page": page, "prop": "text", "format": "json", "redirects": 1},
+            params={"action": "parse", "page": page, "prop": "text", "format": "json",
+                    "redirects": 1},
             headers=headers, timeout=20,
         )
         if r.status_code != 429:
@@ -97,7 +100,8 @@ planet_cols = [
     for c in wiki_table.columns
     if any(
         p in str(c)
-        for p in ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]
+        for p in ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus",
+                  "Neptune"]
     )
 ]
 
@@ -125,7 +129,8 @@ ko_name = {
     "Neptune": "해왕성",
 }
 
-planet_order = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]
+planet_order = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus",
+                "Neptune"]
 
 # 비교표에서 필요한 행 이름(키) 미리 찾기
 distance_key = get_row_key(w, "Mean distance from the Sun")
@@ -170,7 +175,7 @@ for en in planet_order:
             "질량(kg)": first_float(w.loc[mass_key, en]),
             "장반경(AU)": second_float(w.loc[distance_key, en]),
             "본드 알베도": bond_albedo(albedo_text),
-            "태양 적도에 대한 경사각(도)": first_float(w.loc[inclination_key, en]),
+            "황도에 대한 궤도 경사각(도)": first_float(w.loc[inclination_key, en]),
             "궤도 이심률": first_float(w.loc[eccentricity_key, en]),
             "자전 주기(days)": first_float(w.loc[rotation_key, en]),
             "확인된 위성 수": int(first_float(w.loc[moons_key, en])),
@@ -182,7 +187,7 @@ for en in planet_order:
 
 columns = [
     "행성", "영어이름", "적도반지름(km)", "편평도", "질량(kg)", "장반경(AU)",
-    "본드 알베도", "태양 적도에 대한 경사각(도)", "궤도 이심률", "자전 주기(days)",
+    "본드 알베도", "황도에 대한 궤도 경사각(도)", "궤도 이심률", "자전 주기(days)",
     "확인된 위성 수", "축 경사각(도)", "고리", "대기",
 ]
 
@@ -213,32 +218,49 @@ import astropy.constants as const
 import numpy as np
 
 # 공전주기 계산(케플러 제3법칙)
-df['공전주기(년)'] = (2 * np.pi * ((df["장반경(AU)"].values * u.AU)**3 / const.GM_sun)**0.5).to(u.year).value
+df['공전주기(년)'] = (
+    2 * np.pi * ((df["장반경(AU)"].values * u.AU)**3 / const.GM_sun)**0.5
+).to(u.year).value
 
 # 평균반지름 계산(편평도 고려): 부피가 같은 구의 반지름
 df['평균반지름(km)'] = df["적도반지름(km)"] * (1 - df["편평도"])**(1/3)
 
 # 평균 밀도 계산(평균반지름 사용)
-df['평균 밀도 (g cm^-3)'] = (3 * (df["질량(kg)"].values * u.kg) / (4 * np.pi * (df["평균반지름(km)"].values * u.km)**3)).to(u.g / u.cm**3).value
+df['평균 밀도 (g cm^-3)'] = (
+    3 * (df["질량(kg)"].values * u.kg)
+    / (4 * np.pi * (df["평균반지름(km)"].values * u.km)**3)
+).to(u.g / u.cm**3).value
 
 # 적도에서의 인력 가속도(만유인력만, 자전에 따른 원심 효과는 넣지 않음)
-df['적도 인력 가속도(m s^-2)'] = (const.G * (df["질량(kg)"].values * u.kg) / (df["적도반지름(km)"].values * u.km)**2).to(u.m / u.s**2).value
+df['적도 인력 가속도(m s^-2)'] = (
+    const.G * (df["질량(kg)"].values * u.kg)
+    / (df["적도반지름(km)"].values * u.km)**2
+).to(u.m / u.s**2).value
 
-print("df[['공전주기(년)', '평균반지름(km)', '평균 밀도 (g cm^-3)', '적도 인력 가속도(m s^-2)']]:\n", df[['공전주기(년)', '평균반지름(km)', '평균 밀도 (g cm^-3)', '적도 인력 가속도(m s^-2)']] )
+print("df[['공전주기(년)', '평균반지름(km)', "
+      "'평균 밀도 (g cm^-3)', '적도 인력 가속도(m s^-2)']]:\n",
+      df[['공전주기(년)', '평균반지름(km)', '평균 밀도 (g cm^-3)',
+          '적도 인력 가속도(m s^-2)']])
 
 # %% code Ⅲ-28.
 # 지구의 태양상수
 solar_constant0 = const.L_sun / (4 * np.pi * const.au**2)
 print(f"Solar constant (Earth): {solar_constant0.value:.2f} {solar_constant0.unit}")
 
-df["태양상수(W m^-2)"] = const.L_sun / (4 * np.pi * (df["장반경(AU)"] *u.au.to(u.m))**2)
+df["태양상수(W m^-2)"] = const.L_sun / (
+    4 * np.pi * (df["장반경(AU)"] * u.au.to(u.m))**2)
 df["태양상수(W m^-2)"]
 
 # %% code Ⅲ-29.
-df["입사량(W)"] = ((1 - df["본드 알베도"]) * np.pi * (df["평균반지름(km)"] * u.km.to(u.m))**2 * df["태양상수(W m^-2)"]).values
+df["입사량(W)"] = (
+    (1 - df["본드 알베도"]) * np.pi * (df["평균반지름(km)"] * u.km.to(u.m))**2
+    * df["태양상수(W m^-2)"]
+).values
 # 복사평형온도 계산
-df["복사평형온도(K)"] = ((((1 - df["본드 알베도"]) * (df["태양상수(W m^-2)"]) * u.W/u.m**2) / (4 * const.sigma_sb))**(1/4))
-print("df[['입사량(W)', '복사평형온도(K)']]:\n", df[['입사량(W)', '복사평형온도(K)']] )
+df["복사평형온도(K)"] = (
+    (((1 - df["본드 알베도"]) * (df["태양상수(W m^-2)"]) * u.W/u.m**2)
+     / (4 * const.sigma_sb))**(1/4))
+print("df[['입사량(W)', '복사평형온도(K)']]:\n", df[['입사량(W)', '복사평형온도(K)']])
 
 # %% code Ⅲ-30.
 df.to_csv('result_of_calculations.csv')

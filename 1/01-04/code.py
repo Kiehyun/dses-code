@@ -7,60 +7,61 @@ help(math)                                # 도움말 출력
 print(f"math.sin(0.5): {math.sin(0.5)}")  # 각도 단위는 라디안
 print(f"math.e: {math.e}")                # 자연상수 e
 
-from math import pi  # 필요한 이름만 불러오기
+from math import pi                       # 필요한 이름만 불러오기
 print(f"pi: {pi}")
 
 import datetime
-now1 = datetime.datetime.now()  # 모듈.클래스.메서드
+now1 = datetime.datetime.now()            # 모듈.클래스.메서드
 print("now1:", now1)
 
-from datetime import date  # date 클래스만 불러오기(모듈 이름 datetime은 그대로 남음)
-today = date.today()       # 클래스.메서드(모듈명 생략)
+from datetime import date                 # date 클래스만 불러오기
+today = date.today()                      # 클래스.메서드(모듈명 생략)
 print("today:", today)
 
 # %% code Ⅰ-38.
 import numpy
-a = numpy.random.rand(6)    # 0과 1 사이 난수 6개
+a = numpy.random.rand(6)        # 0과 1 사이 난수 6개
 print("a :", a)
-print("a.max():", a.max())  # 배열의 메서드로 최댓값
+print("a.max():", a.max())      # 배열의 메서드로 최댓값
 
 import numpy as np              # 별칭 np로 불러오기
 a = np.random.rand(6)
 print("a :", a)
 print("np.max(a):", np.max(a))  # 함수로 최댓값
 
-from numpy.random import rand  # 필요한 함수만 불러오기
+from numpy.random import rand   # 필요한 함수만 불러오기
 b = rand(3)
 print("b :", b)
 
 # %% code Ⅰ-39.
 # 패키지 설치
-!pip install numpy
+%pip install numpy
 
 # 특정 버전 패키지 설치(예시 — 지금 환경의 다른
 # 패키지와 충돌할 수 있으니 그대로 실행하지 말 것)
-# !pip install pandas==1.5.3
+# %pip install pandas==1.5.3
 
 # 패키지 업그레이드(예시)
-# !pip install --upgrade pandas
+# %pip install --upgrade pandas
 
 # 현재 설치된 패키지 목록 확인
-!pip list 
+%pip list 
 
 # %% code Ⅰ-40.
 from pathlib import Path
-cwd = Path.cwd()                               # 현재 작업 폴더(current working directory)
+# 현재 작업 폴더(current working directory)
+cwd = Path.cwd()
 print(f"현재 작업 폴더: {cwd}")
 # 홈 폴더(Windows: C:\Users\사용자명, macOS: /Users/사용자명, Linux: /home/사용자명)
 home = Path.home()
-print(f"홈 폴더가 있는가: {home.exists()}")  # 실제 경로는 컴퓨터마다 다름
+print(f"홈 폴더가 있는가: {home.exists()}")    # 실제 경로는 컴퓨터마다 다름
 file_path = Path('/home/user/data.txt')        # 문자열로 Path 객체 만들기
 print(f"문자열로 만든 경로: {file_path}")
 relative = Path('my_folder/my_file.txt')       # 상대 경로
 print(f"상대 경로: {relative}")
 base = Path('/home/user')
 new_path = base / 'data' / 'file.csv'          # / 연산자로 경로 결합
-print(f"결합한 경로: {new_path}")  # 운영체제에 맞는 구분자로 표시(Windows는 \)
+print(f"결합한 경로: {new_path}")              # 운영체제에 맞는 구분자로 표시(Windows는 \)
 
 # %% code Ⅰ-41.
 from pathlib import Path
@@ -70,7 +71,7 @@ dirs = sorted(x.name for x in p.iterdir() if x.is_dir())  # 폴더 이름만 골
 print("하위 폴더 수:", len(dirs))
 print("처음 4개:", dirs[:4])
 
-py_files = sorted(Path('.').glob('*.py'))  # .py 파일 찾기(예: 내려받은 dses_utils.py)
+py_files = sorted(Path('.').glob('*.py'))                 # .py 파일 찾기(예: dses_utils.py)
 print(".py 파일:", py_files)
 
 # %% code Ⅰ-42.
@@ -79,7 +80,7 @@ now = datetime.now()
 print("now :", now)
 print("type(now):", type(now))
 
-dt = datetime(2025, 4, 22, 16, 20, 0)  # 년, 월, 일, 시, 분, 초
+dt = datetime(2025, 4, 22, 16, 20, 0)  # 연, 월, 일, 시, 분, 초
 d = date(2025, 4, 22)                  # 날짜만
 t = time(16, 20, 0)                    # 시간만
 print("dt:", dt)
@@ -93,7 +94,8 @@ from datetime import datetime, timedelta
 now = datetime.now()
 str_date = now.strftime("%Y-%m-%d %H:%M:%S")  # datetime → 문자열
 print("문자열로 바꾼 날짜:", str_date)
-dt = datetime.strptime("2025-04-22 16:20:00", "%Y-%m-%d %H:%M:%S")  # 문자열 → datetime
+# 문자열 → datetime
+dt = datetime.strptime("2025-04-22 16:20:00", "%Y-%m-%d %H:%M:%S")
 print("datetime으로 바꾼 값:", dt)
 now = datetime.now()
 tomorrow = now + timedelta(days=1)            # 하루 뒤
@@ -103,15 +105,15 @@ print("type(diff):", type(diff))
 
 # %% code Ⅰ-44.
 list_1d = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  # 1차원 리스트
-list_2d = [ [1, 2, 3, 4, 5, 6],
-            [7, 8, 9, 10, 11, 12] ]  # 2차원 리스트
-list_3d = [ [   [1, 2, 3], [4, 5, 6] ],
-            [   [7, 8, 9], [10, 11, 12] ] ]  # 3차원 리스트
+list_2d = [[1, 2, 3, 4, 5, 6],
+            [7, 8, 9, 10, 11, 12]]                 # 2차원 리스트
+list_3d = [[[1, 2, 3], [4, 5, 6]],
+            [[7, 8, 9], [10, 11, 12]]]             # 3차원 리스트
 
 # 각 리스트의 길이
 print(f"len(list_1d): {len(list_1d)}")
-print("len(list_2d): {}".format(len(list_2d)))  # 행의 개수
-print("len(list_3d): ", (len(list_3d)))         # 최상위 원소의 개수
+print("len(list_2d): {}".format(len(list_2d)))     # 행의 개수
+print("len(list_3d): ", (len(list_3d)))            # 최상위 원소의 개수
 
 # 2차원 리스트의 첫 번째 행
 print("list_2d[0]: {}".format(list_2d[0]))
@@ -128,7 +130,7 @@ print("list_3d[0][1][0]:{}".format(list_3d[0][1][0]))
 
 # %% code Ⅰ-45.
 import numpy as np
-arr1 = np.array([[1,2,3],[4,5,6],[7,8,9]])
+arr1 = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
 print("arr1: ", arr1)
 print("arr1.dtype: ", arr1.dtype)  # 자료형
 print("arr1.ndim: ", arr1.ndim)    # 차원 수
@@ -136,20 +138,20 @@ print("arr1.shape: ", arr1.shape)  # 형태(행, 열)
 
 # %% code Ⅰ-46.
 import numpy as np
-arr2 = np.zeros((3,2))  # 0으로 채운 3×2 배열
+arr2 = np.zeros((3, 2))       # 0으로 채운 3×2 배열
 print("arr2:", arr2)
 print("arr2.dtype:", arr2.dtype)
 
-arr3 = np.ones((3,2))  # 1로 채운 배열
+arr3 = np.ones((3, 2))        # 1로 채운 배열
 print("arr3:", arr3)
 
-arr4 = np.eye(2)  # 2×2 단위 행렬
+arr4 = np.eye(2)              # 2×2 단위 행렬
 print("arr4:", arr4)
 
-arr5 = np.arange(0, 2,0.25)  # range의 실수 버전(끝값 2는 제외)
+arr5 = np.arange(0, 2, 0.25)  # range의 실수 버전(끝값 2는 제외)
 print("arr5:", arr5)
 
-arr6 = np.linspace(1, 3, 5)  # 1~3을 같은 간격으로 5개
+arr6 = np.linspace(1, 3, 5)   # 1~3을 같은 간격으로 5개
 print("arr6:", arr6)
 
 # %% code Ⅰ-47.
@@ -157,11 +159,11 @@ import numpy as np
 arr7 = np.arange(20)
 print("arr7:", arr7)
 
-re_arr7 = arr7.reshape((4,5))  # 4행 5열로 바꾸기
+re_arr7 = arr7.reshape((4, 5))  # 4행 5열로 바꾸기
 print("re_arr7:", re_arr7)
 
 # %% code Ⅰ-48.
-float_re_arr7 = re_arr7.astype(np.float64)  # 자료형 변경
+float_re_arr7 = re_arr7.astype(np.float64)   # 자료형 변경
 print("float_re_arr7:", float_re_arr7)
 print("float_re_arr7.dtype:", float_re_arr7.dtype)
 # dtype 'U'는 유니코드 문자열('S'는 바이트 문자열)
@@ -174,8 +176,8 @@ print("dtype(float_arr8):", float_arr8.dtype)
 
 # %% code Ⅰ-49.
 import numpy as np
-arr1 = np.array([[1,2,3],[4,5,6],[7,8,9]])
-arr2 = np.array([[11,12,13],[14,15,16],[17,18,19]])
+arr1 = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+arr2 = np.array([[11, 12, 13], [14, 15, 16], [17, 18, 19]])
 print("arr1:\n", arr1)
 print("arr2:\n", arr2)
 # 같은 위치의 원소끼리 계산
@@ -189,24 +191,24 @@ print("arr1 ** 2:\n", arr1 ** 2)
 
 # %% code Ⅰ-50.
 import numpy as np
-a = np.array([[-1,2,3],[3,4,8]])
+a = np.array([[-1, 2, 3], [3, 4, 8]])
 print('np.sum(a) =', np.sum(a))             # 함수로 합계
 print('a.sum() =', a.sum())                 # 메서드로 합계(결과 같음)
 # axis=0: 열별, axis=1: 행별
-print('열별 합(axis=0) =', a.sum(axis=0))  # 세로 방향 합
-print('행별 합(axis=1) =', a.sum(axis=1))  # 가로 방향 합
+print('열별 합(axis=0) =', a.sum(axis=0))   # 세로 방향 합
+print('행별 합(axis=1) =', a.sum(axis=1))   # 가로 방향 합
 print('평균 =', a.mean())
 print('표준편차 =', a.std())
 
 # %% code Ⅰ-51.
 import numpy as np
 import pandas as pd
-np.random.seed(0)  # 난수 고정(실행할 때마다 같은 결과)
+np.random.seed(0)                        # 난수 고정(실행할 때마다 같은 결과)
 
 # 시리즈 생성
 s1 = pd.Series(np.random.randn(5), index=['a', 'b', 'c', 'd', 'e']) 
 print("-"*20+"\ns1:\n", s1)  
-print("-"*20+"\ns1.values:", s1.values)
+print("-"*20+"\ns1.values:", s1.values)  # 요즘은 s1.to_numpy() 권장
 print("-"*20+"\nindex:", s1.index)
 
 # 딕셔너리로 시리즈 생성
@@ -218,12 +220,12 @@ print("-"*20+"\ns2:\n", s2)
 r = pd.Series(np.random.randn(5))
 s3 = pd.Series(r)
 print("-"*20+"\ns3:\n", s3)
-s3.index=['d', 'b', 'a', 'c', 'e']  # 인덱스 바꾸기
+s3.index = ['d', 'b', 'a', 'c', 'e']     # 인덱스 바꾸기
 print("-"*20+"\ns3:\n", s3)
 
 # %% code Ⅰ-52.
 print("-"*20+"\ns1[:3]:", s1[:3])
-print("-"*20+"\ns1[1:4]:", s1[1:4])  # 위치 1~3
+print("-"*20+"\ns1[1:4]:", s1[1:4])                        # 위치 1~3
 # 중앙값보다 큰 원소만(불 인덱싱)
 print("-"*20+"\ns1[s1 > s1.median()]:", s1[s1 > s1.median()])
 print("-"*20+"\ns1.iloc[[4, 3, 1]]:", s1.iloc[[4, 3, 1]])  # 위치로 고르기
@@ -232,17 +234,17 @@ print("-"*20+"\ns1.iloc[[4, 3, 1]]:", s1.iloc[[4, 3, 1]])  # 위치로 고르기
 print("s2.dtype:", s2.dtype)
 print("np.exp(s2):", np.exp(s2))  # 원소마다 지수 함수 적용
 
-s3_ar = s3.array         # pandas 배열
+s3_ar = s3.array                  # pandas 배열
 print("-"*20+"\ns3_ar:", s3_ar)
-s3_ndar = s3.to_numpy()  # NumPy 배열로 변환
+s3_ndar = s3.to_numpy()           # NumPy 배열로 변환
 print("s3_ndar:", s3_ndar)
 
 # %% code Ⅰ-54.
-print("s3['a']:", s3['a'])  # 인덱스 이름으로 접근
+print("s3['a']:", s3['a'])                          # 인덱스 이름으로 접근
 s3['e'] = 12.
 print("-"*20+"\ns3:\n", s3)
 
-print("-"*20+"\n'e' in s3:", 'e' in s3)  # 인덱스가 있는지 확인
+print("-"*20+"\n'e' in s3:", 'e' in s3)             # 인덱스가 있는지 확인
 print("'f' in s3:", 'f' in s3)
 
 print("-"*20+"\ns3.get('f'):", s3.get('f'))         # 없으면 None
@@ -271,7 +273,8 @@ d = {'one': pd.Series([1., 2., 3.], index=['a', 'b', 'c'])}
 df1 = pd.DataFrame(d)
 print("df1:\n", df1)
 
-d = {'one': pd.Series([1., 2., 3.], index=['a', 'b', 'c']), 'two': pd.Series([1., 2., 3., 4.], index=['a', 'b', 'c', 'd'])}
+d = {'one': pd.Series([1., 2., 3.], index=['a', 'b', 'c']),
+     'two': pd.Series([1., 2., 3., 4.], index=['a', 'b', 'c', 'd'])}
 df2 = pd.DataFrame(d)
 print("-"*20+"\ndf2:\n", df2)
 
@@ -308,11 +311,11 @@ print("-"*20+"\ndf8:\n", df8)
 df9 = pd.DataFrame(data, index=['first', 'second'])  # 인덱스 지정
 print("-"*20+"\ndf9:\n", df9)
 
-df10 = pd.DataFrame(data, columns=['C', 'A', 'B'])  # 열 순서 지정
+df10 = pd.DataFrame(data, columns=['C', 'A', 'B'])   # 열 순서 지정
 print("-"*20+"\ndf10:\n", df10)
 
 data2 = [{'a': 1, 'b': 2}, {'a': 5, 'b': 10, 'c': 20}]
-df11 = pd.DataFrame(data2)  # 딕셔너리 리스트로 생성(없는 값은 NaN)
+df11 = pd.DataFrame(data2)                           # 딕셔너리 리스트로 생성(없는 값은 NaN)
 print("-"*20+"\ndf11:\n", df11)
 
 df12 = pd.DataFrame({('a', 'b'): {('A', 'B'): 1, ('A', 'C'): 2},
@@ -320,7 +323,8 @@ df12 = pd.DataFrame({('a', 'b'): {('A', 'B'): 1, ('A', 'C'): 2},
               ('a', 'c'): {('A', 'B'): 5, ('A', 'C'): 6},
               ('b', 'a'): {('A', 'C'): 7, ('A', 'B'): 8},
               ('b', 'b'): {('A', 'D'): 9, ('A', 'B'): 10}})
-print("-"*20+"\ndf12:\n", df12)                      # 튜플 키 → 다중 인덱스(MultiIndex)
+# 튜플 키 → 다중 인덱스(MultiIndex)
+print("-"*20+"\ndf12:\n", df12)
 print("-"*20+"\ndf12['a']['b']:\n", df12['a']['b'])  # 다중 인덱스 열 접근
 print("-"*20+"\ndf12['a', 'b']:\n", df12['a', 'b'])  # 튜플로 접근
 
@@ -332,18 +336,18 @@ df3 = pd.DataFrame(data, columns=["year", "names", "points", "penalty"],
                           index=["one", "two", "three", "four", "five"])
 print("df3:\n", df3)
 print("-"*20+"\ntype(df3['year']): {}".format(type(df3['year'])))  # 열 하나 → Series
-print("type(df3[['year']]): {}".format(type(df3[['year']])))  # 이중 괄호 → DataFrame
-print("type(df3.year): {}".format(type(df3.year)))  # 점 표기법
+print("type(df3[['year']]): {}".format(type(df3[['year']])))       # 이중 괄호 → DataFrame
+print("type(df3.year): {}".format(type(df3.year)))                 # 점 표기법
 print("type(df3[['year', 'points']]): {}".format(type(df3[['year', 'points']])))
 
 # names 열을 인덱스로
 df3 = df3.set_index('names')
-print("-"*20+"\ndf3.describe() :\n", df3.describe())  # 기술통계
+print("-"*20+"\ndf3.describe() :\n", df3.describe())               # 기술통계
 
-print("-"*20+"\ndf3.iloc[1]:\n ",  df3.iloc[1])  # 위치 1(두 번째 행)
-print("-"*20+"\ndf3.loc['Kilho']:\n", df3.loc["Kilho"])  # 인덱스 이름으로
+print("-"*20+"\ndf3.iloc[1]:\n ",  df3.iloc[1])                    # 위치 1(두 번째 행)
+print("-"*20+"\ndf3.loc['Kilho']:\n", df3.loc["Kilho"])            # 인덱스 이름으로
 
-df3 = df3.reset_index()  # 인덱스를 다시 열로
+df3 = df3.reset_index()                                            # 인덱스를 다시 열로
 print("-"*20+"\ndf3:\n", df3)
 
 # %% code Ⅰ-60.
@@ -351,7 +355,8 @@ print("-"*20+"\ndf3:\n", df3)
 data = {'names': ['Kilho', 'Kilho', 'Kilho', 'Charles', 'Charles'],
         'year': [2014, 2015, 2016, 2015, 2016],
         'points': [1.5, 1.7, 3.6, 2.4, 2.9]}
-df = pd.DataFrame(data, columns=['year', 'names', 'points'], index=['one', 'two', 'three', 'four', 'five'])
+df = pd.DataFrame(data, columns=['year', 'names', 'points'],
+                  index=['one', 'two', 'three', 'four', 'five'])
 print("-"*20+"\ndf:\n", df)
 df['penalty'] = 0.5  # 모든 행에 같은 값
 print("-"*20+"\ndf:\n", df)
@@ -431,20 +436,20 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import AutoMinorLocator, MultipleLocator, FuncFormatter
 
-np.random.seed(19680801)  # 난수 고정
+np.random.seed(19680801)                                # 난수 고정
 
 X = np.linspace(0.5, 3.5, 100)
 Y1 = 3+np.cos(X)
 Y2 = 1+np.cos(1+X/0.75)/2
 Y3 = np.random.uniform(Y1, Y2, len(X))
 
-fig = plt.figure(figsize=(8, 8))
+fig = plt.figure(figsize=(5.5, 5.5))
 ax = fig.add_subplot(1, 1, 1, aspect=1)
 
-def minor_tick(x, pos):  # 정수 위치에는 보조 눈금 이름을 쓰지 않음
-    if not x % 1.0:
+def minor_tick(x, pos):                                 # 보조 눈금 이름은 0.5, 1.5, …에만
+    if x % 1.0 != 0.5:
         return ""
-    return "%.2f" % x
+    return "%.1f" % x
 
 ax.xaxis.set_major_locator(MultipleLocator(1.000))
 ax.xaxis.set_minor_locator(AutoMinorLocator(4))
@@ -467,13 +472,13 @@ ax.plot(X, Y2, c=(1.00, 0.25, 0.25), lw=2, label="Red signal")
 ax.plot(X, Y3, linewidth=0,
         marker='o', markerfacecolor='w', markeredgecolor='k')
 
-ax.set_title("Anatomy of a figure", fontsize=20, verticalalignment='bottom')
+ax.set_title("Anatomy of a figure", fontsize=12, verticalalignment='bottom')
 ax.set_xlabel("X axis label")
 ax.set_ylabel("Y axis label")
 
 ax.legend()
 
-def circle(x, y, radius=0.15):  # 설명할 위치에 원 표시
+def circle(x, y, radius=0.15):                          # 설명할 위치에 원 표시
     from matplotlib.patches import Circle
     from matplotlib.patheffects import withStroke
     circle = Circle((x, y), radius, clip_on=False, zorder=10, linewidth=1,
@@ -481,7 +486,7 @@ def circle(x, y, radius=0.15):  # 설명할 위치에 원 표시
                     path_effects=[withStroke(linewidth=5, foreground='w')])
     ax.add_artist(circle)
 
-def text(x, y, text):  # 설명 글자
+def text(x, y, text):                                   # 설명 글자
     ax.text(x, y, text, backgroundcolor="white",
             ha='center', va='top', weight='bold', color='blue')
 
@@ -554,8 +559,8 @@ ax.annotate('', xy=(3.15, 0.0), xytext=(3.45, 0.45),
                             connectionstyle="arc3",
                             color=color))
 
-ax.text(4.0, -0.4, "Made with http://matplotlib.org",
-        fontsize=10, ha="right", color='.5')
+ax.text(4.0, -0.65, "Made with http://matplotlib.org",  # x축 이름 아래
+        fontsize=10, ha="right", va="top", color='.5')
 
 plt.show()
 
@@ -577,7 +582,7 @@ plt.show()
 import matplotlib.pyplot as plt
 
 # 2행 2열 서브플롯
-fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+fig, axes = plt.subplots(2, 2, figsize=(6.9, 5.5))
 
 # 첫 번째 그래프 (0,0)
 axes[0, 0].plot([1, 2])
@@ -606,51 +611,52 @@ plt.show()
 # %% code Ⅰ-66.
 import matplotlib.pyplot as plt
 
-fig, axes = plt.subplots(2, 3, figsize=(15, 10))
+fig, axes = plt.subplots(2, 3, figsize=(7.5, 5))
 
 # 첫 번째 플롯 (0,0) - 글꼴 스타일링
-axes[0,0].plot([1, 2, 3, 4], [2, 3, 5, 10])
-axes[0,0].set_xlabel('X-Axis', labelpad=15, 
+axes[0, 0].plot([1, 2, 3, 4], [2, 3, 5, 10])
+axes[0, 0].set_xlabel('X-Axis', labelpad=15, 
     fontdict={'family': 'serif', 'color': 'b', 'weight': 'bold', 'size': 14})
-axes[0,0].set_ylabel('Y-Axis', labelpad=20, 
-    fontdict={'family': 'monospace', 'color': 'deeppink', 'weight': 'normal', 'size': 'xx-large'})
-axes[0,0].set_title('글꼴 꾸미기(영문 글꼴)')
+axes[0, 0].set_ylabel('Y-Axis', labelpad=20, 
+    fontdict={'family': 'monospace', 'color': 'deeppink', 'weight': 'normal',
+              'size': 'xx-large'})
+axes[0, 0].set_title('글꼴 꾸미기(영문 글꼴)')
 
 # 두 번째 플롯 (0,1) - 레이블 위치 조정
-axes[0,1].plot([1, 2, 3, 4], [2, 3, 5, 10])
-axes[0,1].set_xlabel('X축', loc='right')
-axes[0,1].set_ylabel('Y축', loc='top')
-axes[0,1].set_title('이름표 위치')
+axes[0, 1].plot([1, 2, 3, 4], [2, 3, 5, 10])
+axes[0, 1].set_xlabel('X축', loc='right')
+axes[0, 1].set_ylabel('Y축', loc='top')
+axes[0, 1].set_title('이름표 위치')
 
 # 세 번째 플롯 (0,2) - 기본 범례
-axes[0,2].plot([1, 2, 3, 4], [2, 3, 5, 10], label='가격($)')
-axes[0,2].set_xlabel('X축')
-axes[0,2].set_ylabel('Y축')
-axes[0,2].legend()
-axes[0,2].set_title('기본 범례')
+axes[0, 2].plot([1, 2, 3, 4], [2, 3, 5, 10], label='가격($)')
+axes[0, 2].set_xlabel('X축')
+axes[0, 2].set_ylabel('Y축')
+axes[0, 2].legend()
+axes[0, 2].set_title('기본 범례')
 
 # 네 번째 플롯 (1,0) - 범례 위치 지정
-axes[1,0].plot([1, 2, 3, 4], [2, 3, 5, 10], label='가격($)')
-axes[1,0].set_xlabel('X축')
-axes[1,0].set_ylabel('Y축')
-axes[1,0].legend(loc='lower right')
-axes[1,0].set_title('범례 위치')
+axes[1, 0].plot([1, 2, 3, 4], [2, 3, 5, 10], label='가격($)')
+axes[1, 0].set_xlabel('X축')
+axes[1, 0].set_ylabel('Y축')
+axes[1, 0].legend(loc='lower right')
+axes[1, 0].set_title('범례 위치')
 
 # 다섯 번째 플롯 (1,1) - 다중 라인과 범례 스타일링
-axes[1,1].plot([1, 2, 3, 4], [2, 3, 5, 10], label='가격($)')
-axes[1,1].plot([1, 2, 3, 4], [3, 5, 9, 7], label='수요(개)')
-axes[1,1].set_xlabel('X축')
-axes[1,1].set_ylabel('Y축')
-axes[1,1].legend(loc='best', ncol=2, fontsize=14)
-axes[1,1].set_title('여러 선과 범례 모양')
+axes[1, 1].plot([1, 2, 3, 4], [2, 3, 5, 10], label='가격($)')
+axes[1, 1].plot([1, 2, 3, 4], [3, 5, 9, 7], label='수요(개)')
+axes[1, 1].set_xlabel('X축')
+axes[1, 1].set_ylabel('Y축')
+axes[1, 1].legend(loc='best', ncol=2, fontsize=8)
+axes[1, 1].set_title('여러 선과 범례 모양')
 
 # 여섯 번째 플롯 (1,2) - 범례 프레임과 그림자
-axes[1,2].plot([1, 2, 3, 4], [2, 3, 5, 10], label='가격($)')
-axes[1,2].plot([1, 2, 3, 4], [3, 5, 9, 7], label='수요(개)')
-axes[1,2].set_xlabel('X축')
-axes[1,2].set_ylabel('Y축')
-axes[1,2].legend(loc='best', ncol=2, fontsize=14, frameon=True, shadow=True)
-axes[1,2].set_title('범례 테두리와 그림자')
+axes[1, 2].plot([1, 2, 3, 4], [2, 3, 5, 10], label='가격($)')
+axes[1, 2].plot([1, 2, 3, 4], [3, 5, 9, 7], label='수요(개)')
+axes[1, 2].set_xlabel('X축')
+axes[1, 2].set_ylabel('Y축')
+axes[1, 2].legend(loc='best', ncol=2, fontsize=8, frameon=True, shadow=True)
+axes[1, 2].set_title('범례 테두리와 그림자')
 
 plt.tight_layout()
 plt.show()
@@ -659,10 +665,10 @@ plt.show()
 import matplotlib.pyplot as plt
 
 # y값만 주면 x는 0, 1, ...로 자동 지정
-plt.plot([0,1])
+plt.plot([0, 1])
 plt.savefig(f"{proj_dir}/pic.png")
 # PDF(벡터): dpi는 래스터 요소에만 적용, 여백 최소화
-plt.savefig(f"{proj_dir}/pic.pdf", dpi=300, bbox_inches='tight', pad_inches=0.1 )
+plt.savefig(f"{proj_dir}/pic.pdf", dpi=300, bbox_inches='tight', pad_inches=0.1)
 plt.show()
 
 # %% code Ⅰ-68.
@@ -673,7 +679,7 @@ fname = f"{proj_dir}/pic.png"
 # 이미지를 배열로 읽기
 chart_png = plt.imread(fname)
 
-# 보간 없이 원본 픽셀 그대로 표시
+# 보간 없이 원본 화소 그대로 표시
 plt.imshow(chart_png, interpolation='none')
 
 plt.show()
@@ -692,7 +698,7 @@ def setup_korean_font():
     font_candidates = ['NanumGothic', 'Noto Sans CJK KR']  # 공개 글꼴
     if system == 'Windows':
         font_candidates += ['Malgun Gothic']
-    elif system == 'Darwin':  # macOS
+    elif system == 'Darwin':                               # macOS
         font_candidates += ['AppleGothic']
     
     # 설치된 글꼴 이름 목록
@@ -716,10 +722,13 @@ def setup_korean_font():
 current_font = setup_korean_font()
 
 # 글꼴 테스트
-fig, ax = plt.subplots(figsize=(8, 4))
-ax.text(0.5, 0.7, '한글 글꼴 테스트', fontsize=20, ha='center', transform=ax.transAxes)
-ax.text(0.5, 0.5, f'현재 설정된 글꼴: {current_font}', fontsize=14, ha='center', transform=ax.transAxes)
-ax.text(0.5, 0.3, '위성의 궤도 분석', fontsize=16, ha='center', transform=ax.transAxes)
+fig, ax = plt.subplots(figsize=(7.5, 3.8))
+ax.text(0.5, 0.7, '한글 글꼴 테스트', fontsize=12, ha='center',
+        transform=ax.transAxes)
+ax.text(0.5, 0.5, f'현재 설정된 글꼴: {current_font}', fontsize=12, ha='center',
+        transform=ax.transAxes)
+ax.text(0.5, 0.3, '위성의 궤도 분석', fontsize=12, ha='center',
+        transform=ax.transAxes)
 ax.set_xlim(0, 1)
 ax.set_ylim(0, 1)
 ax.set_title('한글 표시 테스트')
@@ -733,8 +742,8 @@ print("한글이 정상적으로 표시되면 설정이 완료되었습니다.")
 import numpy as np
 import pandas as pd
 
-np.random.seed(1)  # 실행할 때마다 같은 난수
-times = pd.date_range("2025-07-01", periods=28, freq="6h")  # 7일 × 하루 4번
+np.random.seed(1)                                             # 실행할 때마다 같은 난수
+times = pd.date_range("2025-07-01", periods=28, freq="6h")    # 7일 × 하루 4번
 hour = times.hour.to_numpy()
 # 낮에 높은 기온
 temp = 26 + 4 * np.sin((hour - 8) / 24 * 2 * np.pi) + np.random.randn(28)
@@ -743,16 +752,16 @@ df = pd.DataFrame({"일시": times.strftime("%Y-%m-%d %H:%M"),  # 날짜를 문�
                    "습도(%)": np.random.randint(55, 95, 28)})
 
 fpath = proj_dir / "temp_week.csv"
-df.to_csv(fpath, index=False, encoding="euc-kr")  # 기상청 파일처럼 EUC-KR로 저장
+df.to_csv(fpath, index=False, encoding="euc-kr")              # 기상청 파일처럼 EUC-KR로 저장
 
-df_r = pd.read_csv(fpath, encoding="euc-kr")      # 저장할 때와 같은 인코딩으로 읽기
+df_r = pd.read_csv(fpath, encoding="euc-kr")                  # 저장 때 인코딩으로 읽기
 print(df_r.head())
 print("-" * 20)
 print(df_r.dtypes)
 
 # %% code Ⅰ-71.
 try:
-    pd.read_csv(fpath, encoding="utf-8")  # 저장한 인코딩과 다르게 읽기
+    pd.read_csv(fpath, encoding="utf-8")             # 저장한 인코딩과 다르게 읽기
 except UnicodeDecodeError as e:
     print("utf-8로 읽으면 오류:", type(e).__name__)
 
@@ -801,15 +810,15 @@ print(df_txt2.head(3))
 
 # %% code Ⅰ-74.
 print("변환 전:", df_r["일시"].dtype, type(df_r["일시"][0]))
-df_r["일시"] = pd.to_datetime(df_r["일시"])       # 문자열 → datetime64
+df_r["일시"] = pd.to_datetime(df_r["일시"])                    # 문자열 → datetime64
 print("변환 후:", df_r["일시"].dtype, type(df_r["일시"][0]))
 
-df_r["날짜"] = df_r["일시"].dt.date               # .dt로 날짜 · 시 꺼내기
+df_r["날짜"] = df_r["일시"].dt.date                            # .dt로 날짜 · 시 꺼내기
 df_r["시"] = df_r["일시"].dt.hour
 print(df_r.head(5))
 
 print("-" * 20)
-print(pd.to_datetime("20250701 1530", format="%Y%m%d %H%M"))  # 형식 지정
+print(pd.to_datetime("20250701 1530", format="%Y%m%d %H%M"))   # 형식 지정
 print("관측 기간:", df_r["일시"].max() - df_r["일시"].min())   # 두 시각의 차
 
 # %% code Ⅰ-75.
@@ -822,18 +831,18 @@ by_hour = df_r.groupby("시")["기온(°C)"].agg(["mean", "min", "max"])
 print(by_hour.round(1))
 
 # %% code Ⅰ-76.
-df_t = df_r.set_index("일시")    # 일시를 인덱스로
-print(type(df_t.index).__name__)  # DatetimeIndex
+df_t = df_r.set_index("일시")                                         # 일시를 인덱스로
+print(type(df_t.index).__name__)                                      # DatetimeIndex
 
 daily_r = df_t["기온(°C)"].resample("D").agg(["mean", "min", "max"])  # 하루 단위
 print(daily_r.round(1))
 
 print("-" * 20)
-two_day = df_t[["기온(°C)", "습도(%)"]].resample("2D").mean()        # 이틀 단위 평균
+two_day = df_t[["기온(°C)", "습도(%)"]].resample("2D").mean()         # 이틀 단위 평균
 print(two_day.round(1))
 
 # %% code Ⅰ-77.
-f = lambda t: t * 9 / 5 + 32                     # 섭씨 → 화씨
+f = lambda t: t * 9 / 5 + 32                      # 섭씨 → 화씨
 print("f(25) =", f(25))
 
 df_r["기온(°F)"] = df_r["기온(°C)"].apply(f)      # 열의 원소마다 f 적용
@@ -843,7 +852,7 @@ df_r["시간대"] = df_r["시"].map({0: "밤", 6: "아침", 12: "낮", 18: "저�
 print(df_r[["일시", "기온(°C)", "기온(°F)", "구분", "시간대"]].head(6))
 
 print("-" * 20)
-print(df_r["구분"].value_counts())               # 값마다 개수 세기
+print(df_r["구분"].value_counts())                # 값마다 개수 세기
 
 # %% code Ⅰ-78.
 fpath_out = proj_dir / "temp_week_result.csv"
@@ -855,12 +864,12 @@ print(pd.read_csv(fpath_out, encoding="utf-8-sig").columns.tolist())
 # %% code Ⅰ-79.
 import matplotlib.pyplot as plt
 
-du.set_korean_font()                      # 한글 글꼴 지정
+du.set_korean_font()                       # 한글 글꼴 지정
 fig, ax = plt.subplots(figsize=(4, 3))
 ax.plot([1, 2, 3, 4], [2, 3, 5, 10])
 ax.set_xlabel("X축")
 ax.set_ylabel("Y축")
-du.save_figure(fig, proj_dir / "pic_du")  # pic_du.pdf와 pic_du.png로 저장
-plt.close(fig)                            # 화면에는 그리지 않음
+du.save_figure(fig, proj_dir / "pic_du")   # pic_du.pdf와 pic_du.png로 저장
+plt.close(fig)                             # 화면에는 그리지 않음
 
 fpaths = du.list_files(proj_dir, "pdf")    # 데이터 폴더의 PDF 파일 목록

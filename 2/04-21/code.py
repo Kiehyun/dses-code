@@ -51,7 +51,7 @@ from netCDF4 import Dataset
 import numpy as np
 
 # 육지·바다 구분 마스크
-file_path = str(PROJ / "lsmask.nc")  # NetCDF 파일 경로
+file_path = str(PROJ / "lsmask.nc")      # NetCDF 파일 경로
 with Dataset(file_path, 'r') as nc_file:
     mask = nc_file.variables['mask'][:]  # 'mask' 변수 읽기
     mask = mask[0, :, :]                 # 첫 번째 시간 단계 선택
@@ -105,12 +105,13 @@ with Dataset(file_path, 'r') as sst_file, Dataset(mask_path, 'r') as mask_file:
     print("lat.shape:", lat.shape)
 
 # 데이터 전처리
-sst = np.mean(sst, axis=0)  # 시간 평균 (scale_factor 는 netCDF4 가 이미 적용해 °C 단위)
+# 시간 평균 (scale_factor 는 netCDF4 가 이미 적용해 °C 단위)
+sst = np.mean(sst, axis=0)
 mask = mask.astype(float)
-mask[mask == 0] = np.nan    # 육지 부분을 NaN으로 설정
-sst *= mask                 # 육지 부분 제거
+mask[mask == 0] = np.nan     # 육지 부분을 NaN으로 설정
+sst *= mask                  # 육지 부분 제거
 sst_c = np.ma.filled(sst, np.nan)
-print(f"평균 SST 범위: {np.nanmin(sst_c):.1f} ~ {np.nanmax(sst_c):.1f} °C")
+print(f"평균 SST 범위: {np.nanmin(sst_c):.1f} ~ {np.nanmax(sst_c):.1f}°C")
 
 # 사용자 정의 컬러맵
 levs = np.arange(-2, 35, 1)  # 온도 범위
@@ -176,7 +177,8 @@ from mpl_toolkits.basemap import Basemap
 latitude = nc.groups['navigation_data']['latitude'][:]
 longitude = nc.groups['navigation_data']['longitude'][:]
 sst = nc.groups['geophysical_data']['sst'][:]
-qual = nc.groups['geophysical_data']['qual_sst'][:]  # 품질 플래그 (0 최상, 클수록 나쁨)
+# 품질 플래그 (0 최상, 클수록 나쁨)
+qual = nc.groups['geophysical_data']['qual_sst'][:]
 sst = np.ma.masked_where(qual > 1, sst)              # 품질 0·1 화소만 남김
 print(f"품질 0·1 화소 수: {sst.count():,} / {sst.size:,}")
 
@@ -204,14 +206,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 plt.figure(figsize=(8.4, 4.2))
-#plt.title("Histogram")
+# plt.title("Histogram")
 plt.title("Histogram of {0}: {1}\n mean : {2:.02f}, max: {3:.02f}, min: {4:.02f}\n\
-            longitude : {5:.02f}~{6:.02f}, latitude: {7:.02f}~{8:.02f}".format(DATAFIELD_NAME, sst_l2.name, 
+            longitude : {5:.02f}~{6:.02f}, latitude: {7:.02f}~{8:.02f}".format(
+            DATAFIELD_NAME, sst_l2.name,
             sst.mean(), sst.max(), sst.min(),
             np.nanmin(longitude), np.nanmax(longitude),
             np.nanmin(latitude), np.nanmax(latitude)), fontsize=11)
 
 plt.hist(sst.compressed(), bins=40)   # 결측을 뺀 1차원 값
+plt.xlabel("해수면 온도 (°C)")
+plt.ylabel("화소 수")
 plt.grid(True)
 
 plt.savefig(f"{PROJ}/{sst_l2.stem}_hist.pdf", bbox_inches='tight')
@@ -229,19 +234,20 @@ plt.figure(figsize=(4.4, 4.4))
 
 # 원통 도법 지도
 m = Basemap(projection='cyl', resolution='l', \
-            llcrnrlat = Slat, urcrnrlat = Nlat, \
-            llcrnrlon = Llon, urcrnrlon = Rlon)
+            llcrnrlat=Slat, urcrnrlat=Nlat, \
+            llcrnrlon=Llon, urcrnrlon=Rlon)
 
 m.drawcoastlines(linewidth=0.25)
 m.drawcountries(linewidth=0.25)
 m.fillcontinents()
 m.drawmapboundary()
 
-m.drawparallels(np.arange(-90., 90., 10.), labels=[1, 0, 0, 0], color='white', fontsize=8)
+m.drawparallels(np.arange(-90., 90., 10.), labels=[1, 0, 0, 0],
+                color='white', fontsize=8)
 m.drawmeridians(np.arange(-180., 181., 15.), labels=[0, 0, 0, 1],
                 color='white', fontsize=8)
 
-x, y = m(longitude, latitude) # 투영 지도로 변환
+x, y = m(longitude, latitude)  # 투영 지도로 변환
 
 plt.title('SST product using MODIS', fontsize=10) 
       
@@ -264,25 +270,27 @@ plt.figure(figsize=(4.4, 4.2))
 
 # 원통 도법 지도
 m = Basemap(projection='cyl', resolution='l', \
-            llcrnrlat = Slat, urcrnrlat = Nlat, \
-            llcrnrlon = Llon, urcrnrlon = Rlon)
+            llcrnrlat=Slat, urcrnrlat=Nlat, \
+            llcrnrlon=Llon, urcrnrlon=Rlon)
 
 m.drawcoastlines(linewidth=0.25, color='white')
 m.drawcountries(linewidth=0.25, color='white')
 m.fillcontinents(color='black', lake_color='black')
 m.drawmapboundary(fill_color='black')
 
-m.drawparallels(np.arange(-90., 90., 10.), labels=[1, 0, 0, 0], color='white', fontsize=8)
+m.drawparallels(np.arange(-90., 90., 10.), labels=[1, 0, 0, 0],
+                color='white', fontsize=8)
 m.drawmeridians(np.arange(-180., 181., 15.), labels=[0, 0, 0, 1],
                 color='white', fontsize=8)
 
-x, y = m(longitude, latitude) # 투영 지도로 변환
+x, y = m(longitude, latitude)  # 투영 지도로 변환
 # L2 위경도는 화소마다 조금씩 휘어 있어(단조 증가가 아님) pcolormesh가 칸 경계를
 # 어림한다는 UserWarning이 나온다. 그림에는 문제가 없으므로 이 경고만 끈다.
 with warnings.catch_warnings():
     warnings.simplefilter("ignore", UserWarning)
     m.pcolormesh(x, y, sst, vmin=14, vmax=24, cmap='RdYlBu_r', shading='auto')
-m.colorbar(fraction=0.0455, pad=0.044, ticks=np.arange(14, 24.1, 2)).ax.tick_params(labelsize=8)
+m.colorbar(fraction=0.0455, pad=0.044,
+           ticks=np.arange(14, 24.1, 2)).ax.tick_params(labelsize=8)
 
 plt.title('SST product using MODIS', fontsize=10) 
 
@@ -302,11 +310,11 @@ print(f"savefig: {PROJ}/{sst_l2.stem}_{DATAFIELD_NAME}.pdf")
 plt.show()
 
 # %% code Ⅳ-20.
-Llon, Rlon, Slat, Nlat = 100, 150, 10, 60  # 지도 영역(경도 · 위도)
-RES = 24                                   # 4 km 격자: 1도에 24칸
+Llon, Rlon, Slat, Nlat = 100, 150, 10, 60                  # 지도 영역(경도 · 위도)
+RES = 24                                                   # 4 km 격자: 1도에 24칸
 
-i0, i1 = int((90 - Nlat) * RES), int((90 - Slat) * RES)   # 위도 칸(북 → 남)
-j0, j1 = int((Llon + 180) * RES), int((Rlon + 180) * RES) # 경도 칸(서 → 동)
+i0, i1 = int((90 - Nlat) * RES), int((90 - Slat) * RES)    # 위도 칸(북 → 남)
+j0, j1 = int((Llon + 180) * RES), int((Rlon + 180) * RES)  # 경도 칸(서 → 동)
 
 fname = "AQUA_MODIS.20190801_20190831.L3m.MO.CHL.chlor_a.4km.nc"
 url = ("https://oceandata.sci.gsfc.nasa.gov/opendap/MODISA/L3SMI/2019/0801/"
@@ -369,11 +377,13 @@ print("배열 모양     :", chl.shape)
 print("위도 범위     :", lat.min().round(2), "~", lat.max().round(2))
 print("경도 범위     :", lon.min().round(2), "~", lon.max().round(2))
 print("유효한 칸 비율:", f"{np.isfinite(chl).mean() * 100:.1f} %")
-print(f"최솟값 · 중앙값 · 최댓값: {np.nanmin(chl):.3f} · {np.nanmedian(chl):.3f} · {np.nanmax(chl):.1f} mg/m³")
+print(f"최솟값 · 중앙값 · 최댓값: {np.nanmin(chl):.3f} · "
+      f"{np.nanmedian(chl):.3f} · {np.nanmax(chl):.1f} mg/m³")
 
 # %% code Ⅳ-25.
 import matplotlib.pyplot as plt
-plt.rcParams["axes.unicode_minus"] = False   # 로그 눈금의 마이너스(−)를 하이픈으로 표시
+# 로그 눈금의 마이너스(−)를 하이픈으로 표시
+plt.rcParams["axes.unicode_minus"] = False
 
 valid = chl[np.isfinite(chl)]
 bins = np.logspace(-2, 2, 61)                 # 0.01 ~ 100 mg/m³, 로그 간격
@@ -401,8 +411,10 @@ m = Basemap(projection="cyl", resolution="l",
             llcrnrlat=Slat, urcrnrlat=Nlat, llcrnrlon=Llon, urcrnrlon=Rlon)
 m.drawcoastlines(linewidth=0.3)
 m.fillcontinents(color="lightgray", lake_color="white")
-m.drawparallels(np.arange(-90., 90., 10.), labels=[1, 0, 0, 0], linewidth=0.3, fontsize=8)
-m.drawmeridians(np.arange(-180., 181., 15.), labels=[0, 0, 0, 1], linewidth=0.3, fontsize=8)
+m.drawparallels(np.arange(-90., 90., 10.), labels=[1, 0, 0, 0], linewidth=0.3,
+                fontsize=8)
+m.drawmeridians(np.arange(-180., 181., 15.), labels=[0, 0, 0, 1], linewidth=0.3,
+                fontsize=8)
 
 x, y = m(longitude, latitude)
 pm = m.pcolormesh(x, y, chl, norm=LogNorm(vmin=0.05, vmax=20),

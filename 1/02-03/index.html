@@ -11,15 +11,15 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>II-03. 지도 그리기</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/02-03/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅱ-22">Ⅱ-22</a> <a href="#code-Ⅱ-23">Ⅱ-23</a> <a href="#code-Ⅱ-24">Ⅱ-24</a> <a href="#code-Ⅱ-25">Ⅱ-25</a> <a href="#code-Ⅱ-26">Ⅱ-26</a> <a href="#code-Ⅱ-27">Ⅱ-27</a> <a href="#code-Ⅱ-28">Ⅱ-28</a> <a href="#code-Ⅱ-29">Ⅱ-29</a> <a href="#code-Ⅱ-30">Ⅱ-30</a> <a href="#code-Ⅱ-31">Ⅱ-31</a> <a href="#code-Ⅱ-32">Ⅱ-32</a> <a href="#code-Ⅱ-33">Ⅱ-33</a> <a href="#code-Ⅱ-34">Ⅱ-34</a> <a href="#code-Ⅱ-35">Ⅱ-35</a> <a href="#code-Ⅱ-36">Ⅱ-36</a> <a href="#code-Ⅱ-37">Ⅱ-37</a> <a href="#code-Ⅱ-38">Ⅱ-38</a></p>
-<h2 id="code-Ⅱ-22">code Ⅱ-22. <button class="copy">복사</button></h2><pre><code>from mpl_toolkits.basemap import Basemap
+<p class="jump"><a href="#code-Ⅱ-26">Ⅱ-26</a> <a href="#code-Ⅱ-27">Ⅱ-27</a> <a href="#code-Ⅱ-28">Ⅱ-28</a> <a href="#code-Ⅱ-29">Ⅱ-29</a> <a href="#code-Ⅱ-30">Ⅱ-30</a> <a href="#code-Ⅱ-31">Ⅱ-31</a> <a href="#code-Ⅱ-32">Ⅱ-32</a> <a href="#code-Ⅱ-33">Ⅱ-33</a> <a href="#code-Ⅱ-34">Ⅱ-34</a> <a href="#code-Ⅱ-35">Ⅱ-35</a> <a href="#code-Ⅱ-36">Ⅱ-36</a> <a href="#code-Ⅱ-37">Ⅱ-37</a> <a href="#code-Ⅱ-38">Ⅱ-38</a> <a href="#code-Ⅱ-39">Ⅱ-39</a> <a href="#code-Ⅱ-40">Ⅱ-40</a> <a href="#code-Ⅱ-41">Ⅱ-41</a> <a href="#code-Ⅱ-42">Ⅱ-42</a> <a href="#code-Ⅱ-43">Ⅱ-43</a></p>
+<h2 id="code-Ⅱ-26">code Ⅱ-26. <button class="copy">복사</button></h2><pre><code>from mpl_toolkits.basemap import Basemap
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 
-fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(7.5, 2.5))
 
-plt.sca(ax1)  # 현재 축으로 지정
+plt.sca(ax1)                                                   # 현재 축으로 지정
 m1 = Basemap(projection=&#x27;ortho&#x27;, lat_0=90, lon_0=127, ax=ax1)  # 정사 도법, 북극 중심
 m1.drawcoastlines()
 ax1.set_title(&#x27;해안선만 표시&#x27;)
@@ -27,8 +27,8 @@ ax1.set_title(&#x27;해안선만 표시&#x27;)
 plt.sca(ax2)
 m2 = Basemap(projection=&#x27;ortho&#x27;, lat_0=90, lon_0=127, ax=ax2)
 m2.drawcoastlines()
-m2.drawparallels(np.arange(10, 90, 10))     # 위도선 10° 간격
-m2.drawmeridians(np.arange(-180, 180, 10))  # 경도선 10° 간격
+m2.drawparallels(np.arange(10, 90, 10))                        # 위도선 10° 간격
+m2.drawmeridians(np.arange(-180, 180, 10))                     # 경도선 10° 간격
 ax2.set_title(&#x27;해안선 + 위경도선 표시&#x27;)
 
 plt.sca(ax3)
@@ -39,10 +39,15 @@ ax3.set_title(&#x27;중심 위도 37도&#x27;)
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_03_Drawing_maps_01&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-23">code Ⅱ-23. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅱ-27">code Ⅱ-27. <button class="copy">복사</button></h2><pre><code>import logging
+import matplotlib.pyplot as plt
 from mpl_toolkits.basemap import Basemap
 
-fig = plt.figure(figsize=(12, 4))
+# Basemap 바탕 영상 값이 반올림 오차로 1을 아주 조금 넘을 때(1.0000000000000002)
+# 나오는 imshow의 Clipping 경고는 그림에 영향이 없으므로 숨긴다
+logging.getLogger(&#x27;matplotlib.image&#x27;).setLevel(logging.ERROR)
+
+fig = plt.figure(figsize=(7.5, 2.5))
 
 # ETOPO 지형도(고도 · 수심)
 ax1 = fig.add_subplot(1, 3, 1)
@@ -61,11 +66,11 @@ m3.shadedrelief(scale=0.5, alpha=0.7)
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-24">code Ⅱ-24. <button class="copy">복사</button></h2><pre><code>from mpl_toolkits.basemap import Basemap
+<h2 id="code-Ⅱ-28">code Ⅱ-28. <button class="copy">복사</button></h2><pre><code>from mpl_toolkits.basemap import Basemap
 import matplotlib.pyplot as plt
 
 fig = plt.figure(figsize=(5, 5))
-# 람베르트 정각원추 도법, 8000 km 범위
+# 람베르트 정각원뿔 도법, 8000 km 범위
 m = Basemap(projection=&#x27;lcc&#x27;, width=8E6, height=8E6,
             lat_0=38, lon_0=127,)
 m.etopo(scale=0.5, alpha=0.5)
@@ -77,50 +82,50 @@ plt.text(x, y, &#x27;수원&#x27;, fontsize=12)
 
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_03_Drawing_maps_02&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-25">code Ⅱ-25. <button class="copy">복사</button></h2><pre><code>from mpl_toolkits.basemap import Basemap
+<h2 id="code-Ⅱ-29">code Ⅱ-29. <button class="copy">복사</button></h2><pre><code>from mpl_toolkits.basemap import Basemap
 import matplotlib.pyplot as plt
 import numpy as np
 from datetime import datetime, timezone
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.8))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 3))
 
 # 1) 정사 도법 + 등고선
 plt.sca(ax1)
-map1 = Basemap(projection=&#x27;ortho&#x27;,lat_0=45,lon_0=-100,resolution=&#x27;l&#x27;)
+map1 = Basemap(projection=&#x27;ortho&#x27;, lat_0=45, lon_0=-100, resolution=&#x27;l&#x27;)
 map1.drawcoastlines(linewidth=0.25)
 map1.drawcountries(linewidth=0.25)
-map1.fillcontinents(color=&#x27;coral&#x27;,lake_color=&#x27;aqua&#x27;)
-map1.drawmapboundary(fill_color=&#x27;aqua&#x27;)  # 바다 색
-map1.drawmeridians(np.arange(0,360,30))
-map1.drawparallels(np.arange(-90,90,30))
+map1.fillcontinents(color=&#x27;coral&#x27;, lake_color=&#x27;aqua&#x27;)
+map1.drawmapboundary(fill_color=&#x27;aqua&#x27;)                          # 바다 색
+map1.drawmeridians(np.arange(0, 360, 30))
+map1.drawparallels(np.arange(-90, 90, 30))
 
 # 등고선용 가상 데이터(위도 · 경도 격자, 라디안)
 nlats = 73; nlons = 145; delta = 2.*np.pi/(nlons-1)
-lats = (0.5*np.pi-delta*np.indices((nlats,nlons))[0,:,:])
-lons = (delta*np.indices((nlats,nlons))[1,:,:])
+lats = (0.5*np.pi-delta*np.indices((nlats, nlons))[0, :, :])
+lons = (delta*np.indices((nlats, nlons))[1, :, :])
 wave = 0.75*(np.sin(2.*lats)**8*np.cos(4.*lons))
 mean = 0.5*np.cos(2.*lats)*((np.sin(2.*lats))**2 + 2.)
-x1, y1 = map1(lons*180./np.pi, lats*180./np.pi)       # 라디안 → 도 → 지도 좌표
-cs = map1.contour(x1,y1,wave+mean,15,linewidths=1.5)  # 등고선 15개
+x1, y1 = map1(lons*180./np.pi, lats*180./np.pi)                  # 라디안 → 도 → 지도 좌표
+cs = map1.contour(x1, y1, wave+mean, 15, linewidths=1.5)         # 등고선 15개
 ax1.set_title(&#x27;대륙 배경 위의 등고선&#x27;)
 
 # 2) 밀러 도법 + 낮밤 경계
 plt.sca(ax2)
-map2 = Basemap(projection=&#x27;mill&#x27;,lon_0=180)
+map2 = Basemap(projection=&#x27;mill&#x27;, lon_0=180)
 map2.drawcoastlines()
-map2.drawparallels(np.arange(-90,90,30),labels=[1,0,0,0])  # 왼쪽에 위도 표시
+map2.drawparallels(np.arange(-90, 90, 30), labels=[1, 0, 0, 0])  # 왼쪽에 위도 표시
 # 아래쪽에 경도 표시
-map2.drawmeridians(np.arange(map2.lonmin,map2.lonmax+30,60),labels=[0,0,0,1])
+map2.drawmeridians(np.arange(map2.lonmin, map2.lonmax+30, 60), labels=[0, 0, 0, 1])
 map2.drawmapboundary(fill_color=&#x27;aqua&#x27;)
-map2.fillcontinents(color=&#x27;coral&#x27;,lake_color=&#x27;aqua&#x27;)
+map2.fillcontinents(color=&#x27;coral&#x27;, lake_color=&#x27;aqua&#x27;)
 
-date = datetime.now(timezone.utc)  # 현재 UTC 시각
-CS = map2.nightshade(date)         # 밤 지역에 그림자
+date = datetime.now(timezone.utc)                                # 현재 UTC 시각
+CS = map2.nightshade(date)                                       # 밤 지역에 그림자
 ax2.set_title(&#x27;%s (UTC) 주야 구분 지도&#x27; % date.strftime(&quot;%d %b %Y %H:%M:%S&quot;))
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-26">code Ⅱ-26. <button class="copy">복사</button></h2><pre><code>from itertools import chain
+<h2 id="code-Ⅱ-30">code Ⅱ-30. <button class="copy">복사</button></h2><pre><code>from itertools import chain
 
 def draw_map(m, scale=0.2):
     m.shadedrelief(scale=scale)
@@ -137,9 +142,50 @@ def draw_map(m, scale=0.2):
     # 이 선들을 돌면서 원하는 스타일을 지정한다
     for line in all_lines:
         line.set(linestyle=&#x27;-&#x27;, alpha=0.3, color=&#x27;w&#x27;)</code></pre>
-<h2 id="code-Ⅱ-27">code Ⅱ-27. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(1, 3, figsize=(10, 5))
+<h2 id="code-Ⅱ-31">code Ⅱ-31. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+from mpl_toolkits.basemap import Basemap
 
-for i, res in enumerate([&#x27;l&#x27;, &#x27;i&#x27;, &#x27;h&#x27;]):  # 해안선 해상도: 낮음 · 중간 · 높음
+# 2행 2열의 서브플롯 생성
+fig, axes = plt.subplots(2, 2, figsize=(7.3, 5.5))
+fig.patch.set_facecolor(&#x27;white&#x27;)                   # 배경색을 흰색으로 설정
+
+# 첫 번째 지도 - 원통 도법 (Cylindrical projection)
+plt.subplot(2, 2, 1)
+m1 = Basemap(projection=&#x27;cyl&#x27;, resolution=None,    # 원통 도법 사용
+            llcrnrlat=-90, urcrnrlat=90,           # 위도 범위: -90도 ~ 90도
+            llcrnrlon=-180, urcrnrlon=180)         # 경도 범위: -180도 ~ 180도
+draw_map(m1)                                       # 지도 그리기 함수 호출
+plt.title(&#x27;원통 도법\n(Cylindrical Projection)&#x27;, fontsize=10)
+
+# 두 번째 지도 - 몰바이데 도법 (Mollweide projection)
+plt.subplot(2, 2, 2)
+m2 = Basemap(projection=&#x27;moll&#x27;, resolution=None,   # 몰바이데 도법 사용
+            lat_0=0, lon_0=0)                      # 중심점: 위도 0도, 경도 0도
+draw_map(m2)                                       # 지도 그리기 함수 호출
+plt.title(&#x27;몰바이데 도법\n(Mollweide Projection)&#x27;, fontsize=10)
+
+# 세 번째 지도 - 정사 도법 (Orthographic projection)
+plt.subplot(2, 2, 3)
+m3 = Basemap(projection=&#x27;ortho&#x27;, resolution=None,  # 정사 도법 사용
+            lat_0=50, lon_0=0)                     # 중심점: 위도 50도, 경도 0도
+draw_map(m3)                                       # 지도 그리기 함수 호출
+plt.title(&#x27;정사 도법\n(Orthographic Projection)&#x27;, fontsize=10)
+
+# 네 번째 지도 - 람베르트 정각원뿔 도법 (Lambert Conformal Conic projection)
+plt.subplot(2, 2, 4)
+m4 = Basemap(projection=&#x27;lcc&#x27;, resolution=None,    # 람베르트 정각원뿔 도법 사용
+            lon_0=0, lat_0=50,                     # 중심점: 경도 0도, 위도 50도
+            lat_1=45, lat_2=55,                    # 표준 위선: 45도, 55도
+            width=1.6E7, height=1.2E7)             # 지도 크기: 폭 1600만, 높이 1200만 미터
+draw_map(m4)                                       # 지도 그리기 함수 호출
+plt.title(&#x27;람베르트 정각원뿔 도법\n(Lambert Conformal Conic Projection)&#x27;, fontsize=10)
+
+# 서브플롯 간의 간격 자동 조정
+plt.tight_layout()
+plt.show()                                         # 지도 출력</code></pre>
+<h2 id="code-Ⅱ-32">code Ⅱ-32. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(1, 3, figsize=(7.5, 3.8))
+
+for i, res in enumerate([&#x27;l&#x27;, &#x27;i&#x27;, &#x27;h&#x27;]):    # 해안선 해상도: 낮음 · 중간 · 높음
     # 심사 도법(gnomonic), 충남 당진 부근 중심, 폭 · 높이 단위 m
     m = Basemap(projection=&#x27;gnom&#x27;, lat_0=37, lon_0=126.5,
                 width=100000, height=150000, resolution=res, ax=ax[i])
@@ -148,34 +194,35 @@ for i, res in enumerate([&#x27;l&#x27;, &#x27;i&#x27;, &#x27;h&#x27;]):  # 해�
     m.drawmapboundary(fill_color=&quot;#DDEEFF&quot;)  # 바다 색
     m.drawcoastlines()
     ax[i].set_title(&quot;해상도=&#x27;{0}&#x27;&quot;.format(res));</code></pre>
-<h2 id="code-Ⅱ-28">code Ⅱ-28. <button class="copy">복사</button></h2><pre><code>plt.figure(figsize=(8, 6))
+<h2 id="code-Ⅱ-33">code Ⅱ-33. <button class="copy">복사</button></h2><pre><code>plt.figure(figsize=(7.3, 5.5))
 
 loglat = [90, 0, 180, 62]  # 왼쪽 아래 경도 · 위도, 오른쪽 위 경도 · 위도
 clog = (loglat[2]+loglat[0])/2
 clat = (loglat[3]+loglat[1])/2
 
-m = Basemap(llcrnrlon = loglat[0], llcrnrlat = loglat[1],
-            urcrnrlon = loglat[2], urcrnrlat = loglat[3],
-            # res는 앞 셀의 &#x27;h&#x27;, aea: 앨버스 정적원추 도법
-            resolution = res, projection = &#x27;aea&#x27;,
-            lon_0 = clog, lat_0 = clat)
+m = Basemap(llcrnrlon=loglat[0], llcrnrlat=loglat[1],
+            urcrnrlon=loglat[2], urcrnrlat=loglat[3],
+            # res는 앞 셀의 &#x27;h&#x27;, aea: 앨버스 정적원뿔 도법
+            resolution=res, projection=&#x27;aea&#x27;,
+            lon_0=clog, lat_0=clat)
             
-m.drawcoastlines(linewidth = 0.25)
+m.drawcoastlines(linewidth=0.25)
 m.drawcountries()
 m.fillcontinents()
 
 m.drawparallels(np.arange(-90, 90, 10), labels=[1, 1, 0, 0])
 m.drawmeridians(np.arange(-180, 181, 20), labels=[0, 0, 1, 0])
 m.drawmeridians(np.arange(-180, 181, 10), labels=[0, 0, 0, 1])
-plt.title(&quot;일기도 바탕 지도\n&quot;, fontsize=20)
+plt.title(&quot;일기도 바탕 지도\n&quot;, fontsize=12)
 plt.savefig(f&#x27;{proj_dir}/Weather_map.pdf&#x27;)
 plt.show()   </code></pre>
-<h2 id="code-Ⅱ-29">code Ⅱ-29. <button class="copy">복사</button></h2><pre><code>import cartopy.crs as ccrs
+<h2 id="code-Ⅱ-34">code Ⅱ-34. <button class="copy">복사</button></h2><pre><code>import cartopy.crs as ccrs
 import matplotlib.pyplot as plt
 import cartopy.feature as cfeature
 
 # 정거 원통 도법
-fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.8), subplot_kw={&#x27;projection&#x27;: ccrs.PlateCarree()})
+fig, axes = plt.subplots(1, 2, figsize=(7.5, 3),
+                         subplot_kw={&#x27;projection&#x27;: ccrs.PlateCarree()})
 
 ax1 = axes[0]
 ax1.coastlines(resolution=&#x27;110m&#x27;)
@@ -191,12 +238,12 @@ ax2.set_title(&#x27;육지 · 바다 · 격자를 더한 세계 지도&#x27;)
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_03_Drawing_maps_03&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-30">code Ⅱ-30. <button class="copy">복사</button></h2><pre><code>import cartopy.crs as ccrs
+<h2 id="code-Ⅱ-35">code Ⅱ-35. <button class="copy">복사</button></h2><pre><code>import cartopy.crs as ccrs
 from cartopy.mpl.ticker import LongitudeFormatter, LatitudeFormatter
 import matplotlib.pyplot as plt
 import cartopy.feature as cfeature
 
-fig = plt.figure(figsize=(12.0, 4.8))
+fig = plt.figure(figsize=(7.5, 3))
 
 # 1) 세계 지도(경도 180° 중심)
 ax1 = plt.subplot(1, 2, 1, projection=ccrs.PlateCarree(central_longitude=180))
@@ -208,7 +255,7 @@ ax1.add_feature(cfeature.OCEAN)
 
 ax1.gridlines()
 
-ax1.set_title(&#x27;세계 지도&#x27;, fontsize=18)
+ax1.set_title(&#x27;세계 지도&#x27;, fontsize=12)
 
 # 경위도 눈금과 표기 형식
 ax1.set_xticks([0, 60, 120, 180, 240, 300, 360], crs=ccrs.PlateCarree())
@@ -229,7 +276,7 @@ ax2.gridlines(draw_labels=True)  # 위경도 표기
 # [서쪽 경도, 동쪽 경도, 남쪽 위도, 북쪽 위도]
 ax2.set_extent([60, 180, -50, 60], ccrs.PlateCarree())
 
-ax2.stock_img()  # Natural Earth 음영 기복 배경
+ax2.stock_img()                  # Natural Earth 음영 기복 배경
 
 ax2.coastlines(resolution=&#x27;110m&#x27;)
 
@@ -237,20 +284,20 @@ ax2.add_feature(cfeature.BORDERS, linestyle=&#x27;:&#x27;)
 ax2.add_feature(cfeature.LAKES, alpha=0.9)
 ax2.add_feature(cfeature.RIVERS)
 
-ax2.set_title(&#x27;아시아 · 오세아니아&#x27;, fontsize=18)
+ax2.set_title(&#x27;아시아 · 오세아니아&#x27;, fontsize=12)
 
 plt.tight_layout()
 
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_03_Drawing_maps_04&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-31">code Ⅱ-31. <button class="copy">복사</button></h2><pre><code>import matplotlib.path as mpath
+<h2 id="code-Ⅱ-36">code Ⅱ-36. <button class="copy">복사</button></h2><pre><code>import matplotlib.path as mpath
 import matplotlib.pyplot as plt
 import numpy as np
 
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
-fig = plt.figure(figsize=[12, 6])
+fig = plt.figure(figsize=[7.5, 3.8])
 
 # 남극 중심 평사 도법
 ax1 = fig.add_subplot(1, 2, 1, projection=ccrs.SouthPolarStereo())
@@ -263,8 +310,8 @@ ax1.set_extent([-180, 180, -90, -60], ccrs.PlateCarree())  # 남위 60° 이남
 ax1.add_feature(cfeature.LAND)
 ax1.add_feature(cfeature.OCEAN)
 
-ax1.gridlines(draw_labels = True)
-ax2.gridlines(draw_labels = True)
+ax1.gridlines(draw_labels=True)
+ax2.gridlines(draw_labels=True)
 
 ax2.add_feature(cfeature.LAND)
 ax2.add_feature(cfeature.OCEAN)
@@ -279,41 +326,41 @@ ax2.set_boundary(circle, transform=ax2.transAxes)
 
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_03_Drawing_maps_05&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-32">code Ⅱ-32. <button class="copy">복사</button></h2><pre><code>import cartopy.crs as ccrs
+<h2 id="code-Ⅱ-37">code Ⅱ-37. <button class="copy">복사</button></h2><pre><code>import cartopy.crs as ccrs
 import matplotlib.pyplot as plt
 
-fig = plt.figure(figsize=(10, 10))
+fig = plt.figure(figsize=(5.5, 5.5))
 ax = plt.axes(projection=ccrs.PlateCarree())
 ax.add_feature(cfeature.LAND)
-ax.gridlines(draw_labels = True)
+ax.gridlines(draw_labels=True)
 ax.set_extent([111, 145, 25, 50], ccrs.PlateCarree())  # 경도 111~145°, 위도 25~50°
-ax.coastlines(resolution=&#x27;50m&#x27;)  # 1:5천만 축척 해안선
-plt.title(&#x27;우리나라 주변 지도&#x27;, fontsize=18)
+ax.coastlines(resolution=&#x27;50m&#x27;)                        # 1:5천만 축척 해안선
+plt.title(&#x27;우리나라 주변 지도&#x27;, fontsize=12)
 
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_03_Drawing_maps_06&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-33">code Ⅱ-33. <button class="copy">복사</button></h2><pre><code>import folium
+<h2 id="code-Ⅱ-38">code Ⅱ-38. <button class="copy">복사</button></h2><pre><code>import folium
 from IPython.display import display
 
 # 서울 중심, [위도, 경도] 순서
 basic_map = folium.Map(location=[37.5665, 126.9780], zoom_start=12)
 
 display(basic_map)</code></pre>
-<h2 id="code-Ⅱ-34">code Ⅱ-34. <button class="copy">복사</button></h2><pre><code>import folium
+<h2 id="code-Ⅱ-39">code Ⅱ-39. <button class="copy">복사</button></h2><pre><code>import folium
 
-seoul_coords = [37.5665, 126.9780]  # 서울(위도, 경도)
+seoul_coords = [37.5665, 126.9780]                            # 서울(위도, 경도)
 basic_map = folium.Map(location=seoul_coords, zoom_start=12)  # 확대 수준 12
 
 folium.Marker(
         seoul_coords,
-        popup=&#x27;서울특별시&#x27;,          # 클릭하면 보이는 글
-        tooltip=&#x27;대한민국의 수도&#x27;,  # 마우스를 올리면 보이는 글
+        popup=&#x27;서울특별시&#x27;,                                   # 클릭하면 보이는 글
+        tooltip=&#x27;대한민국의 수도&#x27;,                            # 마우스를 올리면 보이는 글
         icon=folium.Icon(color=&#x27;red&#x27;, icon=&#x27;info-sign&#x27;)
     ).add_to(basic_map)
 
-basic_map.save(Path(proj_dir)/&#x27;basic_map_of_Seoul.html&#x27;)  # HTML 파일로 저장
+basic_map.save(Path(proj_dir)/&#x27;basic_map_of_Seoul.html&#x27;)      # HTML 파일로 저장
 display(basic_map)</code></pre>
-<h2 id="code-Ⅱ-35">code Ⅱ-35. <button class="copy">복사</button></h2><pre><code>def safe_tile_loader():
+<h2 id="code-Ⅱ-40">code Ⅱ-40. <button class="copy">복사</button></h2><pre><code>def safe_tile_loader():
     &quot;&quot;&quot;안전한 타일 로딩&quot;&quot;&quot;
     location = [37.5665, 126.9780]  # 서울시청 좌표
     
@@ -349,7 +396,7 @@ def check_internet_connection():
     try:
         urllib.request.urlopen(&#x27;https://www.google.com&#x27;, timeout=5)
         return True
-    except OSError:  # 연결 실패 · 시간 초과
+    except OSError:                 # 연결 실패 · 시간 초과
         return False
 
 print(&quot;인터넷 연결 확인 중...&quot;)
@@ -365,17 +412,22 @@ else:
 for name, map_obj in maps.items():
     print(f&quot;\n{name} 지도:&quot;)
     display(map_obj)</code></pre>
-<h2 id="code-Ⅱ-36">code Ⅱ-36. <button class="copy">복사</button></h2><pre><code>def create_marker_showcase():
+<h2 id="code-Ⅱ-41">code Ⅱ-41. <button class="copy">복사</button></h2><pre><code>def create_marker_showcase():
     &quot;&quot;&quot;다양한 마커 스타일을 보여주는 지도&quot;&quot;&quot;
     m = folium.Map(location=[37.5665, 126.9780], zoom_start=12)
     
     # 서울의 주요 관광지(위도, 경도)
     tourist_spots = [
-        {&#x27;name&#x27;: &#x27;경복궁&#x27;, &#x27;coords&#x27;: [37.5796, 126.9770], &#x27;color&#x27;: &#x27;red&#x27;, &#x27;icon&#x27;: &#x27;home&#x27;},
-        {&#x27;name&#x27;: &#x27;남산타워&#x27;, &#x27;coords&#x27;: [37.5512, 126.9882], &#x27;color&#x27;: &#x27;blue&#x27;, &#x27;icon&#x27;: &#x27;tower&#x27;},
-        {&#x27;name&#x27;: &#x27;한강공원&#x27;, &#x27;coords&#x27;: [37.5172, 126.9073], &#x27;color&#x27;: &#x27;green&#x27;, &#x27;icon&#x27;: &#x27;leaf&#x27;},
-        {&#x27;name&#x27;: &#x27;동대문&#x27;, &#x27;coords&#x27;: [37.5665, 127.0092], &#x27;color&#x27;: &#x27;purple&#x27;, &#x27;icon&#x27;: &#x27;shopping-cart&#x27;},
-        {&#x27;name&#x27;: &#x27;홍대&#x27;, &#x27;coords&#x27;: [37.5563, 126.9236], &#x27;color&#x27;: &#x27;orange&#x27;, &#x27;icon&#x27;: &#x27;music&#x27;}
+        {&#x27;name&#x27;: &#x27;경복궁&#x27;, &#x27;coords&#x27;: [37.5796, 126.9770], &#x27;color&#x27;: &#x27;red&#x27;,
+         &#x27;icon&#x27;: &#x27;home&#x27;},
+        {&#x27;name&#x27;: &#x27;남산타워&#x27;, &#x27;coords&#x27;: [37.5512, 126.9882], &#x27;color&#x27;: &#x27;blue&#x27;,
+         &#x27;icon&#x27;: &#x27;tower&#x27;},
+        {&#x27;name&#x27;: &#x27;한강공원&#x27;, &#x27;coords&#x27;: [37.5172, 126.9073], &#x27;color&#x27;: &#x27;green&#x27;,
+         &#x27;icon&#x27;: &#x27;leaf&#x27;},
+        {&#x27;name&#x27;: &#x27;동대문&#x27;, &#x27;coords&#x27;: [37.5665, 127.0092], &#x27;color&#x27;: &#x27;purple&#x27;,
+         &#x27;icon&#x27;: &#x27;shopping-cart&#x27;},
+        {&#x27;name&#x27;: &#x27;홍대&#x27;, &#x27;coords&#x27;: [37.5563, 126.9236], &#x27;color&#x27;: &#x27;orange&#x27;,
+         &#x27;icon&#x27;: &#x27;music&#x27;}
     ]
     
     for spot in tourist_spots:
@@ -403,15 +455,15 @@ for name, map_obj in maps.items():
 marker_map = create_marker_showcase()
 marker_map.save(Path(proj_dir)/&#x27;marker_showcase_map.html&#x27;)
 display(marker_map)</code></pre>
-<h2 id="code-Ⅱ-37">code Ⅱ-37. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅱ-42">code Ⅱ-42. <button class="copy">복사</button></h2><pre><code>import numpy as np
 
 def create_heatmap():
     &quot;&quot;&quot;히트맵을 생성하는 함수&quot;&quot;&quot;
     # 서울 주변 가상 데이터
-    np.random.seed(42)  # 난수 고정
+    np.random.seed(42)                            # 난수 고정
     
     n_points = 1000
-    lat_center, lon_center = 37.5665, 126.9780  # 서울
+    lat_center, lon_center = 37.5665, 126.9780    # 서울
     
     # 중심에서 표준편차 0.1°로 흩어진 좌표
     lats = np.random.normal(lat_center, 0.1, n_points)
@@ -436,29 +488,21 @@ heatmap.save(Path(proj_dir)/&#x27;heatmap.html&#x27;)
 print(&quot;히트맵이 생성되었습니다.&quot;)
 
 display(heatmap)</code></pre>
-<h2 id="code-Ⅱ-38">code Ⅱ-38. <button class="copy">복사</button></h2><pre><code>import pandas as pd
+<h2 id="code-Ⅱ-43">code Ⅱ-43. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 def create_bubble_map():
     &quot;&quot;&quot;한국 시도별 인구 데이터를 원의 크기 · 색으로 표시하는 버블 지도&quot;&quot;&quot;
     
     # 시도별 인구(가상 데이터)
     population_data = {
-        &#x27;서울특별시&#x27;: 9720846,
-        &#x27;경기도&#x27;: 13427014,
-        &#x27;인천광역시&#x27;: 2955024,
-        &#x27;강원특별자치도&#x27;: 1536270,
-        &#x27;충청북도&#x27;: 1612801,
-        &#x27;충청남도&#x27;: 2118183,
-        &#x27;대전광역시&#x27;: 1475221,
-        &#x27;세종특별자치시&#x27;: 340575,
-        &#x27;전북특별자치도&#x27;: 1792476,
-        &#x27;전라남도&#x27;: 1838353,
-        &#x27;광주광역시&#x27;: 1441970,
-        &#x27;경상북도&#x27;: 2675564,
-        &#x27;경상남도&#x27;: 3364660,
-        &#x27;대구광역시&#x27;: 2410700,
-        &#x27;울산광역시&#x27;: 1124459,
-        &#x27;부산광역시&#x27;: 3413841,
-        &#x27;제주특별자치도&#x27;: 672948
+        &#x27;서울특별시&#x27;:      9720846,  &#x27;경기도&#x27;:         13427014,
+        &#x27;인천광역시&#x27;:      2955024,  &#x27;강원특별자치도&#x27;:  1536270,
+        &#x27;충청북도&#x27;:        1612801,  &#x27;충청남도&#x27;:        2118183,
+        &#x27;대전광역시&#x27;:      1475221,  &#x27;세종특별자치시&#x27;:   340575,
+        &#x27;전북특별자치도&#x27;:  1792476,  &#x27;전라남도&#x27;:        1838353,
+        &#x27;광주광역시&#x27;:      1441970,  &#x27;경상북도&#x27;:        2675564,
+        &#x27;경상남도&#x27;:        3364660,  &#x27;대구광역시&#x27;:      2410700,
+        &#x27;울산광역시&#x27;:      1124459,  &#x27;부산광역시&#x27;:      3413841,
+        &#x27;제주특별자치도&#x27;:   672948
     }
     
     df = pd.DataFrame(list(population_data.items()), columns=[&#x27;지역&#x27;, &#x27;인구수&#x27;])

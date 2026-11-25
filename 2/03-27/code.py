@@ -1,23 +1,23 @@
 # 지구과학 데이터 사이언스 2 | III-07. FITS 이미지 정렬과 합성
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅲ-157.
+# %% code Ⅲ-160.
 # 구글 드라이브에 공유해 둔 압축 파일 받기(du.download 가 gdown 을 조용히 사용)
 fname = "IC1848_Light_H_2017-01-16.zip"
 fid = "1EHVrbmZoPMH4tXpL7bL7KWOV2QZD1E4S"
 
 du.download(f"https://drive.google.com/uc?id={fid}", proj_dir / fname)
 
-# %% code Ⅲ-158.
+# %% code Ⅲ-161.
 import os
 from pathlib import Path
 if not (proj_dir).exists():
     os.mkdir(str(proj_dir))
-    print (f"{str(proj_dir)} is created...")
-else : 
-    print (f"{str(proj_dir)} already exists...")
+    print(f"{str(proj_dir)} is created...")
+else: 
+    print(f"{str(proj_dir)} already exists...")
 
-# %% code Ⅲ-159.
+# %% code Ⅲ-162.
 import shutil
 
 # 내려받은 압축 파일 찾기
@@ -26,10 +26,10 @@ fpaths = du.list_files(proj_dir, "zip")
 shutil.unpack_archive(str(fpaths[0]), str(proj_dir))
 print(str(fpaths[0]), "is unpacked to", str(proj_dir))
 
-# %% code Ⅲ-160.
+# %% code Ⅲ-163.
 fpaths = du.list_files(proj_dir, pattern="*wcs.fit*")
 
-# %% code Ⅲ-161.
+# %% code Ⅲ-164.
 from astropy.io import fits
 
 hdul1 = fits.open(fpaths[0])
@@ -39,7 +39,7 @@ for k in ["DATE-OBS", "EXPTIME", "FILTER"]:
     print(f"{k:9s} = {hdul1[0].header.get(k)}")
 print("영상 배열 :", hdul1[0].data.dtype, hdul1[0].data.shape, hdul2[0].data.shape)
 
-# %% code Ⅲ-162.
+# %% code Ⅲ-165.
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -65,7 +65,7 @@ fig.colorbar(im, cax=cbar_ax)
 plt.suptitle('IC1848 images', fontsize=12)
 plt.show()
 
-# %% code Ⅲ-163.
+# %% code Ⅲ-166.
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -92,7 +92,7 @@ fig.colorbar(im, cax=cbar_ax)
 plt.suptitle('IC1848 images [:100, :100]', fontsize=12)
 plt.show()
 
-# %% code Ⅲ-164.
+# %% code Ⅲ-167.
 import numpy as np
 import astroalign as aa
 
@@ -107,12 +107,12 @@ registered_image2, footprint2 = aa.register(target_data, source_data)
 print(type(registered_image1))
 print(type(footprint1))
 
-# %% code Ⅲ-165.
+# %% code Ⅲ-168.
 import numpy as np
 import matplotlib.pyplot as plt
 
 fig, axes = plt.subplots(2, 2, figsize=(7.5, 7))
-fig.subplots_adjust(hspace=0.35)   # 아랫줄 제목이 윗줄 눈금과 겹치지 않게
+fig.subplots_adjust(hspace=0.35)                    # 아랫줄 제목이 윗줄 눈금과 겹치지 않게
 axes = axes.flatten()
 
 titles = [
@@ -140,7 +140,7 @@ fig.colorbar(im, cax=cbar_ax)
 plt.suptitle('IC1848 images [:100, :100]', fontsize=13)
 plt.show()
 
-# %% code Ⅲ-166.
+# %% code Ⅲ-169.
 import numpy as np
 from astropy.io import fits
 
@@ -152,14 +152,16 @@ def save_aligned(fname, data, ref_header):
     print(f"{fname} is created...")
 
 # 1st 영상에 맞춘 2nd 영상
-save_aligned(f"{fpaths[1].parent/fpaths[1].stem}_aligned.fit", registered_image1, hdul1[0].header)
+save_aligned(f"{fpaths[1].parent/fpaths[1].stem}_aligned.fit", registered_image1,
+             hdul1[0].header)
 # 2nd 영상에 맞춘 1st 영상
-save_aligned(f"{fpaths[0].parent/fpaths[0].stem}_aligned.fit", registered_image2, hdul2[0].header)
+save_aligned(f"{fpaths[0].parent/fpaths[0].stem}_aligned.fit", registered_image2,
+             hdul2[0].header)
 
-# %% code Ⅲ-167.
+# %% code Ⅲ-170.
 aligned_list = du.list_files(proj_dir, pattern="*_aligned.fit")
 
-# %% code Ⅲ-168.
+# %% code Ⅲ-171.
 from astropy.io import fits
 
 hdul3 = fits.open(f"{fpaths[0].parent/fpaths[0].stem}_aligned.fit")
@@ -188,7 +190,7 @@ fig.colorbar(im, cax=cbar_ax)
 plt.suptitle('IC1848 images', fontsize=12)
 plt.show()
 
-# %% code Ⅲ-169.
+# %% code Ⅲ-172.
 from astropy.io import fits
 
 import numpy as np
@@ -209,19 +211,19 @@ vmax = int(np.median(hdul1[0].data)*1.1)
 ax1.grid()
 ax3.grid()
 
-#FITS 파일 표시 
+# FITS 파일 표시 
 im1 = ax1.imshow(hdul1[0].data[:100, :100], vmax=vmax)
 im3 = ax3.imshow(hdul4[0].data[:100, :100], vmax=vmax)
 
-cbar_ax12 = fig.add_axes([0.92, 0.221, 0.022, 0.56]) # 왼쪽, 아래, 너비, 높이
+cbar_ax12 = fig.add_axes([0.92, 0.221, 0.022, 0.56])  # 왼쪽, 아래, 너비, 높이
 fig.colorbar(im1, cax=cbar_ax12)
 
 plt.suptitle('IC1848 images [:100, :100]', fontsize=12)
-#fig.tight_layout()
+# fig.tight_layout()
 
 plt.show()
 
-# %% code Ⅲ-170.
+# %% code Ⅲ-173.
 from astropy.io import fits
 import numpy as np
 import matplotlib.pyplot as plt
@@ -240,7 +242,7 @@ images = [
 
 # 그림과 서브플롯 만들기
 fig, axes = plt.subplots(2, 2, figsize=(7.5, 7))
-fig.subplots_adjust(hspace=0.35)   # 아랫줄 제목이 윗줄 눈금과 겹치지 않게
+fig.subplots_adjust(hspace=0.35)                    # 아랫줄 제목이 윗줄 눈금과 겹치지 않게
 axes = axes.flatten()
 
 vmax = int(np.median(hdul1[0].data) * 1.1)
@@ -259,18 +261,19 @@ fig.colorbar(im, cax=cbar_ax)
 plt.suptitle('IC1848 images [:100, :100]', fontsize=13)
 plt.show()
 
-# %% code Ⅲ-171.
+# %% code Ⅲ-174.
 from astropy.io import fits
 
 hduls_data = []
-for fpath in fpaths : 
+for fpath in fpaths: 
     hdul = fits.open(fpath)
     hduls_data.append(hdul[0].data)
 
 import numpy as np
 import matplotlib.pyplot as plt
 
-fig, axs = plt.subplots(4, 3, figsize=(6.2, 7.0), constrained_layout=True)   # 영상 10장
+# 영상 10장(2행 5열)
+fig, axs = plt.subplots(2, 5, figsize=(7.5, 3.4), constrained_layout=True)
 
 axs = axs.ravel()
 
@@ -279,31 +282,31 @@ print("len(hduls_data)", len(hduls_data))
 for i in range(len(hduls_data)):
     axs[i].set_title('image({})'.format(i), fontsize=10)
     axs[i].grid()
+    axs[i].tick_params(labelsize=9)
+    axs[i].locator_params(nbins=3)                  # 눈금 숫자 수 줄이기
     im = axs[i].imshow(hduls_data[i], vmax=vmax)
 
-for ax in axs[len(hduls_data):]:          # 남는 칸은 비움
-    ax.axis('off')
-fig.colorbar(im, ax=axs.tolist(), shrink=0.6, pad=0.02)
+fig.colorbar(im, ax=axs.tolist(), shrink=0.8, pad=0.02)
 
 plt.suptitle('IC1848 images', fontsize=13)
 
 plt.show()
 
-# %% code Ⅲ-172.
+# %% code Ⅲ-175.
 import numpy as np
 import astroalign as aa
 
-r = 0                                                 # 기준 이미지 번호
-target = np.asarray(hduls_data[r], dtype=np.float32)  # 기준 영상
+r = 0                                                     # 기준 이미지 번호
+target = np.asarray(hduls_data[r], dtype=np.float32)      # 기준 영상
 
 aligned_hduls_data = []
 footprints = []
 for i in range(len(hduls_data)):
-    if i == r:                                           # 기준 영상은 그대로
+    if i == r:                                            # 기준 영상은 그대로
         aligned_hduls_data.append(target)
         footprints.append(np.zeros(target.shape, dtype=bool))
         continue
-    source = np.asarray(hduls_data[i], dtype=np.float32) # 맞출 영상
+    source = np.asarray(hduls_data[i], dtype=np.float32)  # 맞출 영상
     registered_image, footprint = aa.register(source, target)
     aligned_hduls_data.append(registered_image)
     footprints.append(footprint)
@@ -312,7 +315,8 @@ print("type(aligned_hduls_data): {}".format(type(aligned_hduls_data)))
 
 import matplotlib.pyplot as plt
 
-fig, axs = plt.subplots(4, 3, figsize=(6.2, 7.0), constrained_layout=True)   # 영상 10장
+# 영상 10장(2행 5열)
+fig, axs = plt.subplots(2, 5, figsize=(7.5, 3.4), constrained_layout=True)
 
 axs = axs.ravel()
 
@@ -321,47 +325,50 @@ vmax = int(np.median(aligned_hduls_data[0])*1.1)
 for i in range(len(aligned_hduls_data)):
     axs[i].set_title('image({})'.format(i), fontsize=10)
     axs[i].grid()
+    axs[i].tick_params(labelsize=9)
+    axs[i].locator_params(nbins=3)                        # 눈금 숫자 수 줄이기
     im = axs[i].imshow(aligned_hduls_data[i], vmax=vmax)
 
-for ax in axs[len(aligned_hduls_data):]:          # 남는 칸은 비움
-    ax.axis('off')
-fig.colorbar(im, ax=axs.tolist(), shrink=0.6, pad=0.02)
+fig.colorbar(im, ax=axs.tolist(), shrink=0.8, pad=0.02)
 
 plt.suptitle('IC1848 images (aligned)', fontsize=13)
 
 plt.show()
 
-# %% code Ⅲ-173.
+# %% code Ⅲ-176.
 import numpy as np
 import matplotlib.pyplot as plt
 
-fig, axs = plt.subplots(4, 3, figsize=(6.2, 7.0), constrained_layout=True)   # 영상 10장
+# 영상 10장(2행 5열)
+fig, axs = plt.subplots(2, 5, figsize=(7.5, 3.4), constrained_layout=True)
 axs = axs.ravel()
 vmax = int(np.median(aligned_hduls_data[0][:100, :100])*1.1)
 
 for i in range(len(aligned_hduls_data)):
     axs[i].set_title('image({})'.format(i), fontsize=10)
     axs[i].grid()
+    axs[i].tick_params(labelsize=9)
+    axs[i].locator_params(nbins=3)                  # 눈금 숫자 수 줄이기
     im = axs[i].imshow(aligned_hduls_data[i][:100, :100], vmax=vmax)
 
-for ax in axs[len(aligned_hduls_data):]:          # 남는 칸은 비움
-    ax.axis('off')
-fig.colorbar(im, ax=axs.tolist(), shrink=0.6, pad=0.02)
+fig.colorbar(im, ax=axs.tolist(), shrink=0.8, pad=0.02)
 
 plt.suptitle('IC1848 images [:100, :100] (aligned)', fontsize=13)
 plt.show()
 
-# %% code Ⅲ-174.
+# %% code Ⅲ-177.
 def centroid(img, x, y, half=5):
     """(x, y) 주변 상자에서 밝기 가중 평균으로 별의 중심을 구함"""
     xi, yi = int(round(x)), int(round(y))
     cut = np.asarray(img[yi-half:yi+half+1, xi-half:xi+half+1], dtype=float)
-    cut = np.clip(cut - np.median(cut), 0, None)       # 상자 안의 배경을 빼고 음수는 0
+    # 상자 안의 배경을 빼고 음수는 0
+    cut = np.clip(cut - np.median(cut), 0, None)
     yy, xx = np.mgrid[-half:half+1, -half:half+1]
     return xi + (xx*cut).sum()/cut.sum(), yi + (yy*cut).sum()/cut.sum()
 
 ny, nx = target.shape
-_, (_, ref_pts) = aa.find_transform(np.asarray(hduls_data[1], dtype=np.float32), target)
+_, (_, ref_pts) = aa.find_transform(np.asarray(hduls_data[1], dtype=np.float32),
+                                    target)
 # 가장자리 별 제외
 ref_pts = [p for p in ref_pts if 10 < p[0] < nx-10 and 10 < p[1] < ny-10]
 ref_c = np.array([centroid(target, x, y) for x, y in ref_pts])
@@ -376,14 +383,14 @@ for i in range(len(hduls_data)):
     after = np.median(np.hypot(*(ali_c - ref_c).T))
     print(f"image({i}): 정렬 전 {before:5.2f} px  ->  정렬 후 {after:5.2f} px")
 
-# %% code Ⅲ-175.
+# %% code Ⅲ-178.
 import os
 from pathlib import Path
 if not (proj_dir).exists():
     os.mkdir(str(proj_dir))
-    print (f"{str(proj_dir)} is created...")
-else : 
-    print (f"{str(proj_dir)} already exists...")
+    print(f"{str(proj_dir)} is created...")
+else: 
+    print(f"{str(proj_dir)} already exists...")
 
 import numpy as np
 
@@ -392,7 +399,7 @@ np_median = np.median(aligned_hduls_data, axis=0)
 print("np_average.shape:", np_average.shape)
 print("np_median.shape:", np_median.shape)
 
-# %% code Ⅲ-176.
+# %% code Ⅲ-179.
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -418,7 +425,7 @@ fig.colorbar(im, cax=cbar_ax)
 plt.suptitle('IC1848 images', fontsize=12)
 plt.show()
 
-# %% code Ⅲ-177.
+# %% code Ⅲ-180.
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -436,19 +443,19 @@ vmax = int(np.median(np_average[:100, :100])*1.1)
 
 ax1.grid()
 ax2.grid()
-#FITS 파일 표시 
+# FITS 파일 표시 
 im1 = ax1.imshow(np_average[:100, :100], vmax=vmax)
 im2 = ax2.imshow(np_median[:100, :100], vmax=vmax)
 
-cbar_ax12 = fig.add_axes([0.92, 0.221, 0.022, 0.56]) # 왼쪽, 아래, 너비, 높이
+cbar_ax12 = fig.add_axes([0.92, 0.221, 0.022, 0.56])  # 왼쪽, 아래, 너비, 높이
 fig.colorbar(im1, cax=cbar_ax12)
 
 plt.suptitle('IC1848 images [:100, :100]', fontsize=12)
-#fig.tight_layout()
+# fig.tight_layout()
 
 plt.show()
 
-# %% code Ⅲ-178.
+# %% code Ⅲ-181.
 import numpy as np
 from astropy.nddata import CCDData
 from astropy.stats import mad_std
@@ -460,16 +467,18 @@ aligned_ccds = [CCDData(data, mask=mask, unit='adu')
                 for data, mask in zip(aligned_hduls_data, footprints)]
 
 combined_light_avg_sigma_False = ccdp.combine(aligned_ccds,
-                            method = 'average')
+                            method='average')
 
-combined_light_avg_sigma_True = ccdp.combine(aligned_ccds, method = 'average',
-                            sigma_clip=True, sigma_clip_low_thresh=5, sigma_clip_high_thresh=5,
+combined_light_avg_sigma_True = ccdp.combine(aligned_ccds, method='average',
+                            sigma_clip=True, sigma_clip_low_thresh=5,
+                                             sigma_clip_high_thresh=5,
                             sigma_clip_func=np.ma.median, sigma_clip_dev_func=mad_std)
 
 combined_light_med_sigma_False = ccdp.combine(aligned_ccds, method='median')
 
-combined_light_med_sigma_True = ccdp.combine(aligned_ccds, method = 'median',
-                            sigma_clip=True, sigma_clip_low_thresh=5, sigma_clip_high_thresh=5,
+combined_light_med_sigma_True = ccdp.combine(aligned_ccds, method='median',
+                            sigma_clip=True, sigma_clip_low_thresh=5,
+                                             sigma_clip_high_thresh=5,
                             sigma_clip_func=np.ma.median, sigma_clip_dev_func=mad_std)
 
 print(type(combined_light_avg_sigma_False))
@@ -477,17 +486,19 @@ print(type(combined_light_avg_sigma_True))
 print(type(combined_light_med_sigma_False))
 print(type(combined_light_med_sigma_True))
 
-# %% code Ⅲ-179.
-print("type(combined_light_avg_sigma_False): {}".format(type(combined_light_avg_sigma_False)))
-print("combined_light_avg_sigma_False.shape: {}".format(combined_light_avg_sigma_False.shape))
+# %% code Ⅲ-182.
+print("type(combined_light_avg_sigma_False): {}"
+      .format(type(combined_light_avg_sigma_False)))
+print("combined_light_avg_sigma_False.shape: {}"
+      .format(combined_light_avg_sigma_False.shape))
 print("combined_light_avg_sigma_False: {}".format(combined_light_avg_sigma_False))
 
-# %% code Ⅲ-180.
+# %% code Ⅲ-183.
 out_path = proj_dir / "IC1848_combined.fit"
 combined_light_avg_sigma_True.write(out_path, overwrite=True)
 print(out_path.name, "저장됨")
 
-# %% code Ⅲ-181.
+# %% code Ⅲ-184.
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -516,7 +527,7 @@ fig.colorbar(im, cax=cbar_ax)
 plt.suptitle('IC1848 images', fontsize=12)
 plt.show()
 
-# %% code Ⅲ-182.
+# %% code Ⅲ-185.
 from astropy.stats import sigma_clipped_stats
 
 box = (slice(1750, 1900), slice(3100, 3250))   # 별·성운이 거의 없는 영역 (y, x)
@@ -534,23 +545,26 @@ results = {
 noise1 = sigma_clipped_stats(aligned_hduls_data[r][box])[2]
 for name, image in results.items():
     _, med, std = sigma_clipped_stats(image[box])
-    print(f"{name:24s} 배경 {med:7.1f} ADU, 잡음 {std:6.1f} ADU, 1장 대비 {noise1/std:4.2f}배 감소")
+    print(f"{name:24s} 배경 {med:7.1f} ADU, 잡음 {std:6.1f} ADU, "
+          f"1장 대비 {noise1/std:4.2f}배 감소")
 print(f"이론값 sqrt(N) = {np.sqrt(N):.2f}")
 
-# %% code Ⅲ-183.
+# %% code Ⅲ-186.
 from astropy.stats import sigma_clip, mad_std
 
-stack = np.ma.masked_array(aligned_hduls_data, mask=footprints)   # 가장자리는 미리 가림
+# 가장자리는 미리 가림
+stack = np.ma.masked_array(aligned_hduls_data, mask=footprints)
 clipped = sigma_clip(stack, sigma=5, axis=0,
                      cenfunc=np.ma.median, stdfunc=mad_std, masked=True)
-clip_mask = clipped.mask & ~np.array(footprints)                 # 클리핑으로 걸러진 화소만
+# 클리핑으로 걸러진 화소만
+clip_mask = clipped.mask & ~np.array(footprints)
 
 n_clip = clip_mask.reshape(N, -1).sum(axis=1)
 for i, n in enumerate(n_clip):
     print(f"image({i}): 걸러진 화소 {n:7d}개 ({n/clip_mask[i].size*100:.2f}%)")
 
 k = int(np.argmax(n_clip))
-fig, ax = plt.subplots(figsize=(5, 4))
+fig, ax = plt.subplots(figsize=(6.4, 5.1))
 ax.imshow(clip_mask[k], cmap='gray_r', interpolation='nearest')
 ax.set_title(f'clipped pixels in image({k})', fontsize=10)
 ax.tick_params(labelsize=8)

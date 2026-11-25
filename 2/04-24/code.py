@@ -1,8 +1,13 @@
 # 지구과학 데이터 사이언스 2 | IV-04. 태풍의 진로와 세기
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅳ-69.
+# %% code Ⅳ-70.
 import zipfile
+import warnings
+
+# 설치된 numpy · pandas 버전 조합에서 날짜 계산 때 나오는
+# numpy 내부 지원 중단 알림(결과와 무관)만 걸러 냄
+warnings.filterwarnings("ignore", message="The 'generic' unit for NumPy timedelta")
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -10,7 +15,8 @@ import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
-URL = "https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/Besttracks/bst_all.zip"
+URL = ("https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/"
+       "Besttracks/bst_all.zip")
 zip_file = Path(proj_dir) / "bst_all.zip"
 txt_file = Path(proj_dir) / "bst_all.txt"
 if not txt_file.exists():
@@ -19,11 +25,12 @@ if not txt_file.exists():
         z.extract("bst_all.txt", proj_dir)
 du.preview_text(txt_file, n=6)
 
-# %% code Ⅳ-70.
+# %% code Ⅳ-71.
 rows = []
 for line in open(txt_file, encoding="ascii", errors="ignore"):
     if line.startswith("66666"):
-        intl = line[6:10].strip()          # 국제 번호(yynn), 열대 폭풍이 되지 못한 것은 0000
+        # 국제 번호(yynn), 열대 폭풍이 되지 못한 것은 0000
+        intl = line[6:10].strip()
         name = line[30:50].strip()
         sid = f"{intl}_{name}" if intl != "0000" else None
         continue
@@ -45,10 +52,11 @@ for line in open(txt_file, encoding="ascii", errors="ignore"):
 bt = pd.DataFrame(rows)
 bt["wind_ms"] = bt["wind_kt"] * 0.514          # kt → m/s
 bt["year"] = bt["time"].dt.year
-print(f"관측 기록 {len(bt):,}줄, 태풍 {bt['sid'].nunique():,}개 ({bt['year'].min()}~{bt['year'].max()})")
+print(f"관측 기록 {len(bt):,}줄, 태풍 {bt['sid'].nunique():,}개 "
+      f"({bt['year'].min()}~{bt['year'].max()})")
 bt.head()
 
-# %% code Ⅳ-71.
+# %% code Ⅳ-72.
 this_year = pd.Timestamp.now().year
 count = bt.groupby("year")["sid"].nunique()
 count = count[count.index < this_year]
@@ -67,37 +75,39 @@ ax.grid(axis="y", alpha=0.3)
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_01"))
 plt.show()
 
-# %% code Ⅳ-72.
+# %% code Ⅳ-73.
 ts = bt[bt["grade"].isin([3, 4, 5, 9])]
 genesis = ts.sort_values("time").groupby("sid").first()
 
-fig = plt.figure(figsize=(7.5, 2.9))
-ax = fig.add_subplot(1, 2, 1,
+fig = plt.figure(figsize=(7.5, 3.4))
+gs = fig.add_gridspec(1, 2, width_ratios=[2.7, 1], wspace=0.3,
+                      left=0.06, right=0.97, bottom=0.14, top=0.9)
+ax = fig.add_subplot(gs[0],
                      projection=ccrs.PlateCarree(central_longitude=150))
 ax.set_extent([100, 190, -5, 45], crs=ccrs.PlateCarree())
 ax.add_feature(cfeature.LAND, facecolor="lightgray")
 ax.coastlines(linewidth=0.5)
-sc = ax.scatter(genesis["lon"], genesis["lat"], c=genesis["time"].dt.month, cmap="twilight", vmin=1, vmax=12,
+sc = ax.scatter(genesis["lon"], genesis["lat"], c=genesis["time"].dt.month,
+                cmap="twilight", vmin=1, vmax=12,
                 s=6, transform=ccrs.PlateCarree())
-plt.colorbar(sc, ax=ax, shrink=0.8, label="발생한 달")
-gl = ax.gridlines(draw_labels=True, linewidth=0.3)
-gl.top_labels = gl.right_labels = False
+plt.colorbar(sc, ax=ax, shrink=0.8, pad=0.03, label="발생한 달",
+             ticks=[1, 3, 5, 7, 9, 11])
+gl = ax.gridlines(draw_labels={"bottom": "x", "left": "y"}, linewidth=0.3)
 ax.set_title("태풍 발생 위치 (1951~)")
 
-ax2 = fig.add_subplot(1, 2, 2)
+ax2 = fig.add_subplot(gs[1])
 ax2.hist(genesis["lat"], bins=np.arange(0, 41, 2), orientation="horizontal",
          color="teal")
 ax2.set_ylabel("발생 위도 (°N)")
 ax2.set_xlabel("태풍 수")
 ax2.set_title("발생 위도 분포")
 ax2.grid(alpha=0.3)
-plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_02"))
 plt.show()
 
 print(f"위도 5° 미만에서 발생한 태풍: {(genesis['lat'] < 5).mean() * 100:.1f}%")
 
-# %% code Ⅳ-73.
+# %% code Ⅳ-74.
 recent = bt[bt["year"] >= 2000]
 gen_month = genesis["time"].dt.month
 
@@ -112,12 +122,14 @@ for ax, month in zip(axes, [7, 8, 9, 10]):
         ax.plot(g["lon"], g["lat"], lw=0.6, alpha=0.5, color="crimson",
                 transform=ccrs.PlateCarree())
     ax.plot(127.0, 37.5, "k*", ms=10, transform=ccrs.PlateCarree())   # 서울
-    ax.set_title(f"{month}월에 발생한 태풍\n({len(set(sids) & set(recent['sid']))}개)", fontsize=10)
+    ax.set_title(f"{month}월에 발생한 태풍\n"
+                 f"({len(set(sids) & set(recent['sid']))}개)",
+                 fontsize=10)
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_03"))
 plt.show()
 
-# %% code Ⅳ-74.
+# %% code Ⅳ-75.
 GRADE = {2: "열대 저압부", 3: "열대 폭풍", 4: "강한 열대 폭풍", 5: "태풍(TY)",
          6: "온대 저기압"}
 h = bt[bt["sid"] == "2211_HINNAMNOR"].copy()
@@ -144,10 +156,11 @@ events = {
 offsets = [(-96, 20), (-96, -4), (8, -14), (8, 0)]
 for (label, i), off in zip(events.items(), offsets):
     r = h.loc[i]
-    ax.annotate(f"{label}\n{r.kst:%m/%d %H시} · {r.pres} hPa", (r.lon, r.lat), xytext=off,
-                textcoords="offset points", fontsize=7, arrowprops=dict(arrowstyle="-",
-                                                                        lw=0.6),
-                bbox=dict(boxstyle="round", fc="w", alpha=0.85), transform=ccrs.PlateCarree())
+    ax.annotate(f"{label}\n{r.kst:%m/%d %H시} · {r.pres} hPa", (r.lon, r.lat),
+                xytext=off, textcoords="offset points", fontsize=7,
+                arrowprops=dict(arrowstyle="-", lw=0.6),
+                bbox=dict(boxstyle="round", fc="w", alpha=0.85),
+                transform=ccrs.PlateCarree())
 gl = ax.gridlines(draw_labels=True, linewidth=0.3)
 gl.top_labels = gl.right_labels = False
 gl.xlabel_style = gl.ylabel_style = {"size": 8}
@@ -155,7 +168,7 @@ ax.set_title("태풍 힌남노(2022)의 진로와 중심 기압", fontsize=10)
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_04"))
 plt.show()
 
-# %% code Ⅳ-75.
+# %% code Ⅳ-76.
 landfall = pd.Timestamp("2022-09-06 04:50")
 
 fig, ax = plt.subplots(2, 1, figsize=(7.5, 4.1), sharex=True)
@@ -176,7 +189,8 @@ plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_05"))
 plt.show()
 
-print(f"가장 낮은 중심 기압: {h['pres'].min()} hPa ({h.loc[h['pres'].idxmin(), 'kst']:%m월 %d일 %H시})")
+print(f"가장 낮은 중심 기압: {h['pres'].min()} hPa "
+      f"({h.loc[h['pres'].idxmin(), 'kst']:%m월 %d일 %H시})")
 print(f"가장 센 최대 풍속: {h['wind_ms'].max():.0f} m/s")
 
 # 급격한 발달: 열대 폭풍이 된 때부터 최저 기압까지
@@ -192,7 +206,7 @@ strong = mid[mid["kst"] > weak["kst"]].loc[lambda d: d["pres"].idxmin()]
 print(f"다시 발달: {weak['kst']:%m월 %d일 %H시} {weak['pres']} hPa → "
       f"{strong['kst']:%m월 %d일 %H시} {strong['pres']} hPa")
 
-# %% code Ⅳ-76.
+# %% code Ⅳ-77.
 sel = bt[(bt["year"] >= 1977) & bt["grade"].isin([3, 4, 5])].copy()
 bins = np.arange(5, 47, 2)
 sel["lat_bin"] = pd.cut(sel["lat"], bins)
@@ -210,21 +224,23 @@ ax.grid(alpha=0.3)
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_06"))
 plt.show()
 
-# %% code Ⅳ-77.
+# %% code Ⅳ-78.
 # 힌남노의 이동 속도: 거제 상륙(6일 04:50 KST) 직전 6시간
 # 9월 5일 12시~18시(UTC) = 5일 21시~6일 3시(KST) 사이 이동 거리 / 시간
-a, b = h.set_index("time").loc["2022-09-05 12:00"], h.set_index("time").loc["2022-09-05 18:00"]
+a, b = (h.set_index("time").loc["2022-09-05 12:00"],
+        h.set_index("time").loc["2022-09-05 18:00"])
 dy = (b["lat"] - a["lat"]) * 111e3
 dx = (b["lon"] - a["lon"]) * 111e3 * np.cos(np.deg2rad((a["lat"] + b["lat"]) / 2))
 move_u, move_v = dx / 6 / 3600, dy / 6 / 3600
-print(f"이동 속도: {np.hypot(move_u, move_v):.1f} m/s, 방향: 북쪽에서 시계 방향 {np.rad2deg(np.arctan2(move_u, move_v)):.0f}°")
+print(f"이동 속도: {np.hypot(move_u, move_v):.1f} m/s, "
+      f"방향: 북쪽에서 시계 방향 {np.rad2deg(np.arctan2(move_u, move_v)):.0f}°")
 
-VMAX, RMAX = 35.0, 50e3                 # 최대 회전 풍속(m/s), 최대 풍속 반경(m) — 모형 값
+VMAX, RMAX = 35.0, 50e3                                    # 최대 풍속(m/s)·반경(m), 모형 값
 x = np.linspace(-300e3, 300e3, 121)
 X, Y = np.meshgrid(x, x)
 R = np.hypot(X, Y) + 1
 vt = np.where(R < RMAX, VMAX * R / RMAX, VMAX * RMAX / R)  # 회전 풍속
-u_rot, v_rot = -vt * Y / R, vt * X / R  # 시계 반대 방향
+u_rot, v_rot = -vt * Y / R, vt * X / R                     # 시계 반대 방향
 U, V = u_rot + move_u, v_rot + move_v
 speed = np.hypot(U, V)
 
@@ -251,30 +267,36 @@ ax.set_title("움직이는 태풍 모형의 바람 (파란 화살표: 이동 방
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_07"))
 plt.show()
 
-# %% code Ⅳ-78.
-cols = ["date", "hour", "temp", "dwpt", "rhum", "prcp", "snow", "wdir",
-        "wspd", "wpgt", "pres", "tsun", "coco"]
-st_file = Path(proj_dir) / "meteostat_47153.csv.gz"
+# %% code Ⅳ-79.
+# 김해시(253) 시간 자료
+st_file = Path(proj_dir) / "OBS_ASOS_TIM_253_20220905-20220906.csv"
+fid = "1z6hqKP-Kagc7P0dzkbp2e39aKABo9G6U"   # 구글 드라이브 사본 ID
 if not st_file.exists():
-    du.download("https://bulk.meteostat.net/v2/hourly/47153.csv.gz", st_file)
-obs = pd.read_csv(st_file, names=cols)
-obs["kst"] = pd.to_datetime(obs["date"]) + pd.to_timedelta(obs["hour"],
-                                                           unit="h") + pd.Timedelta("9h")
-w = obs[(obs["kst"] >= "2022-09-05 09:00") & (obs["kst"] <= "2022-09-06 18:00")].set_index("kst")
+    du.download(f"https://docs.google.com/uc?export=download&id={fid}", st_file)
+obs = pd.read_csv(st_file, encoding="cp949")
+obs["kst"] = pd.to_datetime(obs["일시"])    # 한국 표준시
+w = obs[(obs["kst"] >= "2022-09-05 09:00")
+        & (obs["kst"] <= "2022-09-06 18:00")].set_index("kst")
+rain = w["강수량(mm)"].fillna(0)            # 빈칸 = 그 시간에 비가 오지 않음
 
 fig, ax = plt.subplots(4, 1, figsize=(7.5, 5.4), sharex=True)
-ax[0].plot(w.index, w["pres"], color="purple"); ax[0].set_ylabel("기압 (hPa)")
-ax[1].plot(w.index, w["wspd"] / 3.6, color="darkorange"); ax[1].set_ylabel("풍속 (m/s)")
-ax[2].scatter(w.index, w["wdir"], c="teal", s=12); ax[2].set_ylabel("풍향 (°)")
+ax[0].plot(w.index, w["해면기압(hPa)"], color="purple")
+ax[0].set_ylabel("기압 (hPa)")
+ax[1].plot(w.index, w["풍속(m/s)"], color="darkorange")
+ax[1].set_ylabel("풍속 (m/s)")
+ax[2].scatter(w.index, w["풍향(16방위)"], c="teal", s=12)
+ax[2].set_ylabel("풍향 (°)")
 ax[2].set_yticks([0, 90, 180, 270, 360]); ax[2].set_yticklabels(["북", "동",
                                                                  "남", "서",
                                                                  "북"])
-ax[3].bar(w.index, w["prcp"].fillna(0), width=0.035, color="royalblue"); ax[3].set_ylabel("강수량 (mm)")
-t_min = w["pres"].idxmin()
+ax[3].bar(w.index, rain, width=0.035, color="royalblue")
+ax[3].set_ylabel("강수량 (mm)")
+t_min = w["해면기압(hPa)"].idxmin()
 for a in ax:
     a.axvline(t_min, color="crimson", ls="--")
     a.grid(alpha=0.3)
-ax[0].set_title(f"힌남노가 지날 때 김해의 기록 (빨간 선: 기압 최저 {w['pres'].min():.0f} hPa, {t_min:%d일 %H시})")
+ax[0].set_title(f"힌남노가 지날 때 김해의 기록 (빨간 선: 기압 최저 "
+                f"{w['해면기압(hPa)'].min():.0f} hPa, {t_min:%d일 %H시})")
 fig.autofmt_xdate()
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_08"))

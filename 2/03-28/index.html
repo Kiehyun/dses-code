@@ -11,55 +11,56 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>III-08. 구경 측광</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/03-28/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅲ-184">Ⅲ-184</a> <a href="#code-Ⅲ-185">Ⅲ-185</a> <a href="#code-Ⅲ-186">Ⅲ-186</a> <a href="#code-Ⅲ-187">Ⅲ-187</a> <a href="#code-Ⅲ-188">Ⅲ-188</a> <a href="#code-Ⅲ-189">Ⅲ-189</a> <a href="#code-Ⅲ-190">Ⅲ-190</a> <a href="#code-Ⅲ-191">Ⅲ-191</a> <a href="#code-Ⅲ-192">Ⅲ-192</a> <a href="#code-Ⅲ-193">Ⅲ-193</a> <a href="#code-Ⅲ-194">Ⅲ-194</a> <a href="#code-Ⅲ-195">Ⅲ-195</a> <a href="#code-Ⅲ-196">Ⅲ-196</a> <a href="#code-Ⅲ-197">Ⅲ-197</a> <a href="#code-Ⅲ-198">Ⅲ-198</a> <a href="#code-Ⅲ-199">Ⅲ-199</a> <a href="#code-Ⅲ-200">Ⅲ-200</a> <a href="#code-Ⅲ-201">Ⅲ-201</a> <a href="#code-Ⅲ-202">Ⅲ-202</a> <a href="#code-Ⅲ-203">Ⅲ-203</a> <a href="#code-Ⅲ-204">Ⅲ-204</a> <a href="#code-Ⅲ-205">Ⅲ-205</a> <a href="#code-Ⅲ-206">Ⅲ-206</a> <a href="#code-Ⅲ-207">Ⅲ-207</a> <a href="#code-Ⅲ-208">Ⅲ-208</a> <a href="#code-Ⅲ-209">Ⅲ-209</a> <a href="#code-Ⅲ-210">Ⅲ-210</a> <a href="#code-Ⅲ-211">Ⅲ-211</a> <a href="#code-Ⅲ-212">Ⅲ-212</a> <a href="#code-Ⅲ-213">Ⅲ-213</a> <a href="#code-Ⅲ-214">Ⅲ-214</a> <a href="#code-Ⅲ-215">Ⅲ-215</a> <a href="#code-Ⅲ-216">Ⅲ-216</a></p>
-<h2 id="code-Ⅲ-184">code Ⅲ-184. <button class="copy">복사</button></h2><pre><code>fname = (&quot;TrES-4b_LIGHT_R_2024-06-13-15-09-52_&quot;
+<p class="jump"><a href="#code-Ⅲ-187">Ⅲ-187</a> <a href="#code-Ⅲ-188">Ⅲ-188</a> <a href="#code-Ⅲ-189">Ⅲ-189</a> <a href="#code-Ⅲ-190">Ⅲ-190</a> <a href="#code-Ⅲ-191">Ⅲ-191</a> <a href="#code-Ⅲ-192">Ⅲ-192</a> <a href="#code-Ⅲ-193">Ⅲ-193</a> <a href="#code-Ⅲ-194">Ⅲ-194</a> <a href="#code-Ⅲ-195">Ⅲ-195</a> <a href="#code-Ⅲ-196">Ⅲ-196</a> <a href="#code-Ⅲ-197">Ⅲ-197</a> <a href="#code-Ⅲ-198">Ⅲ-198</a> <a href="#code-Ⅲ-199">Ⅲ-199</a> <a href="#code-Ⅲ-200">Ⅲ-200</a> <a href="#code-Ⅲ-201">Ⅲ-201</a> <a href="#code-Ⅲ-202">Ⅲ-202</a> <a href="#code-Ⅲ-203">Ⅲ-203</a> <a href="#code-Ⅲ-204">Ⅲ-204</a> <a href="#code-Ⅲ-205">Ⅲ-205</a> <a href="#code-Ⅲ-206">Ⅲ-206</a> <a href="#code-Ⅲ-207">Ⅲ-207</a> <a href="#code-Ⅲ-208">Ⅲ-208</a> <a href="#code-Ⅲ-209">Ⅲ-209</a> <a href="#code-Ⅲ-210">Ⅲ-210</a> <a href="#code-Ⅲ-211">Ⅲ-211</a> <a href="#code-Ⅲ-212">Ⅲ-212</a> <a href="#code-Ⅲ-213">Ⅲ-213</a> <a href="#code-Ⅲ-214">Ⅲ-214</a> <a href="#code-Ⅲ-215">Ⅲ-215</a> <a href="#code-Ⅲ-216">Ⅲ-216</a> <a href="#code-Ⅲ-217">Ⅲ-217</a> <a href="#code-Ⅲ-218">Ⅲ-218</a> <a href="#code-Ⅲ-219">Ⅲ-219</a> <a href="#code-Ⅲ-220">Ⅲ-220</a></p>
+<h2 id="code-Ⅲ-187">code Ⅲ-187. <button class="copy">복사</button></h2><pre><code>fname = (&quot;TrES-4b_LIGHT_R_2024-06-13-15-09-52_&quot;
          &quot;120sec_GSON300_STF-8300M_-10c_1bin.fit&quot;)
 fid = &quot;1_ha7akgPnktWVQ8_s-r0BGqmqk-c1F_q&quot;
 
 du.download(f&quot;https://docs.google.com/uc?export=download&amp;id={fid}&quot;,
             proj_dir / fname)</code></pre>
-<h2 id="code-Ⅲ-185">code Ⅲ-185. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;fit*&quot;)</code></pre>
-<h2 id="code-Ⅲ-186">code Ⅲ-186. <button class="copy">복사</button></h2><pre><code>from astropy.io import fits
+<h2 id="code-Ⅲ-188">code Ⅲ-188. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;fit*&quot;)</code></pre>
+<h2 id="code-Ⅲ-189">code Ⅲ-189. <button class="copy">복사</button></h2><pre><code>from astropy.io import fits
 
 hdul = fits.open(str(fpaths[0]))
 for k in [&quot;NAXIS1&quot;, &quot;NAXIS2&quot;, &quot;DATE-OBS&quot;, &quot;EXPTIME&quot;, &quot;OBJECT&quot;, &quot;FILTER&quot;]:
     if k in hdul[0].header:
         print(f&quot;{k:9s} = {hdul[0].header[k]}&quot;)
 print(&quot;data :&quot;, hdul[0].data.dtype, hdul[0].data.shape)</code></pre>
-<h2 id="code-Ⅲ-187">code Ⅲ-187. <button class="copy">복사</button></h2><pre><code># 위치 보정 여부 확인 — Ⅲ-06 「FITS 파일 천체 위치 보정」에서 만든 du.checkPSolve(dses_utils)
+<h2 id="code-Ⅲ-190">code Ⅲ-190. <button class="copy">복사</button></h2><pre><code># 위치 보정 여부 확인 — Ⅲ-06 「FITS 파일 천체 위치 보정」에서 만든
+# du.checkPSolve(dses_utils)
 SOLVE, ASTAP, LOCAL = du.checkPSolve(str(fpaths[0]))
 print(&quot;SOLVE :&quot;, SOLVE)</code></pre>
-<h2 id="code-Ⅲ-188">code Ⅲ-188. <button class="copy">복사</button></h2><pre><code>from astropy.coordinates import SkyCoord
+<h2 id="code-Ⅲ-191">code Ⅲ-191. <button class="copy">복사</button></h2><pre><code>from astropy.coordinates import SkyCoord
 from astropy import units as u
 
 # 대략적인 추정값으로만 쓰이므로 정확하지 않아도 됨
-#PIX2ARCSEC = 1.24*u.arcsec
+# PIX2ARCSEC = 1.24*u.arcsec
 if &#x27;PIXSCALE&#x27; in hdul[0].header:
     PIX2ARCSEC = hdul[0].header[&#x27;PIXSCALE&#x27;]
-else :
+else:
     # 화소 크기(um, 비닝 반영)와 초점 거리(mm)로 계산
     PIX2ARCSEC = 206.265 * hdul[0].header[&#x27;XPIXSZ&#x27;] / hdul[0].header[&#x27;FOCALLEN&#x27;]
 
-if hdul[0].header[&quot;CCDNAME&quot;] == &quot;STF-8300M&quot; :
+if hdul[0].header[&quot;CCDNAME&quot;] == &quot;STF-8300M&quot;:
     gain = 0.37
     rdnoise = 9.3
 
-if hdul[0].header[&quot;CCDNAME&quot;] == &quot;STX-16803&quot; :
+if hdul[0].header[&quot;CCDNAME&quot;] == &quot;STX-16803&quot;:
     gain = 1.27
     rdnoise = 9.0
 
 print(&quot;rdnoise, gain, PIX2ARCSEC :&quot;, rdnoise, gain, PIX2ARCSEC)</code></pre>
-<h2 id="code-Ⅲ-189">code Ⅲ-189. <button class="copy">복사</button></h2><pre><code>from astropy.time import Time
+<h2 id="code-Ⅲ-192">code Ⅲ-192. <button class="copy">복사</button></h2><pre><code>from astropy.time import Time
 from astropy.wcs import WCS
 from astropy.nddata import Cutout2D
 
 # 관측 시각을 정하려고 관측 시작 시각과 노출 시간 확인
 t_start = Time(hdul[0].header[&#x27;DATE-OBS&#x27;], format=&#x27;isot&#x27;)
 t_expos = hdul[0].header[&#x27;EXPTIME&#x27;] * u.s
-t_middle = t_start + t_expos / 2 # 시작 시각 + 노출 시간의 절반
+t_middle = t_start + t_expos / 2  # 시작 시각 + 노출 시간의 절반
 
 print(f&quot;t_start: {t_start}, t_expos: {t_expos}, t_middle: {t_middle}&quot;)</code></pre>
-<h2 id="code-Ⅲ-190">code Ⅲ-190. <button class="copy">복사</button></h2><pre><code>#######################################################
+<h2 id="code-Ⅲ-193">code Ⅲ-193. <button class="copy">복사</button></h2><pre><code>#######################################################
 # FWHM 초기 추정값(화소)
 FWHM_INIT = 6
 
@@ -76,12 +77,18 @@ thresh = 5. * std
 print(f&quot;avg : {avg:.03f}, med: {med:.03f}, std: {std:.03f}, thresh: {thresh:.03f}&quot;)
 
 # 측광 변수
-R_AP = 1.5 * FWHM_INIT  # 구경 반지름
-R_IN = 4 * FWHM_INIT    # 고리(annulus) 안쪽 반지름
-R_OUT = 6 * FWHM_INIT   # 고리(annulus) 바깥쪽 반지름
+R_AP = 1.5 * FWHM_INIT                             # 구경 반지름
+R_IN = 4 * FWHM_INIT                               # 고리(annulus) 안쪽 반지름
+R_OUT = 6 * FWHM_INIT                              # 고리(annulus) 바깥쪽 반지름
 
 print(&quot;FWHM, thresh :&quot;, FWHM, thresh)</code></pre>
-<h2 id="code-Ⅲ-191">code Ⅲ-191. <button class="copy">복사</button></h2><pre><code>from photutils.detection import DAOStarFinder
+<h2 id="code-Ⅲ-194">code Ⅲ-194. <button class="copy">복사</button></h2><pre><code>import photutils
+# photutils 3.0은 결과 표를 옛 열 이름도 받아 주는 DeprecatedColumnQTable로 돌려줘
+# 출력에 &#x27;Deprecated&#x27;가 찍힙니다.
+# 이 책의 코드는 새 열 이름만 쓰므로 보통 QTable로 받습니다.
+photutils.future_column_names = True
+
+from photutils.detection import DAOStarFinder
 
 fpath = fpaths[0]
 print(&quot;fpath&quot;, (fpath))
@@ -91,48 +98,67 @@ hdul = fits.open(str(fpath))
 FWHM = FWHM_INIT
 
 DAOfind = DAOStarFinder(
-                        fwhm = FWHM,
-                        threshold = thresh,
+                        fwhm=FWHM,
+                        threshold=thresh,
  # sharpness_range = (0.2, 1.0),   # 기본값
  # roundness_range = (-1.0, 1.0),  # 기본값
  # sigma_radius = 1.5,             # 기본값
  # ratio = 1.0,                    # 1.0: 원형 가우스
-                        exclude_border = True         # 가장자리에 가까운 천체 제외
+                        exclude_border=True         # 가장자리에 가까운 천체 제외
                         )
 
 DAOfound = DAOfind(hdul[0].data)
-print(&quot;len(DAOfound) :&quot;,len(DAOfound))</code></pre>
-<h2 id="code-Ⅲ-192">code Ⅲ-192. <button class="copy">복사</button></h2><pre><code>print(&quot;type(DAOfound) :&quot;, type(DAOfound))
+print(&quot;len(DAOfound) :&quot;, len(DAOfound))</code></pre>
+<h2 id="code-Ⅲ-195">code Ⅲ-195. <button class="copy">복사</button></h2><pre><code>print(&quot;type(DAOfound) :&quot;, type(DAOfound))
 print(DAOfound.colnames)
 DAOfound</code></pre>
-<h2 id="code-Ⅲ-193">code Ⅲ-193. <button class="copy">복사</button></h2><pre><code>DAOfound.write(f&quot;{proj_dir}/{fpath.stem}_DAOStarfinder_fwhm_{FWHM}_{thresh}.csv&quot;,
-                            overwrite = True, format=&#x27;ascii.fast_csv&#x27;)</code></pre>
-<h2 id="code-Ⅲ-194">code Ⅲ-194. <button class="copy">복사</button></h2><pre><code>df = DAOfound.to_pandas()
+<h2 id="code-Ⅲ-196">code Ⅲ-196. <button class="copy">복사</button></h2><pre><code>DAOfound.write(f&quot;{proj_dir}/{fpath.stem}_DAOStarfinder_fwhm_{FWHM}_{thresh}.csv&quot;,
+                            overwrite=True, format=&#x27;ascii.fast_csv&#x27;)</code></pre>
+<h2 id="code-Ⅲ-197">code Ⅲ-197. <button class="copy">복사</button></h2><pre><code>df = DAOfound.to_pandas()
 print(type(df))
 df</code></pre>
-<h2 id="code-Ⅲ-195">code Ⅲ-195. <button class="copy">복사</button></h2><pre><code># 영상 표시 함수 znorm · zimshow · norm_imshow 는 Ⅲ-04 「FITS
+<h2 id="code-Ⅲ-198">code Ⅲ-198. <button class="copy">복사</button></h2><pre><code>import numpy as np
+
+# 모양 지표와 가장 밝은 화소값 요약
+cols = [&quot;sharpness&quot;, &quot;roundness1&quot;, &quot;peak&quot;]
+print(df[cols].describe().loc[[&quot;mean&quot;, &quot;min&quot;, &quot;50%&quot;, &quot;max&quot;]].round(2))
+
+# 별마다 가장 가까운 이웃 별까지의 거리(화소)
+xy = df[[&quot;x_centroid&quot;, &quot;y_centroid&quot;]].to_numpy()
+dist = np.hypot(xy[:, None, 0] - xy[None, :, 0],
+                xy[:, None, 1] - xy[None, :, 1])
+np.fill_diagonal(dist, np.inf)                  # 자기 자신은 뺌
+nearest = dist.min(axis=1)
+print()
+print(f&quot;가장 가까운 이웃까지 거리 중앙값: {np.median(nearest):.0f}화소&quot;)
+print(f&quot;고리 바깥 반지름({R_OUT}화소) 안에 이웃이 있는 별: &quot;
+      f&quot;{(nearest &lt; R_OUT).sum()}개&quot;)
+print(f&quot;peak가 배경 중앙값의 1.5배({1.5 * med:.0f})를 넘는 별: &quot;
+      f&quot;{(df[&#x27;peak&#x27;] &gt; 1.5 * med).sum()}개&quot;)</code></pre>
+<h2 id="code-Ⅲ-199">code Ⅲ-199. <button class="copy">복사</button></h2><pre><code># 영상 표시 함수 znorm · zimshow · norm_imshow 는 Ⅲ-04 「FITS
 # 파일 다루기」에서 설명했고 dses_utils 에 들어 있음</code></pre>
-<h2 id="code-Ⅲ-196">code Ⅲ-196. <button class="copy">복사</button></h2><pre><code>import numpy as np
-# 중심 열 이름: photutils 3.0부터 x_centroid, 그 전 판은 xcentroid
-xc, yc = (&quot;x_centroid&quot;, &quot;y_centroid&quot;) if &quot;x_centroid&quot; in DAOfound.colnames else (&quot;xcentroid&quot;, &quot;ycentroid&quot;)
+<h2 id="code-Ⅲ-200">code Ⅲ-200. <button class="copy">복사</button></h2><pre><code>import numpy as np
+# 중심 열 이름: photutils 3.0부터 x_centroid, 그 전 버전은 xcentroid
+xc, yc = ((&quot;x_centroid&quot;, &quot;y_centroid&quot;) if &quot;x_centroid&quot; in DAOfound.colnames
+          else (&quot;xcentroid&quot;, &quot;ycentroid&quot;))
 pos = np.transpose((DAOfound[xc], DAOfound[yc]))
 
 print(&quot;type(pos) :&quot;, type(pos))
 print(&quot;pos.shape :&quot;, pos.shape)
 print(&quot;pos :&quot;, pos)</code></pre>
-<h2 id="code-Ⅲ-197">code Ⅲ-197. <button class="copy">복사</button></h2><pre><code>from astropy.wcs import WCS
+<h2 id="code-Ⅲ-201">code Ⅲ-201. <button class="copy">복사</button></h2><pre><code>from astropy.wcs import WCS
 
 wcs = WCS(hdul[0].header)
 print(&quot;wcs :&quot;, wcs)
 
 wcs.pixel_n_dim</code></pre>
-<h2 id="code-Ⅲ-198">code Ⅲ-198. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import CircularAperture as CAp
+<h2 id="code-Ⅲ-202">code Ⅲ-202. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import CircularAperture as CAp
 from photutils.aperture import CircularAnnulus as CAn
 apert = CAp(pos, r=R_AP)
-#구경(aperture)
+# 구경(aperture)
 annul = CAn(positions=pos, r_in=R_IN, r_out=R_OUT)
-#고리(annulus)</code></pre>
-<h2 id="code-Ⅲ-199">code Ⅲ-199. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+# 고리(annulus)</code></pre>
+<h2 id="code-Ⅲ-203">code Ⅲ-203. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 
 fig, axs = plt.subplots(1, 1, figsize=(7.5, 5),
                         subplot_kw={&#x27;projection&#x27;: wcs},
@@ -157,10 +183,10 @@ axs.coords[&#x27;dec&#x27;].set_minor_frequency(2)
 axs.tick_params(labelsize=8)
 
 annul.plot(ax=axs, color=&quot;r&quot;)
-for i in range(0, len(pos), 50):   # 별이 많아 번호는 50번마다 붙임
+for i in range(0, len(pos), 50):                 # 별이 많아 번호는 50번마다 붙임
     axs.text(pos[i][0], pos[i][1], f&quot;Star #{i}&quot;, fontsize=7, color=&#x27;w&#x27;)
 
-cbar = plt.colorbar(im, ax = axs, fraction=0.035, pad=0.04, )
+cbar = plt.colorbar(im, ax=axs, fraction=0.035, pad=0.04, )
 cbar.ax.tick_params(labelsize=8)
 
 plt.suptitle(f&quot;fname: {fpath.name}\n Result of DAOStarFinder&quot;, fontsize=10,)
@@ -181,8 +207,8 @@ plt.tight_layout()
 plt.savefig(proj_dir / f&quot;{fpath.stem}_starfinder.png&quot;)
 
 plt.show()
-#plt.close()</code></pre>
-<h2 id="code-Ⅲ-200">code Ⅲ-200. <button class="copy">복사</button></h2><pre><code>idx = 7
+# plt.close()</code></pre>
+<h2 id="code-Ⅲ-204">code Ⅲ-204. <button class="copy">복사</button></h2><pre><code>idx = 7
 mask_apert = (apert.to_mask(method=&#x27;center&#x27;))[idx]
 star_apply  = mask_apert.multiply(hdul[0].data)
 starimg = mask_apert.cutout(hdul[0].data)
@@ -195,7 +221,7 @@ im0 = du.zimshow(axs[0], starimg,)
 im1 = du.zimshow(axs[1], starimg)
 im1 = du.zimshow(axs[1], star_apply, alpha=0.5)
 
-ap = CAp(positions = (int(starimg.shape[0]/2),int(starimg.shape[1]/2)),
+ap = CAp(positions=(int(starimg.shape[0]/2), int(starimg.shape[1]/2)),
                 r=R_AP)
 ap.plot(ax=axs[0], color=&#x27;r&#x27;, lw=1, alpha=0.5)
 ap.plot(ax=axs[1], color=&#x27;r&#x27;, lw=1, alpha=0.5)
@@ -208,12 +234,12 @@ plt.colorbar(im1, ax=axs[1], fraction=0.0455, pad=0.04, )
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-201">code Ⅲ-201. <button class="copy">복사</button></h2><pre><code>print(&quot;starimg :&quot;, starimg)
+<h2 id="code-Ⅲ-205">code Ⅲ-205. <button class="copy">복사</button></h2><pre><code>print(&quot;starimg :&quot;, starimg)
 print(&quot;star_apply :&quot;, star_apply)</code></pre>
-<h2 id="code-Ⅲ-202">code Ⅲ-202. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅲ-206">code Ⅲ-206. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 from astropy.nddata import Cutout2D
 
-def plot_cutouts(apert, data, indices, cols, figsize=(6.4, 6.6)):
+def plot_cutouts(apert, data, indices, cols, figsize=(7.5, 2.9)):
     &quot;&quot;&quot;
     지정된 인덱스에 해당하는 마스크를 적용한 cutout 이미지를 여러 개 그리는 함수
 
@@ -222,15 +248,15 @@ def plot_cutouts(apert, data, indices, cols, figsize=(6.4, 6.6)):
         data: 원본 이미지 데이터 (Astropy ImageHDU 또는 ndarray)
         indices: 그릴 cutout의 인덱스 리스트
         cols: 열 수
-        figsize: 그래프 크기 (default: (6.4, 6.6))
+        figsize: 그래프 크기 (default: (7.5, 2.9))
     &quot;&quot;&quot;
 
-    ncols = min(len(indices), cols)    # 최대 cols열
-    nrows = -(-len(indices) // ncols)  # 필요한 행 수(올림)
+    ncols = min(len(indices), cols)                                     # 최대 cols열
+    nrows = -(-len(indices) // ncols)                                   # 필요한 행 수(올림)
 
     fig, axs = plt.subplots(nrows, ncols, figsize=figsize, squeeze=False)
-    axs = axs.flatten()            # 1차원 배열로 변환
-    for ax in axs[len(indices):]:  # 남는 칸은 지움
+    axs = axs.flatten()                                                 # 1차원 배열로 변환
+    for ax in axs[len(indices):]:                                       # 남는 칸은 지움
         ax.axis(&#x27;off&#x27;)
 
     for i, idx in enumerate(indices):
@@ -238,33 +264,32 @@ def plot_cutouts(apert, data, indices, cols, figsize=(6.4, 6.6)):
         star_apply  = mask_apert.multiply(data)
         starimg = mask_apert.cutout(data)
 
-        ap = CAp(positions = (int(starimg.shape[0]/2),int(starimg.shape[1]/2)),
+        ap = CAp(positions=(int(starimg.shape[0]/2), int(starimg.shape[1]/2)),
                 r=R_AP)
 
         im0 = du.zimshow(axs[i], starimg, )
         im1 = du.zimshow(axs[i], star_apply, alpha=0.5)
 
-        ap.plot(ax = axs[i], color=&#x27;r&#x27;, lw=1, alpha=0.5)
+        ap.plot(ax=axs[i], color=&#x27;r&#x27;, lw=1, alpha=0.5)
 
-        axs[i].set_title(f&quot;Cutout star #{idx}&quot;, fontsize=9)
-        axs[i].set_xlabel(&#x27;X&#x27;)
-        axs[i].set_ylabel(&#x27;Y&#x27;)
+        axs[i].set_title(f&quot;Star #{idx}&quot;, fontsize=10)
+        axs[i].tick_params(labelsize=9)
 
     # 여백 조절
     plt.tight_layout()
     plt.show()
 
 # 사용 예시
-plot_cutouts(apert, hdul[0].data, range(0, 16), 4,  figsize=(6.4, 6.6))</code></pre>
-<h2 id="code-Ⅲ-203">code Ⅲ-203. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import aperture_photometry as apphot
+plot_cutouts(apert, hdul[0].data, range(0, 16), 8, figsize=(7.5, 2.9))  # 2행 8열</code></pre>
+<h2 id="code-Ⅲ-207">code Ⅲ-207. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import aperture_photometry as apphot
 apphot_result = apphot(hdul[0].data, apert, method=&#x27;exact&#x27;)
 print(type(apphot_result))
 apphot_result
 df_apphot = apphot_result.to_pandas()
 df_apphot</code></pre>
-<h2 id="code-Ⅲ-204">code Ⅲ-204. <button class="copy">복사</button></h2><pre><code>ap_area   = apert.area
+<h2 id="code-Ⅲ-208">code Ⅲ-208. <button class="copy">복사</button></h2><pre><code>ap_area   = apert.area
 ap_area</code></pre>
-<h2 id="code-Ⅲ-205">code Ⅲ-205. <button class="copy">복사</button></h2><pre><code>idx = 7
+<h2 id="code-Ⅲ-209">code Ⅲ-209. <button class="copy">복사</button></h2><pre><code>idx = 7
 mask_annul = (annul.to_mask(method=&#x27;center&#x27;))[idx]
 sky_apply  = mask_annul.multiply(hdul[0].data)
 skyimg = mask_annul.cutout(hdul[0].data)
@@ -276,17 +301,17 @@ im0 = du.zimshow(axs[0], skyimg,)
 
 im1 = du.zimshow(axs[1], skyimg, )
 im1 = du.zimshow(axs[1], sky_apply, alpha=0.5)
-ap = CAp(positions = (int(skyimg.shape[0]/2),int(skyimg.shape[1]/2)), r=R_AP)
-an = CAn(positions = (int(skyimg.shape[0]/2),int(skyimg.shape[1]/2)),
+ap = CAp(positions=(int(skyimg.shape[0]/2), int(skyimg.shape[1]/2)), r=R_AP)
+an = CAn(positions=(int(skyimg.shape[0]/2), int(skyimg.shape[1]/2)),
         r_in=R_IN, r_out=R_OUT)
 
 im0 = du.zimshow(axs[0], skyimg, )
 im1 = du.zimshow(axs[1], sky_apply, alpha=0.5)
 
-ap.plot(ax = axs[0], color=&#x27;r&#x27;, lw=1, alpha=0.5)
-an.plot(ax = axs[0], color=&#x27;y&#x27;, lw=1, alpha=0.7)
-ap.plot(ax = axs[1], color=&#x27;r&#x27;, lw=1, alpha=0.5)
-an.plot(ax = axs[1], color=&#x27;y&#x27;, lw=1, alpha=0.7)
+ap.plot(ax=axs[0], color=&#x27;r&#x27;, lw=1, alpha=0.5)
+an.plot(ax=axs[0], color=&#x27;y&#x27;, lw=1, alpha=0.7)
+ap.plot(ax=axs[1], color=&#x27;r&#x27;, lw=1, alpha=0.5)
+an.plot(ax=axs[1], color=&#x27;y&#x27;, lw=1, alpha=0.7)
 
 axs[0].set_title(&#x27;Sky area&#x27;,)
 axs[1].set_title(&#x27;Mask Applied&#x27;,)
@@ -296,12 +321,12 @@ plt.colorbar(im1, ax=axs[1], fraction=0.0455, pad=0.04, )
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-206">code Ⅲ-206. <button class="copy">복사</button></h2><pre><code>print(&quot;skyimg :&quot;, skyimg)
+<h2 id="code-Ⅲ-210">code Ⅲ-210. <button class="copy">복사</button></h2><pre><code>print(&quot;skyimg :&quot;, skyimg)
 print(&quot;sky_apply :&quot;, sky_apply)</code></pre>
-<h2 id="code-Ⅲ-207">code Ⅲ-207. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅲ-211">code Ⅲ-211. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 from astropy.nddata import Cutout2D
 
-def plot_cutouts(apert, data, indices, cols, figsize=(6.4, 6.6)):
+def plot_cutouts(apert, data, indices, cols, figsize=(7.5, 2.9)):
     &quot;&quot;&quot;
     지정된 인덱스에 해당하는 마스크를 적용한 cutout 이미지를 여러 개 그리는 함수
 
@@ -310,15 +335,15 @@ def plot_cutouts(apert, data, indices, cols, figsize=(6.4, 6.6)):
         data: 원본 이미지 데이터 (Astropy ImageHDU 또는 ndarray)
         indices: 그릴 cutout의 인덱스 리스트
         cols: 열 수
-        figsize: 그래프 크기 (default: (6.4, 6.6))
+        figsize: 그래프 크기 (default: (7.5, 2.9))
     &quot;&quot;&quot;
 
-    ncols = min(len(indices), cols)    # 최대 cols열
-    nrows = -(-len(indices) // ncols)  # 필요한 행 수(올림)
+    ncols = min(len(indices), cols)                                     # 최대 cols열
+    nrows = -(-len(indices) // ncols)                                   # 필요한 행 수(올림)
 
     fig, axs = plt.subplots(nrows, ncols, figsize=figsize, squeeze=False)
-    axs = axs.flatten()            # 1차원 배열로 변환
-    for ax in axs[len(indices):]:  # 남는 칸은 지움
+    axs = axs.flatten()                                                 # 1차원 배열로 변환
+    for ax in axs[len(indices):]:                                       # 남는 칸은 지움
         ax.axis(&#x27;off&#x27;)
 
     for i, idx in enumerate(indices):
@@ -329,27 +354,26 @@ def plot_cutouts(apert, data, indices, cols, figsize=(6.4, 6.6)):
         im0 = du.zimshow(axs[i], skyimg, )
         im1 = du.zimshow(axs[i], sky_apply, alpha=0.5)
 
-        ap = CAp(positions = (int(skyimg.shape[0]/2),int(skyimg.shape[1]/2)),
+        ap = CAp(positions=(int(skyimg.shape[0]/2), int(skyimg.shape[1]/2)),
                 r=R_AP)
-        an = CAn(positions = (int(skyimg.shape[0]/2),int(skyimg.shape[1]/2)),
+        an = CAn(positions=(int(skyimg.shape[0]/2), int(skyimg.shape[1]/2)),
                 r_in=R_IN, r_out=R_OUT)
 
-        ap.plot(ax = axs[i], color=&#x27;r&#x27;, lw=1, alpha=0.5)
-        an.plot(ax = axs[i], color=&#x27;y&#x27;, lw=1, alpha=0.7)
+        ap.plot(ax=axs[i], color=&#x27;r&#x27;, lw=1, alpha=0.5)
+        an.plot(ax=axs[i], color=&#x27;y&#x27;, lw=1, alpha=0.7)
 
-        axs[i].set_title(f&quot;Cutout star #{idx}&quot;, fontsize=9)
-        axs[i].set_xlabel(&#x27;X&#x27;)
-        axs[i].set_ylabel(&#x27;Y&#x27;)
+        axs[i].set_title(f&quot;Star #{idx}&quot;, fontsize=10)
+        axs[i].tick_params(labelsize=9)
 
     # 여백 조절
     plt.tight_layout()
     plt.show()
 
 # 사용 예시 (mask_annul, hdul[0].data, 그리고 그릴 인덱스를 지정)
-plot_cutouts(annul, hdul[0].data, range(0, 16), 4,  figsize=(6.4, 6.6))</code></pre>
-<h2 id="code-Ⅲ-208">code Ⅲ-208. <button class="copy">복사</button></h2><pre><code>import numpy as np
+plot_cutouts(annul, hdul[0].data, range(0, 16), 8, figsize=(7.5, 2.9))  # 2행 8열</code></pre>
+<h2 id="code-Ⅲ-212">code Ⅲ-212. <button class="copy">복사</button></h2><pre><code>import numpy as np
 from astropy.stats import sigma_clip</code></pre>
-<h2 id="code-Ⅲ-209">code Ⅲ-209. <button class="copy">복사</button></h2><pre><code>def sky_fit(all_sky, method=&#x27;mode&#x27;, sky_nsigma=3, sky_iter=5, \
+<h2 id="code-Ⅲ-213">code Ⅲ-213. <button class="copy">복사</button></h2><pre><code>def sky_fit(all_sky, method=&#x27;mode&#x27;, sky_nsigma=3, sky_iter=5, \
             mode_option=&#x27;sex&#x27;, med_factor=2.5, mean_factor=1.5):
     &#x27;&#x27;&#x27;
     고리 안 화소값에서 하늘 배경값을 어림합니다.
@@ -390,9 +414,9 @@ from astropy.stats import sigma_clip</code></pre>
 
     elif method == &#x27;mode&#x27;:
         sky_clip   = sigma_clip(sky, sigma=sky_nsigma,
-                                maxiters=sky_iter, #iters=sky_iter,
+                                maxiters=sky_iter,  # iters=sky_iter,
                                 )
-        sky_clipped= sky[np.invert(sky_clip.mask)]
+        sky_clipped = sky[np.invert(sky_clip.mask)]
         nsky       = np.count_nonzero(sky_clipped)
         mean       = np.mean(sky_clipped)
         med        = np.median(sky_clipped)
@@ -402,7 +426,7 @@ from astropy.stats import sigma_clip</code></pre>
         if nrej &lt; 0:
             raise ValueError(&#x27;nrej &lt; 0: check the code&#x27;)
 
-        if nrej &gt; nsky: # 버린 값 &gt; 남은 값
+        if nrej &gt; nsky:                             # 버린 값 &gt; 남은 값
             raise Warning(&#x27;More than half of the pixels rejected.&#x27;)
 
         if mode_option == &#x27;IRAF&#x27;:
@@ -423,7 +447,7 @@ from astropy.stats import sigma_clip</code></pre>
             raise ValueError(&#x27;mode_option not understood&#x27;)
 
         return sky, std, nsky, nrej</code></pre>
-<h2 id="code-Ⅲ-210">code Ⅲ-210. <button class="copy">복사</button></h2><pre><code>idx = 1
+<h2 id="code-Ⅲ-214">code Ⅲ-214. <button class="copy">복사</button></h2><pre><code>idx = 1
 mask_annul = (annul.to_mask(method=&#x27;center&#x27;))[idx]
 annul_weighted = mask_annul.multiply(hdul[0].data)
 sky_non0   = np.nonzero(annul_weighted)
@@ -433,7 +457,7 @@ msky, sky_std, nsky, nrej = sky_fit(sky_pixel, method=&#x27;mode&#x27;,
                                         mode_option=&#x27;sex&#x27;)
 
 print(&quot;msky, sky_std, nsky, nrej :&quot;, msky, sky_std, nsky, nrej)</code></pre>
-<h2 id="code-Ⅲ-211">code Ⅲ-211. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅲ-215">code Ⅲ-215. <button class="copy">복사</button></h2><pre><code>import numpy as np
 
 # 플럭스로 기기 등급과 그 오차를 계산해 돌려줌
 def mag_inst(flux, ferr):
@@ -445,11 +469,12 @@ def mag_inst(flux, ferr):
         m_inst = -2.5 * np.log10(flux)
         merr = 2.5 / np.log(10) * ferr / flux
     return m_inst, merr</code></pre>
-<h2 id="code-Ⅲ-212">code Ⅲ-212. <button class="copy">복사</button></h2><pre><code>print(2.5 / np.log(10) * 0.01)  # 플럭스 오차 1% 에 해당하는 등급 오차</code></pre>
-<h2 id="code-Ⅲ-213">code Ⅲ-213. <button class="copy">복사</button></h2><pre><code># 모든 별의 고리 마스크를 한 번에 만들어 둠
+<h2 id="code-Ⅲ-216">code Ⅲ-216. <button class="copy">복사</button></h2><pre><code>print(2.5 / np.log(10) * 0.01)  # 플럭스 오차 1% 에 해당하는 등급 오차</code></pre>
+<h2 id="code-Ⅲ-217">code Ⅲ-217. <button class="copy">복사</button></h2><pre><code># 모든 별의 고리 마스크를 한 번에 만들어 둠
 mask_annul = annul.to_mask(method=&#x27;center&#x27;)
 
-cols = [&#x27;msky&#x27;, &#x27;sky_std&#x27;, &#x27;nsky&#x27;, &#x27;nrej&#x27;, &#x27;flux_star&#x27;, &#x27;flux_err&#x27;, &#x27;mag_inst&#x27;, &#x27;merr_inst&#x27;]
+cols = [&#x27;msky&#x27;, &#x27;sky_std&#x27;, &#x27;nsky&#x27;, &#x27;nrej&#x27;, &#x27;flux_star&#x27;, &#x27;flux_err&#x27;, &#x27;mag_inst&#x27;,
+        &#x27;merr_inst&#x27;]
 for col in cols:
     df_apphot[col] = np.nan
 
@@ -462,12 +487,14 @@ for i in range(len(apphot_result)):
     flux_star = apphot_result[&#x27;aperture_sum&#x27;][i] - msky * ap_area  # 전체 - 하늘 배경
 
     # 플럭스 오차(ADU): 분산을 모두 ADU^2 단위로 맞춤
-    flux_err  = np.sqrt(apphot_result[&#x27;aperture_sum&#x27;][i] / gain    # 포아송 잡음(별 + 하늘)
+    # 포아송 잡음(별 + 하늘)
+    flux_err  = np.sqrt(apphot_result[&#x27;aperture_sum&#x27;][i] / gain
                         + ap_area * (rdnoise / gain)**2            # 읽기 잡음
-                        + (ap_area * sky_std)**2 / nsky )          # 하늘값 어림 오차
+                        + (ap_area * sky_std)**2 / nsky)           # 하늘값 어림 오차
 
     m_inst, merr = mag_inst(flux_star, flux_err)
-    df_apphot.loc[i, cols] = [msky, sky_std, nsky, nrej, flux_star, flux_err, m_inst, merr]
+    df_apphot.loc[i, cols] = [msky, sky_std, nsky, nrej, flux_star, flux_err, m_inst,
+                              merr]
 
 fig, ax = plt.subplots(figsize=(8, 4.2))
 ax.errorbar(df_apphot.index, df_apphot[&#x27;mag_inst&#x27;], yerr=df_apphot[&#x27;merr_inst&#x27;],
@@ -477,12 +504,12 @@ plt.xlabel(&#x27;Star ID&#x27;)
 plt.ylabel(&#x27;Instrumental mag&#x27;)
 plt.grid(ls=&#x27;:&#x27;)
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-214">code Ⅲ-214. <button class="copy">복사</button></h2><pre><code>fcsv = proj_dir / f&quot;{fpath.stem}_m_inst.csv&quot;
+<h2 id="code-Ⅲ-218">code Ⅲ-218. <button class="copy">복사</button></h2><pre><code>fcsv = proj_dir / f&quot;{fpath.stem}_m_inst.csv&quot;
 df_apphot.to_csv(fcsv)
 print(fcsv)
 
 df_apphot</code></pre>
-<h2 id="code-Ⅲ-215">code Ⅲ-215. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import aperture_photometry
+<h2 id="code-Ⅲ-219">code Ⅲ-219. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import aperture_photometry
 
 def apphot_annulus(data, aperture, annulus, gain=1.0, rdnoise=0.0, method=&quot;exact&quot;):
     &quot;&quot;&quot;구경 측광 + 고리의 하늘값 빼기 + ADU 단위 오차를 판다스 표로 돌려줌.&quot;&quot;&quot;
@@ -500,19 +527,22 @@ def apphot_annulus(data, aperture, annulus, gain=1.0, rdnoise=0.0, method=&quot;
     # 4. 하늘을 뺀 별빛과 그 오차(하늘값 어림 오차를 더함)
     phot[&quot;aparea&quot;] = aperture.area
     phot[&quot;source_sum&quot;] = phot[&quot;aperture_sum&quot;] - aperture.area * phot[&quot;msky&quot;]
-    phot[&quot;source_sum_err&quot;] = np.sqrt(phot[&quot;aperture_sum_err&quot;]**2
-                                     + (aperture.area * phot[&quot;ssky&quot;])**2 / phot[&quot;nsky&quot;])
+    phot[&quot;source_sum_err&quot;] = np.sqrt(
+        phot[&quot;aperture_sum_err&quot;]**2
+        + (aperture.area * phot[&quot;ssky&quot;])**2 / phot[&quot;nsky&quot;])
     # 5. 기기 등급과 오차, 신호 대 잡음비(du.mag_inst 는 배열도 받음)
-    phot[&quot;mag&quot;], phot[&quot;merr&quot;] = du.mag_inst(phot[&quot;source_sum&quot;], phot[&quot;source_sum_err&quot;])
+    phot[&quot;mag&quot;], phot[&quot;merr&quot;] = du.mag_inst(phot[&quot;source_sum&quot;],
+                                            phot[&quot;source_sum_err&quot;])
     phot[&quot;snr&quot;] = (phot[&quot;source_sum&quot;] / phot[&quot;source_sum_err&quot;]).clip(lower=0)
     return phot
 
 phot_all = apphot_annulus(hdul[0].data, apert, annul, gain=gain, rdnoise=rdnoise)
 d_mag = np.abs(phot_all[&quot;mag&quot;] - df_apphot[&quot;mag_inst&quot;])
 d_err = np.abs(phot_all[&quot;merr&quot;] - df_apphot[&quot;merr_inst&quot;])
-print(f&quot;별 {len(phot_all)}개: 반복문과의 차이 — 등급 최대 {np.nanmax(d_mag):.1e}, 등급 오차 최대 {np.nanmax(d_err):.1e}&quot;)
+print(f&quot;별 {len(phot_all)}개: 반복문과의 차이 — 등급 최대 {np.nanmax(d_mag):.1e}, &quot;
+      f&quot;등급 오차 최대 {np.nanmax(d_err):.1e}&quot;)
 phot_all[[&quot;id&quot;, &quot;msky&quot;, &quot;source_sum&quot;, &quot;source_sum_err&quot;, &quot;mag&quot;, &quot;merr&quot;, &quot;snr&quot;]].head()</code></pre>
-<h2 id="code-Ⅲ-216">code Ⅲ-216. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import aperture_photometry as apphot
+<h2 id="code-Ⅲ-220">code Ⅲ-220. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import aperture_photometry as apphot
 
 # 가장자리에서 떨어지고 주변이 깨끗한, 밝기가 중간쯤인 별 3개
 ny, nx = hdul[0].data.shape

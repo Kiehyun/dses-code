@@ -11,7 +11,7 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>II-01. 물리량 계산하기</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/02-01/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅱ-1">Ⅱ-1</a> <a href="#code-Ⅱ-2">Ⅱ-2</a> <a href="#code-Ⅱ-3">Ⅱ-3</a> <a href="#code-Ⅱ-4">Ⅱ-4</a> <a href="#code-Ⅱ-5">Ⅱ-5</a> <a href="#code-Ⅱ-6">Ⅱ-6</a> <a href="#code-Ⅱ-7">Ⅱ-7</a> <a href="#code-Ⅱ-8">Ⅱ-8</a> <a href="#code-Ⅱ-9">Ⅱ-9</a> <a href="#code-Ⅱ-10">Ⅱ-10</a> <a href="#code-Ⅱ-11">Ⅱ-11</a> <a href="#code-Ⅱ-12">Ⅱ-12</a></p>
+<p class="jump"><a href="#code-Ⅱ-1">Ⅱ-1</a> <a href="#code-Ⅱ-2">Ⅱ-2</a> <a href="#code-Ⅱ-3">Ⅱ-3</a> <a href="#code-Ⅱ-4">Ⅱ-4</a> <a href="#code-Ⅱ-5">Ⅱ-5</a> <a href="#code-Ⅱ-6">Ⅱ-6</a> <a href="#code-Ⅱ-7">Ⅱ-7</a> <a href="#code-Ⅱ-8">Ⅱ-8</a> <a href="#code-Ⅱ-9">Ⅱ-9</a> <a href="#code-Ⅱ-10">Ⅱ-10</a> <a href="#code-Ⅱ-11">Ⅱ-11</a> <a href="#code-Ⅱ-12">Ⅱ-12</a> <a href="#code-Ⅱ-13">Ⅱ-13</a> <a href="#code-Ⅱ-14">Ⅱ-14</a> <a href="#code-Ⅱ-15">Ⅱ-15</a></p>
 <h2 id="code-Ⅱ-1">code Ⅱ-1. <button class="copy">복사</button></h2><pre><code>from pint import UnitRegistry
 u = UnitRegistry()
 print(&quot;type(u):&quot;, type(u))
@@ -57,7 +57,8 @@ try:
 except Exception as e:
     print(&quot;오류 (단위 불일치):&quot;, e)</code></pre>
 <h2 id="code-Ⅱ-5">code Ⅱ-5. <button class="copy">복사</button></h2><pre><code>import scipy.constants as const
-constR1 = const.physical_constants[&quot;molar gas constant&quot;]  # 기체 상수(값, 단위, 불확도)
+# 기체 상수(값, 단위, 불확도)
+constR1 = const.physical_constants[&quot;molar gas constant&quot;]
 print(&quot;type(constR1):&quot;, type(constR1))
 print(&quot;constR1:&quot;, constR1)
 
@@ -71,16 +72,19 @@ print(f&quot;천문단위(AU): {const.au} m&quot;)</code></pre>
 <h2 id="code-Ⅱ-6">code Ⅱ-6. <button class="copy">복사</button></h2><pre><code>import astropy.units as u
 distance = 8 * u.m
 print(&quot;type(distance):{}&quot;.format(type(distance)))
-print(&quot;distance:{}&quot;.format(distance ))
+print(&quot;distance:{}&quot;.format(distance))
 
 time = 4 * u.s
 average_velocity = distance / time
 print(&quot;type(average_velocity):{}&quot;.format(type(average_velocity)))
 print(&quot;average_velocity:{}&quot;.format(average_velocity))</code></pre>
 <h2 id="code-Ⅱ-7">code Ⅱ-7. <button class="copy">복사</button></h2><pre><code>print(f&#x27;distance.value:0.1f: {distance.value:.1f}, distance.unit: {distance.unit}&#x27;)
-print(f&#x27;distance.value:0.8f:{distance.value:0.8f}, distance.unit:fits: {distance.unit:fits}&#x27;)
-print(f&#x27;distance.value:0.8f:{distance.value:0.8f}, distance.unit:cds: {distance.unit:cds}&#x27;)
-print(f&#x27;distance.value:0.2f:{distance.value:0.2f}, distance.unit:latex: {distance.unit:latex}&#x27;)</code></pre>
+print(f&#x27;distance.value:0.8f:{distance.value:0.8f}, &#x27;
+      f&#x27;distance.unit:fits: {distance.unit:fits}&#x27;)
+print(f&#x27;distance.value:0.8f:{distance.value:0.8f}, &#x27;
+      f&#x27;distance.unit:cds: {distance.unit:cds}&#x27;)
+print(f&#x27;distance.value:0.2f:{distance.value:0.2f}, &#x27;
+      f&#x27;distance.unit:latex: {distance.unit:latex}&#x27;)</code></pre>
 <h2 id="code-Ⅱ-8">code Ⅱ-8. <button class="copy">복사</button></h2><pre><code>h = 6.626e-34 * u.J * u.s                  # 플랑크 상수
 c = 3.0e+8  * u.m / u.s                    # 광속
 k = 1.38e-23 * u.J / u.K                   # 볼츠만 상수
@@ -95,8 +99,8 @@ print(&quot;G (중력 상수): {}&quot;.format(G))
 
 # 자유낙하 시간
 height = 100 * u.m
-g = 9.8 * u.m / u.s**2             # 중력가속도
-fall_time = (2 * height / g)**0.5  # t = √(2h/g)
+g = 9.8 * u.m / u.s**2                     # 중력가속도
+fall_time = (2 * height / g)**0.5          # t = √(2h/g)
 
 print(f&#x27;낙하시간: {fall_time}&#x27;)
 print(f&#x27;낙하시간 (분): {fall_time.to(u.minute)}&#x27;)
@@ -167,6 +171,40 @@ p = 1000 * u.hectopascal
 T = 300 * u.kelvin
 rho = p / (Rd * T)
 print(f&quot;밀도(ρ) = {rho.to(&#x27;kg/m^3&#x27;)}&quot;)</code></pre>
+<h2 id="code-Ⅱ-13">code Ⅱ-13. <button class="copy">복사</button></h2><pre><code>import metpy.calc as mpcalc
+from metpy.units import units as u
+
+theta = mpcalc.potential_temperature(850 * u.hPa, 280 * u.kelvin)
+print(f&quot;온위(θ): {theta:.2f}&quot;)
+
+td = mpcalc.dewpoint_from_relative_humidity(25 * u.degC, 60 * u.percent)
+print(f&quot;이슬점: {td:.2f}&quot;)
+
+# 기압과 기온의 자리를 바꿔 넣으면 계산하기 전에 오류로 알려 준다
+try:
+    mpcalc.potential_temperature(280 * u.kelvin, 850 * u.hPa)
+except Exception as e:
+    print(&quot;오류:&quot;, type(e).__name__)</code></pre>
+<h2 id="code-Ⅱ-14">code Ⅱ-14. <button class="copy">복사</button></h2><pre><code>import pint
+
+ureg = pint.UnitRegistry()
+impulse = 1 * ureg.pound_force * ureg.second  # 1 lbf·s
+print(impulse.to(ureg.newton * ureg.second))</code></pre>
+<h2 id="code-Ⅱ-15">code Ⅱ-15. <button class="copy">복사</button></h2><pre><code>import metpy.calc as mpcalc
+from metpy.units import units as u
+
+# 북서풍 20 kt를 동서(u) · 남북(v) 성분(m/s)으로 나누기
+speed = 20 * u.knot
+direction = 315 * u.degree                            # 바람이 불어오는 방향(북서)
+wu, wv = mpcalc.wind_components(speed, direction)
+print(f&quot;풍속: {speed.to(&#x27;m/s&#x27;):.2f}&quot;)
+print(f&quot;u 성분: {wu.to(&#x27;m/s&#x27;):.2f}, v 성분: {wv.to(&#x27;m/s&#x27;):.2f}&quot;)
+
+# 기압 1000 hPa, 이슬점 16.68°C인 공기의 혼합비
+e = mpcalc.saturation_vapor_pressure(16.68 * u.degC)  # 실제 수증기압
+w = mpcalc.mixing_ratio(e, 1000 * u.hPa)
+print(f&quot;수증기압: {e.to(&#x27;hPa&#x27;):.2f}&quot;)
+print(f&quot;혼합비: {w.to(&#x27;g/kg&#x27;):.2f}&quot;)</code></pre>
 <script>
 document.querySelectorAll('button.copy').forEach(function (b) {
   b.addEventListener('click', function () {

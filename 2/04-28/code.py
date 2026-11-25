@@ -1,7 +1,7 @@
 # 지구과학 데이터 사이언스 2 | IV-08. 우리 바다의 수온
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅳ-128.
+# %% code Ⅳ-130.
 # 필요한 라이브러리 불러오기
 import io
 from zipfile import ZipFile
@@ -15,14 +15,14 @@ import matplotlib.pyplot as plt
 # 해역마다 쓸 색 정해 두기
 COLOR = {"동해": "#2b6cb0", "남해": "#38a169", "서해": "#e2553d"}
 
-# %% code Ⅳ-129.
+# %% code Ⅳ-131.
 # 데이터를 저장할 폴더를 만들고 압축 파일 내려받기
 proj_dir = du.make_project_dir(du.current_notebook_name())
 
 url = "https://www.nifs.go.kr/risa/cmmn/pastRisaInfoDown/total_2025.zip"
 zip_path = os.path.join(proj_dir, "total_2025.zip")
 
-if not os.path.exists(zip_path):                     # 이미 받아 두었으면 다시 받지 않음
+if not os.path.exists(zip_path):  # 이미 받아 두었으면 다시 받지 않음
     print("내려받는 중입니다 …")
     urllib.request.urlretrieve(url, zip_path)
 
@@ -33,8 +33,9 @@ with ZipFile(zip_path) as z:
     print("안에 들어 있는 파일:", z.namelist())
     z.extractall(proj_dir)
 
-# %% code Ⅳ-130.
-SEA = {"es_2025": "동해", "ss_2025": "남해", "ys_2025": "서해"}   # 파일 이름 : 해역 이름
+# %% code Ⅳ-132.
+# 파일 이름 : 해역 이름
+SEA = {"es_2025": "동해", "ss_2025": "남해", "ys_2025": "서해"}
 USE = ["관측소", "관측일시", "표층수온(℃)", "표층수심(m)", "저층수온(℃)",
        "저층수심(m)"]
 
@@ -62,7 +63,7 @@ print(f"데이터 크기 : {df.shape[0]:,} 행 × {df.shape[1]} 열")
 print(f"기간      : {df['관측일시'].min()} ~ {df['관측일시'].max()}")
 df.head()
 
-# %% code Ⅳ-131.
+# %% code Ⅳ-133.
 print("해역별 관측 지점 수")
 print(df.groupby("해역")["지점"].nunique().to_string())
 
@@ -75,7 +76,7 @@ print((df[["표층수온", "저층수온"]].isna().mean() * 100).round(1).to_str
 print("\n관측 수심의 중앙값 (m)")
 print(df.groupby("해역")[["표층수심", "저층수심"]].median().to_string())
 
-# %% code Ⅳ-132.
+# %% code Ⅳ-134.
 # 하루 단위로 묶어 해역별 평균 수온 구하기
 daily = (df.set_index("관측일시")
            .groupby("해역")["표층수온"]
@@ -98,7 +99,7 @@ ax.grid(True, linestyle=":", alpha=0.5)
 plt.tight_layout()
 plt.show()
 
-# %% code Ⅳ-133.
+# %% code Ⅳ-135.
 df["월"] = df["관측일시"].dt.month
 
 # 행은 월, 열은 해역인 표 만들기
@@ -119,9 +120,10 @@ axes[0].legend()
 axes[0].grid(True, linestyle=":", alpha=0.5)
 
 axes[1].bar(yearly_range.index, yearly_range.values,
-            color=[COLOR[s] for s in yearly_range.index], alpha=0.85, edgecolor="black")
+            color=[COLOR[s] for s in yearly_range.index], alpha=0.85,
+            edgecolor="black")
 for i, v in enumerate(yearly_range.values):
-    axes[1].text(i, v + 0.3, f"{v:.1f} °C", ha="center", fontsize=10,
+    axes[1].text(i, v + 0.3, f"{v:.1f}°C", ha="center", fontsize=10,
                  fontweight="bold")
 axes[1].set_title("해역별 수온 연교차", fontsize=12, fontweight="bold")
 axes[1].set_ylabel("연교차 (°C)")
@@ -133,7 +135,7 @@ plt.show()
 
 print(monthly.round(1).to_string())
 
-# %% code Ⅳ-134.
+# %% code Ⅳ-136.
 # 표층과 저층이 모두 기록된 데이터만 고르기
 both = df.dropna(subset=["표층수온", "저층수온"]).copy()
 both["수온차"] = both["표층수온"] - both["저층수온"]
@@ -173,7 +175,7 @@ plt.show()
 print("월별 표층 − 저층 수온차 (°C)")
 print(samcheok["수온차"].groupby(samcheok.index.month).mean().round(1).to_string())
 
-# %% code Ⅳ-135.
+# %% code Ⅳ-137.
 df["날짜"] = df["관측일시"].dt.normalize()
 
 # 정시·30분 관측만 사용 (불규칙 시각은 표본이 한두 개뿐이라 제외)
@@ -214,10 +216,11 @@ for label, months in SEASONS.items():
     print(f"{label} (시각 칸 최소 표본 {n_min:,}개)")
     for sea in ["동해", "남해", "서해"]:
         c = curve[sea]
-        print(f"  {sea} : 변화 폭 {c.max() - c.min():.2f} °C, "
-              f"가장 높은 시각 {c.idxmax():4.1f}시, 가장 낮은 시각 {c.idxmin():4.1f}시")
+        print(f"  {sea} : 변화 폭 {c.max() - c.min():.2f}°C, "
+              f"가장 높은 시각 {c.idxmax():4.1f}시, "
+              f"가장 낮은 시각 {c.idxmin():4.1f}시")
 
-# %% code Ⅳ-136.
+# %% code Ⅳ-138.
 import matplotlib.dates as mdates
 
 THRESHOLD = 28.0     # 고수온 주의보 기준 (°C)
@@ -235,7 +238,7 @@ for sea in ["동해", "남해", "서해"]:
     one = hot_by_day[hot_by_day["해역"] == sea]
     axes[0].plot(one["날짜"], one["지점수"], marker="o", markersize=3,
                  color=COLOR[sea], linewidth=1.4, label=sea)
-axes[0].set_title(f"하루 최고 수온이 {THRESHOLD:.0f} °C 이상인 지점 수",
+axes[0].set_title(f"하루 최고 수온이 {THRESHOLD:.0f}°C 이상인 지점 수",
                   fontsize=12, fontweight="bold")
 axes[0].set_xlabel("날짜 (월/일)")
 axes[0].xaxis.set_major_locator(mdates.MonthLocator())
@@ -247,8 +250,9 @@ axes[0].grid(True, linestyle=":", alpha=0.5)
 top10 = hot_by_station.head(10)[::-1]
 labels = [f"{name} ({sea})" for sea, name in top10.index]
 axes[1].barh(labels, top10.values,
-             color=[COLOR[sea] for sea, name in top10.index], alpha=0.85, edgecolor="black")
-axes[1].set_title(f"{THRESHOLD:.0f} °C 이상을 기록한 날이 많은 지점",
+             color=[COLOR[sea] for sea, name in top10.index], alpha=0.85,
+             edgecolor="black")
+axes[1].set_title(f"{THRESHOLD:.0f}°C 이상을 기록한 날이 많은 지점",
                   fontsize=12, fontweight="bold")
 axes[1].set_xlabel("일수")
 axes[1].grid(axis="x", linestyle=":", alpha=0.5)
@@ -256,7 +260,7 @@ axes[1].grid(axis="x", linestyle=":", alpha=0.5)
 plt.tight_layout()
 plt.show()
 
-print(f"{THRESHOLD:.0f} °C 이상을 기록한 (지점, 날짜)의 수 : {len(hot):,}")
+print(f"{THRESHOLD:.0f}°C 이상을 기록한 (지점, 날짜)의 수 : {len(hot):,}")
 print(hot["해역"].value_counts().to_string())
 print("\n연중 가장 높았던 수온")
 top3 = df.nlargest(3, "표층수온")[["해역", "지점", "관측일시", "표층수온"]]

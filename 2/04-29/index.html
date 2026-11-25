@@ -11,8 +11,8 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>IV-09. 수괴와 T-S도</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/04-29/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅳ-137">Ⅳ-137</a> <a href="#code-Ⅳ-138">Ⅳ-138</a> <a href="#code-Ⅳ-139">Ⅳ-139</a> <a href="#code-Ⅳ-140">Ⅳ-140</a> <a href="#code-Ⅳ-141">Ⅳ-141</a> <a href="#code-Ⅳ-142">Ⅳ-142</a> <a href="#code-Ⅳ-143">Ⅳ-143</a> <a href="#code-Ⅳ-144">Ⅳ-144</a></p>
-<h2 id="code-Ⅳ-137">code Ⅳ-137. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
+<p class="jump"><a href="#code-Ⅳ-139">Ⅳ-139</a> <a href="#code-Ⅳ-140">Ⅳ-140</a> <a href="#code-Ⅳ-141">Ⅳ-141</a> <a href="#code-Ⅳ-142">Ⅳ-142</a> <a href="#code-Ⅳ-143">Ⅳ-143</a> <a href="#code-Ⅳ-144">Ⅳ-144</a> <a href="#code-Ⅳ-145">Ⅳ-145</a> <a href="#code-Ⅳ-146">Ⅳ-146</a> <a href="#code-Ⅳ-147">Ⅳ-147</a></p>
+<h2 id="code-Ⅳ-139">code Ⅳ-139. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
 import numpy as np
 import xarray as xr
 import matplotlib.pyplot as plt
@@ -49,7 +49,7 @@ def get_section(lon):
 
 atl = get_section(-25.5)   # 대서양 25.5°W
 print(atl)</code></pre>
-<h2 id="code-Ⅳ-138">code Ⅳ-138. <button class="copy">복사</button></h2><pre><code>panels = [
+<h2 id="code-Ⅳ-140">code Ⅳ-140. <button class="copy">복사</button></h2><pre><code>panels = [
     (&quot;t&quot;, &quot;수온 (°C)&quot;, &quot;RdYlBu_r&quot;, np.arange(-2, 29, 1), [0, 2, 4, 10]),
     (&quot;s&quot;, &quot;실용염분&quot;, &quot;viridis&quot;, np.arange(33.8, 37.01, 0.1),
      [34.3, 34.7, 34.9, 35.5]),
@@ -74,19 +74,19 @@ axes[-1].set_xlabel(&quot;위도 (°N, 남위는 음수)&quot;)
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f&quot;{proj_dir.name}_01&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-139">code Ⅳ-139. <button class="copy">복사</button></h2><pre><code>def add_density(sec, lon):
+<h2 id="code-Ⅳ-141">code Ⅳ-141. <button class="copy">복사</button></h2><pre><code>def add_density(sec, lon):
     depth2d, lat2d = np.meshgrid(sec.depth.values, sec.lat.values,
                                  indexing=&quot;ij&quot;)
-    p = gsw.p_from_z(-depth2d, lat2d)           # 깊이(m) → 압력(dbar)
-    SA = gsw.SA_from_SP(sec[&quot;s&quot;].values, p, lon, lat2d)  # 절대 염분 (g/kg)
-    CT = gsw.CT_from_t(SA, sec[&quot;t&quot;].values, p)  # 보존 수온 (°C)
-    sec[&quot;sigma0&quot;] = ((&quot;depth&quot;, &quot;lat&quot;), gsw.sigma0(SA, CT))  # 포텐셜 밀도 - 1000
+    p = gsw.p_from_z(-depth2d, lat2d)                          # 깊이(m) → 압력(dbar)
+    SA = gsw.SA_from_SP(sec[&quot;s&quot;].values, p, lon, lat2d)        # 절대 염분 (g/kg)
+    CT = gsw.CT_from_t(SA, sec[&quot;t&quot;].values, p)                 # 보존 수온 (°C)
+    sec[&quot;sigma0&quot;] = ((&quot;depth&quot;, &quot;lat&quot;), gsw.sigma0(SA, CT))     # 포텐셜 밀도 - 1000
     sec[&quot;theta&quot;] = ((&quot;depth&quot;, &quot;lat&quot;), gsw.pt_from_CT(SA, CT))  # 포텐셜 수온
     return sec
 
 atl = add_density(atl, -25.5)
 print(f&quot;σθ 범위: {float(atl.sigma0.min()):.2f} ~ {float(atl.sigma0.max()):.2f}&quot;)</code></pre>
-<h2 id="code-Ⅳ-140">code Ⅳ-140. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(7.5, 3.4))
+<h2 id="code-Ⅳ-142">code Ⅳ-142. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(7.5, 3.4))
 cf = ax.contourf(atl.lat, atl.depth, atl[&quot;s&quot;],
                  levels=np.arange(33.8, 37.01, 0.1), cmap=&quot;viridis&quot;,
                  extend=&quot;both&quot;)
@@ -103,7 +103,15 @@ fig.colorbar(cf, ax=ax, pad=0.01, label=&quot;실용염분&quot;)
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f&quot;{proj_dir.name}_02&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-141">code Ⅳ-141. <button class="copy">복사</button></h2><pre><code>S = atl[&quot;s&quot;].values.ravel()
+<h2 id="code-Ⅳ-143">code Ⅳ-143. <button class="copy">복사</button></h2><pre><code>depths = [0, 200, 500, 800, 1000, 1500, 2000, 3000, 4000, 4500]
+prof = atl.sel(lat=-30.5, depth=depths)          # 남위 30.5°의 깊이별 값
+
+print(&quot;depth(m)  theta(°C)  salinity  sigma0  O2(µmol/kg)&quot;)
+for d in depths:
+    q = prof.sel(depth=d)
+    print(f&quot;{d:8d} {float(q.theta):10.2f} {float(q.s):9.3f} &quot;
+          f&quot;{float(q.sigma0):7.2f} {float(q.o):10.0f}&quot;)</code></pre>
+<h2 id="code-Ⅳ-144">code Ⅳ-144. <button class="copy">복사</button></h2><pre><code>S = atl[&quot;s&quot;].values.ravel()
 TH = atl[&quot;theta&quot;].values.ravel()
 D = np.broadcast_to(atl.depth.values[:, None], atl[&quot;s&quot;].shape).ravel()
 ok = np.isfinite(S) &amp; np.isfinite(TH)
@@ -111,11 +119,11 @@ ok = np.isfinite(S) &amp; np.isfinite(TH)
 # 등밀도선(포텐셜 밀도) 격자
 s_grid, t_grid = np.meshgrid(np.linspace(33.6, 37.2, 200),
                              np.linspace(-2.5, 28, 200))
-sig_grid = gsw.sigma0(s_grid, t_grid)   # 표층 근사(SA≈SP, CT≈θ)로 그린 등밀도선
+sig_grid = gsw.sigma0(s_grid, t_grid)                     # 근사(SA≈SP, CT≈θ) 등밀도선
 
-fig, ax = plt.subplots(figsize=(8.6, 4.6))
+fig, ax = plt.subplots(figsize=(7.6, 4.4))
 cs = ax.contour(s_grid, t_grid, sig_grid, levels=np.arange(23, 28.6, 0.5),
-                colors=&quot;gray&quot;, linewidths=0.6)
+                colors=&quot;gray&quot;, linewidths=0.6, zorder=3)  # 점 위에
 ax.clabel(cs, fmt=&quot;%.1f&quot;, fontsize=8)
 sc = ax.scatter(S[ok], TH[ok], c=D[ok], s=4, cmap=&quot;viridis_r&quot;, vmin=0,
                 vmax=5000)
@@ -125,7 +133,8 @@ fig.colorbar(sc, ax=ax, label=&quot;깊이 (m)&quot;)
 LAT = np.broadcast_to(atl.lat.values[None, :], atl[&quot;s&quot;].shape).ravel()
 masks = {
     &quot;남극 저층수\n(AABW)&quot;: ((TH &lt; 1.0) &amp; (D &gt;= 3000), (0.55, -1.2)),
-    &quot;북대서양 심층수\n(NADW)&quot;: ((TH &gt;= 1.5) &amp; (TH &lt;= 4.0) &amp; (S &gt;= 34.88) &amp; (D &gt;= 1200),
+    &quot;북대서양 심층수\n(NADW)&quot;: ((TH &gt;= 1.5) &amp; (TH &lt;= 4.0)
+                                &amp; (S &gt;= 34.88) &amp; (D &gt;= 1200),
                                 (0.55, -0.3)),
     &quot;남극 중층수\n(AAIW)&quot;: ((S &lt;= 34.45) &amp; (D &gt;= 400) &amp; (D &lt;= 1500),
                             (-0.25, 3.5)),
@@ -144,14 +153,14 @@ ax.set_ylabel(&quot;포텐셜 수온 θ (°C)&quot;)
 ax.set_title(&quot;대서양 25.5°W 단면의 T-S도 (회색 선: σθ)&quot;)
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f&quot;{proj_dir.name}_03&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-142">code Ⅳ-142. <button class="copy">복사</button></h2><pre><code>from matplotlib.colors import ListedColormap
+<h2 id="code-Ⅳ-145">code Ⅳ-145. <button class="copy">복사</button></h2><pre><code>from matplotlib.colors import ListedColormap
 
 th, s = atl[&quot;theta&quot;].values, atl[&quot;s&quot;].values
 depth2d = np.broadcast_to(atl.depth.values[:, None], th.shape)
 wm = np.full(th.shape, np.nan)
-wm[(th &lt; 1.0) &amp; (depth2d &gt;= 3000)] = 1  # AABW
+wm[(th &lt; 1.0) &amp; (depth2d &gt;= 3000)] = 1                                # AABW
 wm[(th &gt;= 1.5) &amp; (th &lt;= 4.0) &amp; (s &gt;= 34.88) &amp; (depth2d &gt;= 1200)] = 2  # NADW
-wm[(s &lt;= 34.45) &amp; (depth2d &gt;= 400) &amp; (depth2d &lt;= 1500)] = 3  # AAIW
+wm[(s &lt;= 34.45) &amp; (depth2d &gt;= 400) &amp; (depth2d &lt;= 1500)] = 3           # AAIW
 
 cmap = ListedColormap([&quot;#3b4cc0&quot;, &quot;#e7a33e&quot;, &quot;#5bb15b&quot;])
 fig, ax = plt.subplots(figsize=(7.5, 3.4))
@@ -172,7 +181,7 @@ ax.set_title(&quot;대서양 25.5°W — 수온 · 염분 기준으로 나눈 �
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f&quot;{proj_dir.name}_04&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-143">code Ⅳ-143. <button class="copy">복사</button></h2><pre><code>pac = get_section(-165.5)   # 태평양 165.5°W
+<h2 id="code-Ⅳ-146">code Ⅳ-146. <button class="copy">복사</button></h2><pre><code>pac = get_section(-165.5)   # 태평양 165.5°W
 
 layer = slice(2500, 4000)
 o_atl = atl[&quot;o&quot;].sel(depth=layer).mean(&quot;depth&quot;)
@@ -192,7 +201,7 @@ plt.show()
 
 print(f&quot;대서양 평균: {float(o_atl.mean()):.0f} µmol/kg, &quot;
       f&quot;태평양 평균: {float(o_pac.mean()):.0f} µmol/kg&quot;)</code></pre>
-<h2 id="code-Ⅳ-144">code Ⅳ-144. <button class="copy">복사</button></h2><pre><code>import cartopy.crs as ccrs
+<h2 id="code-Ⅳ-147">code Ⅳ-147. <button class="copy">복사</button></h2><pre><code>import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
 sfc_file = Path(proj_dir) / &quot;woa23_surface_ts.nc&quot;
@@ -210,12 +219,13 @@ lon2d, lat2d = np.meshgrid(sfc.lon, sfc.lat)
 SA0 = gsw.SA_from_SP(sfc[&quot;s&quot;].values, 0, lon2d, lat2d)
 sig0 = gsw.sigma0(SA0, gsw.CT_from_t(SA0, sfc[&quot;t&quot;].values, 0))
 
-sig0c, lonc = add_cyclic_point(sig0, coord=sfc.lon.values)   # 날짜 변경선의 이음매 없애기
+# 날짜 변경선의 이음매 없애기
+sig0c, lonc = add_cyclic_point(sig0, coord=sfc.lon.values)
 
 fig = plt.figure(figsize=(7.5, 3.7))
 ax = plt.axes(projection=ccrs.Robinson(central_longitude=-30))
-cf = ax.contourf(lonc, sfc.lat, sig0c, levels=np.arange(22, 28.21, 0.2), cmap=&quot;cividis&quot;,
-                 extend=&quot;both&quot;, transform=ccrs.PlateCarree())
+cf = ax.contourf(lonc, sfc.lat, sig0c, levels=np.arange(22, 28.21, 0.2),
+                 cmap=&quot;cividis&quot;, extend=&quot;both&quot;, transform=ccrs.PlateCarree())
 cs = ax.contour(lonc, sfc.lat, sig0c, levels=[27.6], colors=&quot;red&quot;,
                 linewidths=1.2, transform=ccrs.PlateCarree())
 ax.add_feature(cfeature.LAND, facecolor=&quot;lightgray&quot;, zorder=2)

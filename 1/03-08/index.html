@@ -11,28 +11,34 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>III-08. 색등급도 그리기</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/03-08/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅲ-105">Ⅲ-105</a> <a href="#code-Ⅲ-106">Ⅲ-106</a> <a href="#code-Ⅲ-107">Ⅲ-107</a> <a href="#code-Ⅲ-108">Ⅲ-108</a> <a href="#code-Ⅲ-109">Ⅲ-109</a> <a href="#code-Ⅲ-110">Ⅲ-110</a> <a href="#code-Ⅲ-111">Ⅲ-111</a> <a href="#code-Ⅲ-112">Ⅲ-112</a> <a href="#code-Ⅲ-113">Ⅲ-113</a> <a href="#code-Ⅲ-114">Ⅲ-114</a> <a href="#code-Ⅲ-115">Ⅲ-115</a> <a href="#code-Ⅲ-116">Ⅲ-116</a> <a href="#code-Ⅲ-117">Ⅲ-117</a> <a href="#code-Ⅲ-118">Ⅲ-118</a> <a href="#code-Ⅲ-119">Ⅲ-119</a> <a href="#code-Ⅲ-120">Ⅲ-120</a></p>
-<h2 id="code-Ⅲ-105">code Ⅲ-105. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
+<p class="jump"><a href="#code-Ⅲ-104">Ⅲ-104</a> <a href="#code-Ⅲ-105">Ⅲ-105</a> <a href="#code-Ⅲ-106">Ⅲ-106</a> <a href="#code-Ⅲ-107">Ⅲ-107</a> <a href="#code-Ⅲ-108">Ⅲ-108</a> <a href="#code-Ⅲ-109">Ⅲ-109</a> <a href="#code-Ⅲ-110">Ⅲ-110</a> <a href="#code-Ⅲ-111">Ⅲ-111</a> <a href="#code-Ⅲ-112">Ⅲ-112</a> <a href="#code-Ⅲ-113">Ⅲ-113</a> <a href="#code-Ⅲ-114">Ⅲ-114</a> <a href="#code-Ⅲ-115">Ⅲ-115</a> <a href="#code-Ⅲ-116">Ⅲ-116</a> <a href="#code-Ⅲ-117">Ⅲ-117</a> <a href="#code-Ⅲ-118">Ⅲ-118</a> <a href="#code-Ⅲ-119">Ⅲ-119</a> <a href="#code-Ⅲ-120">Ⅲ-120</a></p>
+<h2 id="code-Ⅲ-104">code Ⅲ-104. <button class="copy">복사</button></h2><pre><code>from pathlib import Path
 
 # (HLA 데이터셋 이름, 파일 이름, 구글 드라이브 사본 ID)
 files = [
-(&#x27;hst_11233_06_wfpc2_f814w_f450w_wf&#x27;, &#x27;hst_11233_06_wfpc2_multiwave_wf_daophot_trm.cat&#x27;, &#x27;1HX3_8X4vygQG_bj9107m9DNhIBl8BMc3&#x27;),
-(&#x27;hst_11233_06_wfpc2_f450w_wf&#x27;, &#x27;hst_11233_06_wfpc2_f450w_wf_daophot_trm.cat&#x27;, &#x27;1plnoVATBy9lXG5Yac69ofDl4kiLTCKuv&#x27;),
-(&#x27;hst_11233_06_wfpc2_f814w_wf&#x27;, &#x27;hst_11233_06_wfpc2_f814w_wf_daophot_trm.cat&#x27;, &#x27;1Yhe-LMiYMJpuGnAv7G43jevDZCoeml7P&#x27;)
+(&#x27;hst_11233_06_wfpc2_f814w_f450w_wf&#x27;,
+ &#x27;hst_11233_06_wfpc2_multiwave_wf_daophot_trm.cat&#x27;,
+ &#x27;1HX3_8X4vygQG_bj9107m9DNhIBl8BMc3&#x27;),
+(&#x27;hst_11233_06_wfpc2_f450w_wf&#x27;, &#x27;hst_11233_06_wfpc2_f450w_wf_daophot_trm.cat&#x27;,
+ &#x27;1plnoVATBy9lXG5Yac69ofDl4kiLTCKuv&#x27;),
+(&#x27;hst_11233_06_wfpc2_f814w_wf&#x27;, &#x27;hst_11233_06_wfpc2_f814w_wf_daophot_trm.cat&#x27;,
+ &#x27;1Yhe-LMiYMJpuGnAv7G43jevDZCoeml7P&#x27;)
 ]
 
 for dataset, fname, fid in files:
-    url = f&quot;https://hla.stsci.edu/cgi-bin/getdata.cgi?dataset={dataset}&amp;filename={fname}&quot;
-    try:  # 허블 레거시 아카이브에서 직접 받기
+    url = (&quot;https://hla.stsci.edu/cgi-bin/getdata.cgi&quot;
+           f&quot;?dataset={dataset}&amp;filename={fname}&quot;)
+    try:               # 허블 레거시 아카이브에서 직접 받기
         du.download(url, Path(proj_dir) / fname)
     except Exception:  # 실패하면 구글 드라이브 사본
-        du.download(f&quot;https://docs.google.com/uc?export=download&amp;id={fid}&quot;, Path(proj_dir) / fname)
+        du.download(f&quot;https://docs.google.com/uc?export=download&amp;id={fid}&quot;,
+                    Path(proj_dir) / fname)
 
 # 이름순: [0] f450w, [1] f814w, [2] multiwave
 fpaths = sorted(Path(proj_dir).glob(&#x27;*.cat&#x27;))</code></pre>
-<h2 id="code-Ⅲ-106">code Ⅲ-106. <button class="copy">복사</button></h2><pre><code># 파일 앞 40줄 출력(공통 함수, 인코딩 자동 판별)
+<h2 id="code-Ⅲ-105">code Ⅲ-105. <button class="copy">복사</button></h2><pre><code># 파일 앞 40줄 출력(공통 함수, 인코딩 자동 판별)
 head = du.preview_text(fpaths[2], n=40)  # 출력한 줄 목록은 head에 담아 둠</code></pre>
-<h2 id="code-Ⅲ-107">code Ⅲ-107. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅲ-106">code Ⅲ-106. <button class="copy">복사</button></h2><pre><code>import numpy as np
 
 # 데이터가 시작되는 줄 수(파일을 열어 확인)
 skiprows = 35
@@ -47,35 +53,35 @@ DAO_array = np.loadtxt(
 
 print(&quot;type(DAO_array):&quot;, type(DAO_array))
 print(&quot;DAO_array.shape:&quot;, DAO_array.shape)</code></pre>
-<h2 id="code-Ⅲ-108">code Ⅲ-108. <button class="copy">복사</button></h2><pre><code># 행 방향 슬라이싱
+<h2 id="code-Ⅲ-107">code Ⅲ-107. <button class="copy">복사</button></h2><pre><code># 행 방향 슬라이싱
 print(&quot;DAO_array[1, :]: {}&quot;.format(DAO_array[1, :]))
 
 # 열 방향 슬라이싱
 print(&quot;DAO_array[:, 1]: {}&quot;.format(DAO_array[:, 1]))
 
-print(&quot;CI:\n {}&quot;.format(DAO_array[:,5]-DAO_array[:,6]))</code></pre>
-<h2 id="code-Ⅲ-109">code Ⅲ-109. <button class="copy">복사</button></h2><pre><code>import numpy as np
+print(&quot;CI:\n {}&quot;.format(DAO_array[:, 5]-DAO_array[:, 6]))</code></pre>
+<h2 id="code-Ⅲ-108">code Ⅲ-108. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
 # 색등급도
-plt.plot(DAO_array[:,5]-DAO_array[:,6], DAO_array[:,5], &#x27;o&#x27;, ms=2, alpha=0.2)
+plt.plot(DAO_array[:, 5]-DAO_array[:, 6], DAO_array[:, 5], &#x27;o&#x27;, ms=2, alpha=0.2)
 
 # 등급 축 뒤집기(밝을수록 위)
 plt.gca().invert_yaxis()
 
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-110">code Ⅲ-110. <button class="copy">복사</button></h2><pre><code>print(&quot;DAO_array[:,5].min(): {}&quot;.format(DAO_array[:,5].min()))
-print(&quot;DAO_array[:,5].max(): {}&quot;.format(DAO_array[:,5].max()))
-print(&quot;DAO_array[:,6].min(): {}&quot;.format(DAO_array[:,6].min()))
-print(&quot;DAO_array[:,6].max(): {}&quot;.format(DAO_array[:,6].max()))
-print(&quot;DAO_array[:,7].min(): {}&quot;.format(DAO_array[:,7].min()))
-print(&quot;DAO_array[:,7].max(): {}&quot;.format(DAO_array[:,7].max()))
-print(&quot;DAO_array[:,8].min(): {}&quot;.format(DAO_array[:,8].min()))
-print(&quot;DAO_array[:,8].max(): {}&quot;.format(DAO_array[:,8].max()))
+<h2 id="code-Ⅲ-109">code Ⅲ-109. <button class="copy">복사</button></h2><pre><code>print(&quot;DAO_array[:,5].min(): {}&quot;.format(DAO_array[:, 5].min()))
+print(&quot;DAO_array[:,5].max(): {}&quot;.format(DAO_array[:, 5].max()))
+print(&quot;DAO_array[:,6].min(): {}&quot;.format(DAO_array[:, 6].min()))
+print(&quot;DAO_array[:,6].max(): {}&quot;.format(DAO_array[:, 6].max()))
+print(&quot;DAO_array[:,7].min(): {}&quot;.format(DAO_array[:, 7].min()))
+print(&quot;DAO_array[:,7].max(): {}&quot;.format(DAO_array[:, 7].max()))
+print(&quot;DAO_array[:,8].min(): {}&quot;.format(DAO_array[:, 8].min()))
+print(&quot;DAO_array[:,8].max(): {}&quot;.format(DAO_array[:, 8].max()))
 
 import numpy as np
 
-num1 = np.arange(0, 11, 2)                   # [0, 2, 4, 6, 8, 10]
+num1 = np.arange(0, 11, 2)                                # [0, 2, 4, 6, 8, 10]
 print(&quot;num1&#x27;s elements:\n {}&quot;.format(num1))
 
 # 마스킹 예
@@ -95,24 +101,25 @@ for i in range(0, len(DAO_array)):
         or DAO_array[i, 7] == -999 or DAO_array[i, 8] == -999 \
         or DAO_array[i, 9] == -999 or DAO_array[i, 10] == -999:
         mask[i]  = False
-    else :
+    else:
         mask[i]  = True
 print(&quot;mask:\n {}&quot;.format(mask))
 # 유효한 행만
 DAO_array_masked = DAO_array[mask]      
 print(&quot;DAO_array_masked.shape: {}&quot;.format(DAO_array_masked.shape))
 print(&quot;DAO_array_masked[:5]:\n {}&quot;.format(DAO_array_masked[:5]))</code></pre>
-<h2 id="code-Ⅲ-111">code Ⅲ-111. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅲ-110">code Ⅲ-110. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
 # 색등급도
-plt.plot(DAO_array[mask,5]-DAO_array[mask,6], DAO_array[mask,5], &#x27;o&#x27;, ms=2, alpha=0.2)
+plt.plot(DAO_array[mask, 5]-DAO_array[mask, 6], DAO_array[mask, 5], &#x27;o&#x27;,
+         ms=2, alpha=0.2)
 
 # 등급 축 뒤집기(밝을수록 위)
 plt.gca().invert_yaxis()
 
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-112">code Ⅲ-112. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅲ-111">code Ⅲ-111. <button class="copy">복사</button></h2><pre><code>import numpy as np
 
 ch1, ch2 = &quot;F450&quot;, &quot;F814&quot;
 data_type  = &quot;WFPC2_WFC&quot;
@@ -120,15 +127,16 @@ object_name = &#x27;M80&#x27;
 
 import matplotlib.pyplot as plt
 
-fig, ax = plt.subplots(figsize=(10.5,8))
+fig, ax = plt.subplots(figsize=(7.2, 5.5))
 
-ax.plot(DAO_array[mask,5]-DAO_array[mask,6], DAO_array[mask,5], &#x27;o&#x27;, ms=2, alpha=0.2)
+ax.plot(DAO_array[mask, 5]-DAO_array[mask, 6], DAO_array[mask, 5], &#x27;o&#x27;,
+        ms=2, alpha=0.2)
 
-ax.set_xlabel(&#x27;색지수 ({} − {})&#x27;.format(ch1, ch2), fontdict={&#x27;fontsize&#x27;:14})
-ax.set_ylabel(&#x27;등급 ({})&#x27;.format(ch1), fontdict={&#x27;fontsize&#x27;:14})
+ax.set_xlabel(&#x27;색지수 ({} − {})&#x27;.format(ch1, ch2), fontdict={&#x27;fontsize&#x27;: 14})
+ax.set_ylabel(&#x27;등급 ({})&#x27;.format(ch1), fontdict={&#x27;fontsize&#x27;: 14})
 
 ax.set_title(&#x27;{}의 색등급도 ({}, MagAP2)&#x27;.format(object_name, data_type),
-             fontdict={&#x27;fontsize&#x27;:16})
+             fontdict={&#x27;fontsize&#x27;: 16})
 
 ax.grid()
 plt.gca().invert_yaxis()  # 등급 축 뒤집기
@@ -141,6 +149,23 @@ plt.savefig(f&#x27;{proj_dir}/{object_name}_{data_type}_CMD.png&#x27;,
             dpi=300, bbox_inches=&#x27;tight&#x27;)
 print(f&#x27;{proj_dir}/{object_name}_{data_type}_CMD.png 파일을 만들었습니다.&#x27;)
 
+plt.show()</code></pre>
+<h2 id="code-Ⅲ-112">code Ⅲ-112. <button class="copy">복사</button></h2><pre><code>mag = DAO_array[mask, 5]                       # F450 등급(MagAP2)
+ci = DAO_array[mask, 5] - DAO_array[mask, 6]   # 색지수
+print(f&quot;별 개수: {len(mag)}개&quot;)
+print(f&quot;등급 범위: {mag.min():.2f} ~ {mag.max():.2f}&quot;)
+print(f&quot;색지수 범위: {ci.min():.2f} ~ {ci.max():.2f}, &quot;
+      f&quot;중앙값: {np.median(ci):.2f}&quot;)
+print(f&quot;색지수 0.6 미만(푸른 별): {(ci &lt; 0.6).sum()}개&quot;)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 3.6))
+ax1.hist(mag, bins=np.arange(15, 31, 0.5), color=&#x27;tab:blue&#x27;)
+ax1.set_xlabel(f&#x27;등급 ({ch1})&#x27;)
+ax1.set_ylabel(&#x27;별의 수&#x27;)
+ax2.hist(ci, bins=np.arange(-1.6, 6.4, 0.1), color=&#x27;tab:orange&#x27;)
+ax2.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;)
+ax2.set_ylabel(&#x27;별의 수&#x27;)
+plt.tight_layout()
 plt.show()</code></pre>
 <h2 id="code-Ⅲ-113">code Ⅲ-113. <button class="copy">복사</button></h2><pre><code>ch1, ch2 = &quot;F450&quot;, &quot;F814&quot;
 data_type = &quot;WFPC2_WFC&quot;
@@ -157,28 +182,31 @@ for i in range(0, len(DAO_array)):
 data_type1 = &quot;WFPC2_MagAP2&quot;
 data_type2 = &quot;WFPC2_TotMag&quot;
 
-fig = plt.figure(figsize=(12.0, 6.0))
+fig = plt.figure(figsize=(7.5, 3.8))
 ax1 = fig.add_subplot(121)
 ax2 = fig.add_subplot(122)
+fig.subplots_adjust(wspace=0.4)  # 오른쪽 그림 y축 이름이 왼쪽 그림과 겹치지 않게
 
 # 왼쪽: MagAP2 등급(5 · 6번 열), 오른쪽: TotMag 등급(7 · 8번 열)
-ax1.plot(DAO_array[mask,5] - DAO_array[mask,6], DAO_array[mask,5], &#x27;o&#x27;, ms=2, alpha=0.2)
-ax2.plot(DAO_array[mask,7] - DAO_array[mask,8], DAO_array[mask,7], &#x27;o&#x27;, ms=2, alpha=0.2)
+ax1.plot(DAO_array[mask, 5] - DAO_array[mask, 6], DAO_array[mask, 5], &#x27;o&#x27;, ms=2,
+         alpha=0.2)
+ax2.plot(DAO_array[mask, 7] - DAO_array[mask, 8], DAO_array[mask, 7], &#x27;o&#x27;, ms=2,
+         alpha=0.2)
 
-ax1.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;, fontdict={&#x27;fontsize&#x27;:14})
-ax1.set_ylabel(f&#x27;등급 ({ch1})&#x27;, fontdict={&#x27;fontsize&#x27;:14})
-ax2.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;, fontdict={&#x27;fontsize&#x27;:14})
-ax2.set_ylabel(f&#x27;등급 ({ch1})&#x27;, fontdict={&#x27;fontsize&#x27;:14})
+ax1.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;, fontdict={&#x27;fontsize&#x27;: 14})
+ax1.set_ylabel(f&#x27;등급 ({ch1})&#x27;, fontdict={&#x27;fontsize&#x27;: 14})
+ax2.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;, fontdict={&#x27;fontsize&#x27;: 14})
+ax2.set_ylabel(f&#x27;등급 ({ch1})&#x27;, fontdict={&#x27;fontsize&#x27;: 14})
 
 ax1.invert_yaxis()
 ax2.invert_yaxis()
 ax1.grid()
 ax2.grid()
 
-ax1.set_title(f&#x27;{object_name}의 색등급도 ({data_type1})&#x27;,
-             fontdict={&#x27;fontsize&#x27;:16})
-ax2.set_title(f&#x27;{object_name}의 색등급도 ({data_type2})&#x27;,
-             fontdict={&#x27;fontsize&#x27;:16})
+ax1.set_title(f&#x27;{object_name}의 색등급도\n({data_type1})&#x27;,
+              fontdict={&#x27;fontsize&#x27;: 12})
+ax2.set_title(f&#x27;{object_name}의 색등급도\n({data_type2})&#x27;,
+              fontdict={&#x27;fontsize&#x27;: 12})
 
 plt.annotate(&#x27;허블 우주 망원경 데이터(HLA)&#x27;,
         xy=(1, 0), xytext=(0, -50), va=&#x27;top&#x27;, ha=&#x27;right&#x27;,
@@ -186,19 +214,20 @@ plt.annotate(&#x27;허블 우주 망원경 데이터(HLA)&#x27;,
 
 plt.savefig(f&#x27;{proj_dir}/{object_name}_{data_type1}_{data_type2}_CMD.png&#x27;,
             dpi=300, bbox_inches=&#x27;tight&#x27;)
-print(f&#x27;{proj_dir}/{object_name}_{data_type1}_{data_type2}_CMD.png 파일을 만들었습니다.&#x27;)
+print(f&#x27;{proj_dir}/{object_name}_{data_type1}_{data_type2}_CMD.png &#x27;
+      &#x27;파일을 만들었습니다.&#x27;)
 
 plt.show()</code></pre>
 <h2 id="code-Ⅲ-114">code Ⅲ-114. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 import matplotlib.pyplot as plt
 
-file_path = f&#x27;{fpaths[2]}&#x27;  # multiwave 파일
-skiprows = 35               # 앞 설명 줄 수
+file_path = f&#x27;{fpaths[2]}&#x27;                         # multiwave 파일
+skiprows = 35                                      # 앞 설명 줄 수
 
 df = pd.read_csv(
     file_path,
-    sep=r&#x27;\s+&#x27;,   # 공백 여러 칸이 구분자
-    comment=&#x27;#&#x27;,  # &#x27;#&#x27; 줄은 건너뛰기
+    sep=r&#x27;\s+&#x27;,                                    # 공백 여러 칸이 구분자
+    comment=&#x27;#&#x27;,                                   # &#x27;#&#x27; 줄은 건너뛰기
     header=None,
     skiprows=skiprows
 )
@@ -210,28 +239,28 @@ mask = ~(
 )
 df_masked = df[mask]
 
-ch1, ch2 = &quot;F450&quot;, &quot;F814&quot;     # 필터 이름
+ch1, ch2 = &quot;F450&quot;, &quot;F814&quot;                          # 필터 이름
 data_type1  = &quot;WFPC2 MagAP2&quot;
 data_type2  = &quot;WFPC2 TotMag&quot;
 object_name = &#x27;M80&#x27;
 
-fig = plt.figure(figsize=(12.0, 6.0))
+fig = plt.figure(figsize=(7.5, 3.8))
 ax1 = fig.add_subplot(121)
 ax2 = fig.add_subplot(122)
 
 # 왼쪽: MagAP2 등급
 ax1.plot(df_masked[5] - df_masked[6], df_masked[5], &#x27;o&#x27;, ms=2, alpha=0.2)
-ax1.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;, fontsize=14)
-ax1.set_ylabel(f&#x27;등급 ({ch1})&#x27;, fontsize=14)
-ax1.set_title(f&#x27;{object_name}의 색등급도 ({data_type1})&#x27;, fontsize=16)
+ax1.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;, fontsize=10)
+ax1.set_ylabel(f&#x27;등급 ({ch1})&#x27;, fontsize=10)
+ax1.set_title(f&#x27;{object_name}의 색등급도 ({data_type1})&#x27;, fontsize=10)
 ax1.invert_yaxis()                                 # 등급이 작을수록 밝으므로 y축 반전
 ax1.grid()
 
 # 오른쪽: TotMag 등급
 ax2.plot(df_masked[7] - df_masked[8], df_masked[7], &#x27;o&#x27;, ms=2, alpha=0.2)
-ax2.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;, fontsize=14)
-ax2.set_ylabel(f&#x27;등급 ({ch1})&#x27;, fontsize=14)
-ax2.set_title(f&#x27;{object_name}의 색등급도 ({data_type2})&#x27;, fontsize=16)
+ax2.set_xlabel(f&#x27;색지수 ({ch1} − {ch2})&#x27;, fontsize=10)
+ax2.set_ylabel(f&#x27;등급 ({ch1})&#x27;, fontsize=10)
+ax2.set_title(f&#x27;{object_name}의 색등급도 ({data_type2})&#x27;, fontsize=10)
 ax2.invert_yaxis()
 ax2.grid()
 
@@ -266,17 +295,17 @@ print(&quot;F450_array[1, :]: {}&quot;.format(F450_array[1, :]))
 print(&quot;F814_array[1, :]: {}&quot;.format(F814_array[1, :]))  </code></pre>
 <h2 id="code-Ⅲ-117">code Ⅲ-117. <button class="copy">복사</button></h2><pre><code>print(&quot;F450.shape: {}&quot;.format(F450_array.shape))
 print(&quot;F814.shape: {}&quot;.format(F814_array.shape))
-print(&quot;F450[:,4:6]: {}&quot;.format(F450_array[:,4:6]))
-print(&quot;F814[:,4:6]: {}&quot;.format(F814_array[:,4:6]))</code></pre>
+print(&quot;F450[:,4:6]: {}&quot;.format(F450_array[:, 4:6]))
+print(&quot;F814[:,4:6]: {}&quot;.format(F814_array[:, 4:6]))</code></pre>
 <h2 id="code-Ⅲ-118">code Ⅲ-118. <button class="copy">복사</button></h2><pre><code>import numpy as np
 
-mag_col = 7  # MagAP2(0.30초각 조리개) 등급 열 — multiwave 파일의 그림과 같은 조리개
+mag_col = 7                                    # MagAP2(0.30초각 조리개) 등급 열
 mask = np.zeros(len(F450_array)).astype(bool)  # True: 쓸 별
 color = np.zeros(len(F450_array))              # 색지수
 
 # 두 필터 목록에서 ID가 같은 별 짝짓기
 for i in range(0, len(F450_array)):
-    ID_ch1 = F450_array[i, 4]  # 4번 열: 별 ID
+    ID_ch1 = F450_array[i, 4]                  # 4번 열: 별 ID
     for j in range(0, len(F814_array)):
         ID_ch2 = F814_array[j, 4]
         if ID_ch1 == ID_ch2:
@@ -285,7 +314,7 @@ for i in range(0, len(F450_array)):
                 mask[i] = True
                 # 색지수 = F450 등급 - F814 등급
                 color[i] = F450_array[i, mag_col] - F814_array[j, mag_col]
-            break  # 찾으면 다음 별로
+            break                              # 찾으면 다음 별로
 
 print(&quot;len(color):{}&quot;.format(len(color)))
 print(&quot;len(F450[mask]):{}&quot;.format(len(F450_array[mask])))

@@ -1,9 +1,9 @@
 # 지구과학 데이터 사이언스 2 | IV-03. 종관일기도 그리기
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅳ-60.
+# %% code Ⅳ-61.
 import warnings
-warnings.filterwarnings("ignore")           # 데이터 서버가 보내는 참고용 경고 숨기기
+warnings.filterwarnings("ignore")                         # 서버의 참고용 경고 숨기기
 
 from datetime import datetime, timedelta
 from siphon.catalog import TDSCatalog
@@ -14,29 +14,29 @@ valid_time = datetime(2021, 1, 7, 12)
 # NCAR RDA의 GFS 0.25도 과거 데이터(d084001) 날짜별 카탈로그
 RDA_URL = ("https://thredds.rda.ucar.edu/thredds/catalog/files/g/d084001/"
            f"{valid_time:%Y}/{valid_time:%Y%m%d}/catalog.xml")
-file_name = f"gfs.0p25.{valid_time:%Y%m%d%H}.f000.grib2"   # f000 = 분석장
+file_name = f"gfs.0p25.{valid_time:%Y%m%d%H}.f000.grib2"  # f000 = 분석장
 
 catalog = TDSCatalog(RDA_URL)
-ncss = catalog.datasets[file_name].subset()  # 잘라 받기(NCSS) 기능 사용 준비
+ncss = catalog.datasets[file_name].subset()               # 잘라 받기(NCSS) 기능 사용 준비
 
 print("데이터 파일 :", file_name)
 print("제공 변수 :", len(ncss.variables), "개")
 print("사용 시각 :", valid_time, "UTC  =", valid_time + timedelta(hours=9), "KST")
 
-# %% code Ⅳ-61.
+# %% code Ⅳ-62.
 import numpy as np
 
 # 관심 영역(동아시아)과 연직면
 NORTH, SOUTH, EAST, WEST = 55, 20, 150, 100
-LEVEL_850 = 85000  # Pa 단위(850 hPa)
-LEVEL_500 = 50000  # 500 hPa
+LEVEL_850 = 85000                                             # Pa 단위(850 hPa)
+LEVEL_500 = 50000                                             # 500 hPa
 
 def fetch(variable, level=None):
     """GFS 분석장에서 필요한 영역·변수만 잘라 받는다."""
     query = ncss.query()
     query.lonlat_box(north=NORTH, south=SOUTH, east=EAST, west=WEST)
     query.time(valid_time)
-    query.accept("netcdf")                  # 이 서버는 NetCDF-3 형식으로 보냄
+    query.accept("netcdf")                                    # 이 서버는 NetCDF-3으로 보냄
     query.variables(variable)
     if level is not None:
         query.vertical_level(level)
@@ -47,16 +47,16 @@ def to_array(dataset, name):
     values = np.squeeze(dataset.variables[name][:])
     return np.ma.filled(values, np.nan).astype(float)
 
-data_mslp = fetch("Pressure_reduced_to_MSL_msl")      # 해면기압
-data_t850 = fetch("Temperature_isobaric", LEVEL_850)  # 850 hPa 기온
+data_mslp = fetch("Pressure_reduced_to_MSL_msl")              # 해면기압
+data_t850 = fetch("Temperature_isobaric", LEVEL_850)          # 850 hPa 기온
 data_z500 = fetch("Geopotential_height_isobaric", LEVEL_500)  # 500 hPa 고도
-data_zsfc = fetch("Geopotential_height_surface")      # 지형 높이
+data_zsfc = fetch("Geopotential_height_surface")              # 지형 높이
 
 lat = to_array(data_mslp, "latitude")
 lon = to_array(data_mslp, "longitude")
 print(f"격자 크기 : 위도 {lat.size}개 x 경도 {lon.size}개")
 
-# %% code Ⅳ-62.
+# %% code Ⅳ-63.
 from metpy.units import units
 import metpy.calc as mpcalc
 
@@ -74,14 +74,15 @@ mslp_smooth = mpcalc.smooth_gaussian(mslp * units.hPa, 3).magnitude
 z500_smooth = mpcalc.smooth_gaussian(z500 * units.m, 3).magnitude
 
 print(f"해면기압   : {mslp.min():7.1f} ~ {mslp.max():7.1f} hPa")
-print(f"850 hPa 기온: {np.nanmin(t850):7.1f} ~ {np.nanmax(t850):7.1f} °C  (지형 {HIGH_TERRAIN} m 미만)")
+print(f"850 hPa 기온: {np.nanmin(t850):7.1f} ~ {np.nanmax(t850):7.1f}°C  "
+      f"(지형 {HIGH_TERRAIN} m 미만)")
 print(f"500 hPa 고도: {z500.min():7.0f} ~ {z500.max():7.0f} m")
 
 # 서울(37.57°N, 126.97°E)에서 가장 가까운 격자의 850 hPa 기온
 iy, ix = np.abs(lat - 37.57).argmin(), np.abs(lon - 126.97).argmin()
-print(f"서울 상공 850 hPa 기온: {t850[iy, ix]:.1f} °C")
+print(f"서울 상공 850 hPa 기온: {t850[iy, ix]:.1f}°C")
 
-# %% code Ⅳ-63.
+# %% code Ⅳ-64.
 import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
@@ -103,7 +104,7 @@ def make_map(ax):
 
 print("지도 바탕 함수 준비 완료")
 
-# %% code Ⅳ-64.
+# %% code Ⅳ-65.
 fig = plt.figure(figsize=(5.6, 4.9))
 ax = make_map(plt.axes(projection=PROJ))
 
@@ -128,7 +129,7 @@ ax.set_title(f"지상일기도  해면기압(hPa) + 850 hPa 기온\n"
 du.save_figure(fig, os.path.join(proj_dir, "surface_chart"))
 plt.show()
 
-# %% code Ⅳ-65.
+# %% code Ⅳ-66.
 from scipy.ndimage import maximum_filter, minimum_filter
 
 def find_extrema(field, lon, lat, kind="min", size=25, count=4,
@@ -149,7 +150,8 @@ def find_extrema(field, lon, lat, kind="min", size=25, count=4,
     return lon[cols[picked]], lat[rows[picked]], values[picked]
 
 low_lon, low_lat, low_val = find_extrema(mslp_smooth, lon, lat, "min", terrain=zsfc)
-high_lon, high_lat, high_val = find_extrema(mslp_smooth, lon, lat, "max", terrain=zsfc)
+high_lon, high_lat, high_val = find_extrema(mslp_smooth, lon, lat, "max",
+                                            terrain=zsfc)
 
 print("저기압 중심 (경도, 위도, hPa)")
 for x, y, v in zip(low_lon, low_lat, low_val):
@@ -158,7 +160,7 @@ print("고기압 중심 (경도, 위도, hPa)")
 for x, y, v in zip(high_lon, high_lat, high_val):
     print(f"  H  {x:6.1f}E {y:5.1f}N  {v:7.1f}")
 
-# %% code Ⅳ-66.
+# %% code Ⅳ-67.
 fig = plt.figure(figsize=(5.6, 4.9))
 ax = make_map(plt.axes(projection=PROJ))
 
@@ -179,7 +181,7 @@ ax.set_title(f"기압계 배치  {valid_time:%Y-%m-%d %H}UTC", fontsize=10)
 du.save_figure(fig, os.path.join(proj_dir, "pressure_systems"))
 plt.show()
 
-# %% code Ⅳ-67.
+# %% code Ⅳ-68.
 fig = plt.figure(figsize=(5.6, 4.9))
 ax = make_map(plt.axes(projection=PROJ))
 
@@ -193,7 +195,7 @@ ax.set_title(f"500 hPa 상층일기도  등고선 간격 60 m\n"
 du.save_figure(fig, os.path.join(proj_dir, "upper_chart"))
 plt.show()
 
-# %% code Ⅳ-68.
+# %% code Ⅳ-69.
 fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.3),
                          subplot_kw={"projection": PROJ})
 

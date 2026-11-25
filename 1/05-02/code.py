@@ -4,8 +4,10 @@
 # %% code Ⅴ-12.
 # USGS 지진 목록(GeoJSON): 최근 30일 전체, 규모 4.5 이상
 usgs_feeds = {
-    "01_usgs_all_month.geojson": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.geojson",
-    "02_usgs_4.5_month.geojson": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson",
+    "01_usgs_all_month.geojson": ("https://earthquake.usgs.gov/earthquakes/feed/"
+                                  "v1.0/summary/all_month.geojson"),
+    "02_usgs_4.5_month.geojson": ("https://earthquake.usgs.gov/earthquakes/feed/"
+                                  "v1.0/summary/4.5_month.geojson"),
 }
 
 for filename, url in usgs_feeds.items():
@@ -16,7 +18,8 @@ fpaths = sorted(proj_dir.glob("*.geojson")) + sorted(proj_dir.glob("*.json"))
 fpaths = list(dict.fromkeys(fpaths))
 
 if len(fpaths) == 0:
-    raise FileNotFoundError(f"{proj_dir} 폴더에서 JSON/GeoJSON 파일을 찾지 못했습니다.")
+    raise FileNotFoundError(f"{proj_dir} 폴더에서 JSON/GeoJSON 파일을 "
+                            "찾지 못했습니다.")
 
 print(f"fpaths: {fpaths}")
 print(f"len(fpaths): {len(fpaths)}")
@@ -39,7 +42,8 @@ def earthquake_json_to_dataframe(json_path):
         for feature in data["features"]:
             props = feature.get("properties", {}) or {}
             # coordinates: [경도, 위도, 깊이(km)]
-            coords = (feature.get("geometry", {}) or {}).get("coordinates", [None, None, None])
+            coords = (feature.get("geometry", {})
+                      or {}).get("coordinates", [None, None, None])
             row = dict(props)
             row["longitude"] = coords[0] if len(coords) > 0 else None
             row["latitude"] = coords[1] if len(coords) > 1 else None
@@ -64,7 +68,8 @@ def earthquake_json_to_dataframe(json_path):
 
     # time: 1970-01-01부터의 밀리초(Unix 시간) → UTC 날짜 · 시각
     if "time" in df_out.columns:
-        df_out["time_utc"] = pd.to_datetime(df_out["time"], unit="ms", utc=True, errors="coerce")
+        df_out["time_utc"] = pd.to_datetime(df_out["time"], unit="ms", utc=True,
+                                            errors="coerce")
 
     return df_out, data
 
@@ -117,7 +122,8 @@ fpaths = sorted((proj_dir).glob("*.geojson")) + sorted((proj_dir).glob("*.json")
 fpaths = list(dict.fromkeys(fpaths))
 
 if len(fpaths) < 2:
-    raise FileNotFoundError("비교할 두 번째 JSON/GeoJSON 파일이 없습니다. 앞의 내려받기 셀을 먼저 실행해 주세요.")
+    raise FileNotFoundError("비교할 두 번째 JSON/GeoJSON 파일이 없습니다. "
+                            "앞의 내려받기 셀을 먼저 실행해 주세요.")
 
 print(f"fpaths: {fpaths}")
 print(f"len(fpaths): {len(fpaths)}")
@@ -159,6 +165,17 @@ print(f"열: {df1.columns.tolist()}")
 display(df1.head(3))
 
 # %% code Ⅴ-20.
+# place의 마지막 쉼표 뒤(나라 · 지역 이름)별 지진 수
+region = df1['place'].str.split(', ').str[-1]
+print(region.value_counts().head(8))
+
+# %% code Ⅴ-21.
+# 규모가 가장 큰 지진 5개
+top5 = df1.nlargest(5, 'mag').round({'depth': 1})
+top5['date'] = top5['time_utc'].dt.strftime('%m-%d')
+print(top5[['date', 'mag', 'depth', 'place']].to_string(index=False))
+
+# %% code Ⅴ-22.
 import folium
 from folium import plugins
 import numpy as np
@@ -216,7 +233,7 @@ print(f"\n지도 저장 완료: {map_path}")
 print(f"지도에 표시된 지진 수: {len(df_clean)}")
 m
 
-# %% code Ⅴ-21.
+# %% code Ⅴ-23.
 import folium
 import numpy as np
 
@@ -278,7 +295,7 @@ print(f"\n지도 저장 완료: {map_path1}")
 print(f"지도에 표시된 지진 수: {len(df1_clean)}")
 m1
 
-# %% code Ⅴ-22.
+# %% code Ⅴ-24.
 import matplotlib.pyplot as plt
 from mpl_toolkits.basemap import Basemap
 import numpy as np
@@ -286,25 +303,25 @@ import numpy as np
 # 1) 위경도 · 규모가 있는 지진만
 df1_clean = df1.dropna(subset=['longitude', 'latitude', 'mag'])
 
-plt.figure(figsize=(12.0, 8.0))
+plt.figure(figsize=(7.5, 5))
 
 # 2) 메르카토르 도법(극 쪽은 끝없이 늘어나 위도 ±80°까지)
 m = Basemap(projection='merc',
             llcrnrlat=-80, urcrnrlat=80,
             llcrnrlon=-180, urcrnrlon=180,
-            lat_ts=20, resolution='l')  # 축척 기준 위도, 낮은 해상도
+            lat_ts=20, resolution='l')                          # 축척 기준 위도, 낮은 해상도
 
 m.drawcoastlines()
 m.drawcountries()
-m.drawparallels(np.arange(-90, 91, 30), labels=[1,0,0,0])  # 왼쪽에 위도 눈금
-m.drawmeridians(np.arange(-180, 181, 60), labels=[0,0,0,1])  # 아래쪽에 경도 눈금
+m.drawparallels(np.arange(-90, 91, 30), labels=[1, 0, 0, 0])    # 왼쪽에 위도 눈금
+m.drawmeridians(np.arange(-180, 181, 60), labels=[0, 0, 0, 1])  # 아래쪽에 경도 눈금
 
 # 3) 경위도 → 지도 좌표
 x, y = m(df1_clean['longitude'].values, df1_clean['latitude'].values)
 
 # 4) 규모(mag)가 클수록 크고 붉은 마커
 def get_marker_size(magnitude):
-    return max(8, (magnitude - 4) * 2 * 8)  # 최소 크기 8, 규모 1당 16씩 증가
+    return max(8, (magnitude - 4) * 2 * 8)                      # 최소 8, 규모 1당 +16
 
 def get_marker_color(magnitude):
     if magnitude >= 7: return 'red'
@@ -319,17 +336,20 @@ colors = df1_clean['mag'].apply(get_marker_color)
 m.scatter(x, y, s=sizes, c=colors, alpha=0.7, edgecolor='none', zorder=5)
 
 # 5) 범례: 빈 산점도로 대표 규모만 표시
-for mag_val, color_val in zip([3, 5, 7], ['green', 'yellow', 'red']):
-    plt.scatter([], [], c=color_val, alpha=0.7, s=get_marker_size(mag_val), label=f'규모 {mag_val} 이상')
-plt.legend(scatterpoints=1, frameon=False, labelspacing=1, title='규모')
+for mag_val in [3, 4, 5, 6, 7]:
+    plt.scatter([], [], c=get_marker_color(mag_val), alpha=0.7,
+                s=get_marker_size(mag_val), label=f'규모 {mag_val} 이상')
+plt.legend(scatterpoints=1, frameon=False, title='규모', ncol=5, columnspacing=1,
+           handletextpad=0.2, loc='upper center', bbox_to_anchor=(0.5, -0.06))
 
 plt.title('전 세계 지진 분포 (USGS 데이터, Basemap)')
-du.save_figure(plt.gcf(), os.path.join(proj_dir, "05_02_Visualizing_global_seismic_belts_01"))
+du.save_figure(plt.gcf(),
+               os.path.join(proj_dir, "05_02_Visualizing_global_seismic_belts_01"))
 plt.show()
 
 print(f"지도에 표시된 지진 수: {len(df1_clean)}")
 
-# %% code Ⅴ-23.
+# %% code Ⅴ-25.
 import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
@@ -339,7 +359,7 @@ import numpy as np
 df1_clean = df1.dropna(subset=['longitude', 'latitude', 'mag'])
 
 # 1) 정거 원통 도법(PlateCarree) 지도
-plt.figure(figsize=(12.0, 8.0))
+plt.figure(figsize=(7.5, 5))
 ax = plt.axes(projection=ccrs.PlateCarree())
 
 # 2) 지리 요소 · 격자선
@@ -351,8 +371,8 @@ ax.add_feature(cfeature.LAKES, alpha=0.5)
 ax.add_feature(cfeature.RIVERS)
 
 gridlines = ax.gridlines(draw_labels=True, linestyle='--', color='gray')
-gridlines.top_labels = False    # 위쪽 경도 눈금 숨김
-gridlines.right_labels = False  # 오른쪽 위도 눈금 숨김
+gridlines.top_labels = False       # 위쪽 경도 눈금 숨김
+gridlines.right_labels = False     # 오른쪽 위도 눈금 숨김
 
 # 3) 마커 크기 · 색: 앞 셀의 sizes, colors 사용
 
@@ -373,7 +393,8 @@ ax.set_title('전 세계 지진 분포 (USGS 데이터, Cartopy)')
 
 # 5) 범례: 빈 산점도로 대표 규모 표시
 legend_elements = []
-for mag_val, color_val in zip([3, 4, 5, 6, 7], ['green', 'blue', 'yellow', 'orange', 'red']):
+for mag_val, color_val in zip([3, 4, 5, 6, 7],
+                              ['green', 'blue', 'yellow', 'orange', 'red']):
     legend_elements.append(plt.scatter(
         [], [],
         c=color_val,
@@ -384,9 +405,11 @@ for mag_val, color_val in zip([3, 4, 5, 6, 7], ['green', 'blue', 'yellow', 'oran
         linewidth=0.5
     ))
 
-ax.legend(handles=legend_elements, title='규모', loc='lower left', bbox_to_anchor=(0.02, 0.05))
+ax.legend(handles=legend_elements, title='규모', loc='lower left',
+          bbox_to_anchor=(0.02, 0.05))
 
-du.save_figure(plt.gcf(), os.path.join(proj_dir, "05_02_Visualizing_global_seismic_belts_02"))
+du.save_figure(plt.gcf(),
+               os.path.join(proj_dir, "05_02_Visualizing_global_seismic_belts_02"))
 plt.show()
 
 print(f"지도에 표시된 지진 수: {len(df1_clean)}")

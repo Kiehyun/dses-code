@@ -11,10 +11,10 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>III-12. SkyBoT으로 소행성 찾기</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/03-32/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅲ-287">Ⅲ-287</a> <a href="#code-Ⅲ-288">Ⅲ-288</a> <a href="#code-Ⅲ-289">Ⅲ-289</a> <a href="#code-Ⅲ-290">Ⅲ-290</a> <a href="#code-Ⅲ-291">Ⅲ-291</a> <a href="#code-Ⅲ-292">Ⅲ-292</a> <a href="#code-Ⅲ-293">Ⅲ-293</a> <a href="#code-Ⅲ-294">Ⅲ-294</a> <a href="#code-Ⅲ-295">Ⅲ-295</a> <a href="#code-Ⅲ-296">Ⅲ-296</a> <a href="#code-Ⅲ-297">Ⅲ-297</a> <a href="#code-Ⅲ-298">Ⅲ-298</a> <a href="#code-Ⅲ-299">Ⅲ-299</a> <a href="#code-Ⅲ-300">Ⅲ-300</a> <a href="#code-Ⅲ-301">Ⅲ-301</a> <a href="#code-Ⅲ-302">Ⅲ-302</a> <a href="#code-Ⅲ-303">Ⅲ-303</a> <a href="#code-Ⅲ-304">Ⅲ-304</a> <a href="#code-Ⅲ-305">Ⅲ-305</a> <a href="#code-Ⅲ-306">Ⅲ-306</a> <a href="#code-Ⅲ-307">Ⅲ-307</a> <a href="#code-Ⅲ-308">Ⅲ-308</a> <a href="#code-Ⅲ-309">Ⅲ-309</a></p>
-<h2 id="code-Ⅲ-287">code Ⅲ-287. <button class="copy">복사</button></h2><pre><code>import os
+<p class="jump"><a href="#code-Ⅲ-293">Ⅲ-293</a> <a href="#code-Ⅲ-294">Ⅲ-294</a> <a href="#code-Ⅲ-295">Ⅲ-295</a> <a href="#code-Ⅲ-296">Ⅲ-296</a> <a href="#code-Ⅲ-297">Ⅲ-297</a> <a href="#code-Ⅲ-298">Ⅲ-298</a> <a href="#code-Ⅲ-299">Ⅲ-299</a> <a href="#code-Ⅲ-300">Ⅲ-300</a> <a href="#code-Ⅲ-301">Ⅲ-301</a> <a href="#code-Ⅲ-302">Ⅲ-302</a> <a href="#code-Ⅲ-303">Ⅲ-303</a> <a href="#code-Ⅲ-304">Ⅲ-304</a> <a href="#code-Ⅲ-305">Ⅲ-305</a> <a href="#code-Ⅲ-306">Ⅲ-306</a> <a href="#code-Ⅲ-307">Ⅲ-307</a> <a href="#code-Ⅲ-308">Ⅲ-308</a> <a href="#code-Ⅲ-309">Ⅲ-309</a> <a href="#code-Ⅲ-310">Ⅲ-310</a> <a href="#code-Ⅲ-311">Ⅲ-311</a> <a href="#code-Ⅲ-312">Ⅲ-312</a> <a href="#code-Ⅲ-313">Ⅲ-313</a> <a href="#code-Ⅲ-314">Ⅲ-314</a> <a href="#code-Ⅲ-315">Ⅲ-315</a> <a href="#code-Ⅲ-316">Ⅲ-316</a></p>
+<h2 id="code-Ⅲ-293">code Ⅲ-293. <button class="copy">복사</button></h2><pre><code>import os
 from pathlib import Path</code></pre>
-<h2 id="code-Ⅲ-288">code Ⅲ-288. <button class="copy">복사</button></h2><pre><code># 파일 이름과 파일 ID를 리스트로 저장
+<h2 id="code-Ⅲ-294">code Ⅲ-294. <button class="copy">복사</button></h2><pre><code># 파일 이름과 파일 ID를 리스트로 저장
 files = [
     {&quot;fname&quot;: (&quot;0000481-EMITA_LIGHT_R_2023-11-13-15-09-08_150sec_&quot;
                &quot;GSON300_STF-8300M_-29c_1bin.fit&quot;),
@@ -28,8 +28,8 @@ files = [
 for file in files:
     du.download(f&quot;https://drive.google.com/uc?id={file[&#x27;fid&#x27;]}&quot;,
                 proj_dir / file[&quot;fname&quot;])</code></pre>
-<h2 id="code-Ⅲ-289">code Ⅲ-289. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;fit*&quot;)</code></pre>
-<h2 id="code-Ⅲ-290">code Ⅲ-290. <button class="copy">복사</button></h2><pre><code>from astropy.io import fits
+<h2 id="code-Ⅲ-295">code Ⅲ-295. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;fit*&quot;)</code></pre>
+<h2 id="code-Ⅲ-296">code Ⅲ-296. <button class="copy">복사</button></h2><pre><code>from astropy.io import fits
 
 fpath = Path(fpaths[0])
 hdul = fits.open(str(fpath))
@@ -37,7 +37,7 @@ for k in [&quot;NAXIS1&quot;, &quot;NAXIS2&quot;, &quot;DATE-OBS&quot;, &quot;EX
     if k in hdul[0].header:
         print(f&quot;{k:9s} = {hdul[0].header[k]}&quot;)
 print(&quot;data :&quot;, hdul[0].data.dtype, hdul[0].data.shape)</code></pre>
-<h2 id="code-Ⅲ-291">code Ⅲ-291. <button class="copy">복사</button></h2><pre><code>from astropy import units as u
+<h2 id="code-Ⅲ-297">code Ⅲ-297. <button class="copy">복사</button></h2><pre><code>from astropy import units as u
 from astropy.coordinates import SkyCoord, EarthLocation, AltAz
 
 # 관측소
@@ -48,41 +48,41 @@ observatory_code = &quot;P64&quot;
 #####################################################################
 # `astropy.SkyCoord` 객체에 공통으로 쓰는 인수
 SKYC_KW = dict(unit=u.deg, frame=&#x27;icrs&#x27;)</code></pre>
-<h2 id="code-Ⅲ-292">code Ⅲ-292. <button class="copy">복사</button></h2><pre><code>#######################################################
+<h2 id="code-Ⅲ-298">code Ⅲ-298. <button class="copy">복사</button></h2><pre><code>#######################################################
 # 망원경과 CCD
-if hdul[0].header[&quot;CCDNAME&quot;] == &quot;STF-8300M&quot; :
-    val_figsize=(7.5, 5.6)
+if hdul[0].header[&quot;CCDNAME&quot;] == &quot;STF-8300M&quot;:
+    val_figsize = (7.5, 5.6)
     gain = 0.37
     rdnoise = 9.3
     pix_size = 5.4 * u.um
     val_fraction = 0.035
 
-if hdul[0].header[&quot;CCDNAME&quot;] == &quot;STX-16803&quot; :
-    val_figsize=(7.5, 6.8)
+if hdul[0].header[&quot;CCDNAME&quot;] == &quot;STX-16803&quot;:
+    val_figsize = (7.5, 6.8)
     gain = 1.27
     rdnoise = 9.0
     pix_size = 9 * u.um
     val_fraction = 0.0455
 
-if hdul[0].header[&quot;OPTIC&quot;] == &quot;GSON300&quot; :
+if hdul[0].header[&quot;OPTIC&quot;] == &quot;GSON300&quot;:
     focal_length = 1200 * u.mm
 
-if hdul[0].header[&quot;OPTIC&quot;] == &quot;RiLA600&quot; :
+if hdul[0].header[&quot;OPTIC&quot;] == &quot;RiLA600&quot;:
     focal_length = 3000 * u.mm
 
 print(&quot;rdnoise, gain, pix_size, focal_length :&quot;, rdnoise, gain, pix_size,
       focal_length)</code></pre>
-<h2 id="code-Ⅲ-293">code Ⅲ-293. <button class="copy">복사</button></h2><pre><code>#######################################################
+<h2 id="code-Ⅲ-299">code Ⅲ-299. <button class="copy">복사</button></h2><pre><code>#######################################################
 # PIXSCALE
 if &#x27;PIXSCALE&#x27; in hdul[0].header:
     PIX2ARCSEC = hdul[0].header[&#x27;PIXSCALE&#x27;]
-else :  # 화소 크기(um, 비닝 반영)와 초점 거리(mm)로 계산
+else:                    # 화소 크기(um, 비닝 반영)와 초점 거리(mm)로 계산
     PIX2ARCSEC = (206.265 * hdul[0].header[&#x27;XPIXSZ&#x27;]
                   / hdul[0].header[&#x27;FOCALLEN&#x27;])
 
-PIX2ARCSEC = PIX2ARCSEC # * u.arcsec / u.pixel
+PIX2ARCSEC = PIX2ARCSEC  # * u.arcsec / u.pixel
 print(&quot;PIX2ARCSEC :&quot;, PIX2ARCSEC)</code></pre>
-<h2 id="code-Ⅲ-294">code Ⅲ-294. <button class="copy">복사</button></h2><pre><code>#######################################################
+<h2 id="code-Ⅲ-300">code Ⅲ-300. <button class="copy">복사</button></h2><pre><code>#######################################################
 # FWHM 초기 추정값(화소)
 FWHM_INIT = 6
 
@@ -93,16 +93,17 @@ R_OUT = 6*FWHM_INIT   # 고리(annulus) 바깥쪽 반지름
 
 Mag_UP = 16
 #######################################################</code></pre>
-<h2 id="code-Ⅲ-295">code Ⅲ-295. <button class="copy">복사</button></h2><pre><code>from astropy.time import Time
-# 관측 시각을 정하기 위해 관측 시간과 노출 시간 확인
+<h2 id="code-Ⅲ-301">code Ⅲ-301. <button class="copy">복사</button></h2><pre><code>from astropy.time import Time
+# 관측 시각을 정하기 위해 관측 시작 시각과 노출 시간 확인
 t_start = Time(hdul[0].header[&#x27;DATE-OBS&#x27;], format=&#x27;isot&#x27;)
 t_expos = hdul[0].header[&#x27;EXPTIME&#x27;] * u.s
-t_middle = t_start + t_expos / 2 # 시작 시각 + 노출 시간의 절반
+t_middle = t_start + t_expos / 2  # 시작 시각 + 노출 시간의 절반
 print(f&quot;t_start: {t_start}, t_expos: {t_expos}, t_middle: {t_middle}&quot;)</code></pre>
-<h2 id="code-Ⅲ-296">code Ⅲ-296. <button class="copy">복사</button></h2><pre><code># 위치 보정 여부 확인 — Ⅲ-06 「FITS 파일 천체 위치 보정」에서 만든 du.checkPSolve(dses_utils)
+<h2 id="code-Ⅲ-302">code Ⅲ-302. <button class="copy">복사</button></h2><pre><code># 위치 보정 여부 확인 — Ⅲ-06 「FITS 파일 천체 위치 보정」에서 만든
+# du.checkPSolve(dses_utils)
 SOLVE, ASTAP, LOCAL = du.checkPSolve(str(fpath))
 print(&quot;SOLVE, ASTAP, LOCAL :&quot;, SOLVE, ASTAP, LOCAL)</code></pre>
-<h2 id="code-Ⅲ-297">code Ⅲ-297. <button class="copy">복사</button></h2><pre><code>from astropy.wcs import WCS
+<h2 id="code-Ⅲ-303">code Ⅲ-303. <button class="copy">복사</button></h2><pre><code>from astropy.wcs import WCS
 
 wcs = WCS(hdul[0].header)
 
@@ -114,7 +115,8 @@ cent_coord = SkyCoord(cent.ra, cent.dec, **SKYC_KW)
 # 망원경이 가리킨 좌표에서 영상 중심까지 하늘에서 잰 어긋남
 # (spherical_offsets_to: 적경 방향은 cos(적위), 방위각 방향은 cos(고도)를 곱한 각거리)
 tel_coord = SkyCoord(hdul[0].header[&#x27;RA&#x27;], hdul[0].header[&#x27;DEC&#x27;], **SKYC_KW)
-offset_RA, offset_DEC = [o.to(u.arcmin) for o in tel_coord.spherical_offsets_to(cent_coord)]
+offset_RA, offset_DEC = [o.to(u.arcmin)
+                         for o in tel_coord.spherical_offsets_to(cent_coord)]
 
 altaz = AltAz(obstime=t_middle, location=Suwon)
 cent_aa = cent_coord.transform_to(altaz)
@@ -127,15 +129,17 @@ print(f&quot;image center (RA, DEC): ({cent_coord.ra:.03f}, &quot;
 print(f&quot;telescope center (RA, DEC): ({tel_coord.ra:.03f}, {tel_coord.dec:.03f})&quot;)
 print(f&quot;offset (RA cos DEC, DEC): ({offset_RA:.03f}, {offset_DEC:.03f})&quot;)
 print(f&quot;offset (AZ cos ALT, ALT): ({offset_AZ:.03f}, {offset_ALT:.03f})&quot;)</code></pre>
-<h2 id="code-Ⅲ-298">code Ⅲ-298. <button class="copy">복사</button></h2><pre><code>import requests
+<h2 id="code-Ⅲ-304">code Ⅲ-304. <button class="copy">복사</button></h2><pre><code>import requests
 import pandas as pd
 from astropy.coordinates import Angle
 from astroquery.imcce import Skybot
 
 def jpl_sb_ident(center, half_width, epoch, mpc_code=&quot;P64&quot;, vmag_lim=20):
-    &quot;&quot;&quot;JPL SB Ident API로 시야 안 소행성 목록을 받아 SkyBoT과 같은 열 이름으로 돌려줌&quot;&quot;&quot;
+    &quot;&quot;&quot;JPL SB Ident API로 시야 안 소행성 목록을 받아 SkyBoT과 같은 열 이름으로
+    돌려줌&quot;&quot;&quot;
     ra = center.ra.to_string(unit=u.hourangle, sep=&quot;-&quot;, precision=1, pad=True)
-    dec = center.dec.to_string(unit=u.deg, sep=&quot;-&quot;, precision=0, pad=True, alwayssign=True)
+    dec = center.dec.to_string(unit=u.deg, sep=&quot;-&quot;, precision=0, pad=True,
+                               alwayssign=True)
     # 음수 적위는 M
     dec = dec.replace(&quot;-&quot;, &quot;M&quot;, 1) if dec.startswith(&quot;-&quot;) else dec.lstrip(&quot;+&quot;)
     params = {&quot;sb-kind&quot;: &quot;a&quot;, &quot;mpc-code&quot;: mpc_code,
@@ -149,40 +153,65 @@ def jpl_sb_ident(center, half_width, epoch, mpc_code=&quot;P64&quot;, vmag_lim=2
     rows = data.get(&quot;data_second_pass&quot;) or []
     df = pd.DataFrame(rows, columns=data.get(&quot;fields_second&quot;))
     if df.empty:
-        return pd.DataFrame(columns=[&quot;Number&quot;, &quot;Name&quot;, &quot;RA&quot;, &quot;DEC&quot;, &quot;V&quot;, &quot;RA_rate&quot;, &quot;DEC_rate&quot;])
+        return pd.DataFrame(columns=[&quot;Number&quot;, &quot;Name&quot;, &quot;RA&quot;, &quot;DEC&quot;, &quot;V&quot;, &quot;RA_rate&quot;,
+                                     &quot;DEC_rate&quot;])
     name = df[&quot;Object name&quot;].str.extract(r&quot;^(?:(\d+)\s+)?([^(]*?)\s*(?:\((.+)\))?$&quot;)
     out = pd.DataFrame({
         &quot;Number&quot;: name[0].fillna(name[2]),                 # 번호가 없으면 임시 부호
         &quot;Name&quot;: name[1].where(name[1] != &quot;&quot;, name[2]),
         &quot;RA&quot;: Angle(df[&quot;Astrometric RA (hh:mm:ss)&quot;], unit=u.hourangle).deg,
         &quot;DEC&quot;: Angle(df[&#x27;Astrometric Dec (dd mm\&#x27;ss&quot;)&#x27;].str.replace(&quot;&#x27;&quot;, &quot;m&quot;)
-                     .str.replace(&#x27;&quot;&#x27;, &quot;s&quot;).str.replace(&quot; &quot;, &quot;d&quot;, n=1), unit=u.deg).deg,
+                     .str.replace(&#x27;&quot;&#x27;, &quot;s&quot;).str.replace(&quot; &quot;, &quot;d&quot;, n=1),
+                     unit=u.deg).deg,
         &quot;V&quot;: pd.to_numeric(df[&quot;Visual magnitude (V)&quot;], errors=&quot;coerce&quot;),
-        &quot;RA_rate&quot;: pd.to_numeric(df[&#x27;RA rate (&quot;/h)&#x27;], errors=&quot;coerce&quot;),    # cos δ 곱한 값
+        # cos δ 곱한 값
+        &quot;RA_rate&quot;: pd.to_numeric(df[&#x27;RA rate (&quot;/h)&#x27;], errors=&quot;coerce&quot;),
         &quot;DEC_rate&quot;: pd.to_numeric(df[&#x27;Dec rate (&quot;/h)&#x27;], errors=&quot;coerce&quot;),
     })
     return out
 
 try:
     results_ast = Skybot.cone_search(cent_coord, 30*u.arcmin, t_middle,
-                                     find_comets=False)   # 혜성은 빼고 소행성만
+                                     find_comets=False)    # 혜성은 빼고 소행성만
     df_ast = results_ast.to_pandas()
     print(&quot;SkyBoT에서 받은 소행성:&quot;, len(df_ast))
-except Exception as e:                       # 서버 오류 · 주소 변경 등
+except Exception as e:                                     # 서버 오류 · 주소 변경 등
     print(f&quot;SkyBoT 응답 없음({type(e).__name__}) → JPL SB Ident로 대신 조회&quot;)
     df_ast = jpl_sb_ident(cent_coord, 30*u.arcmin, t_middle,
                           mpc_code=observatory_code)
     print(&quot;JPL SB Ident에서 받은 소행성:&quot;, len(df_ast))
-df_ast[[&quot;Number&quot;, &quot;Name&quot;, &quot;RA&quot;, &quot;DEC&quot;, &quot;V&quot;]].head(10)   # 앞의 10개만 표시</code></pre>
-<h2 id="code-Ⅲ-299">code Ⅲ-299. <button class="copy">복사</button></h2><pre><code>df_targ = df_ast[df_ast[&#x27;V&#x27;] &lt; Mag_UP]
+df_ast[[&quot;Number&quot;, &quot;Name&quot;, &quot;RA&quot;, &quot;DEC&quot;, &quot;V&quot;]].head(10)      # 앞의 10개만 표시</code></pre>
+<h2 id="code-Ⅲ-305">code Ⅲ-305. <button class="copy">복사</button></h2><pre><code>df_targ = df_ast[df_ast[&#x27;V&#x27;] &lt; Mag_UP]
 df_targ = df_targ.sort_values(by=[&#x27;V&#x27;])
 df_targ = df_targ.reset_index(drop=True)
 df_targ[[&quot;Number&quot;, &quot;Name&quot;, &quot;RA&quot;, &quot;DEC&quot;, &quot;V&quot;]]</code></pre>
-<h2 id="code-Ⅲ-300">code Ⅲ-300. <button class="copy">복사</button></h2><pre><code>import pandas as pd
+<h2 id="code-Ⅲ-306">code Ⅲ-306. <button class="copy">복사</button></h2><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+print(df_ast[&quot;Type&quot;].value_counts().to_string())   # 무리별 개수
+
+rate = np.hypot(df_ast[&quot;RA_rate&quot;], df_ast[&quot;DEC_rate&quot;])   # 빠르기 (″/h)
+fig, ax = plt.subplots(figsize=(8, 3))
+ax.scatter(df_ast[&quot;heliodist&quot;], rate, s=15, color=&quot;gray&quot;)
+for num in [&quot;182&quot;, &quot;481&quot;]:                               # 엘자, 에미타
+    i = df_ast.index[df_ast[&quot;Number&quot;].astype(str) == num][0]
+    ax.scatter(df_ast.loc[i, &quot;heliodist&quot;], rate[i], s=40, color=&quot;r&quot;)
+    ax.annotate(f&quot;{num} {df_ast.loc[i, &#x27;Name&#x27;]}&quot;,
+                (df_ast.loc[i, &quot;heliodist&quot;], rate[i]),
+                xytext=(6, -4), textcoords=&quot;offset points&quot;, fontsize=9)
+ax.set_xscale(&quot;log&quot;)
+ax.set_xticks([2, 3, 5, 10, 20, 40], [&quot;2&quot;, &quot;3&quot;, &quot;5&quot;, &quot;10&quot;, &quot;20&quot;, &quot;40&quot;])
+ax.set_xlabel(&quot;태양에서의 거리 (au)&quot;)
+ax.set_ylabel(&quot;하늘에서 움직이는 빠르기 (″/h)&quot;)
+ax.set_title(&quot;시야 안 소행성의 거리와 빠르기&quot;)
+ax.grid(alpha=0.3)
+plt.show()</code></pre>
+<h2 id="code-Ⅲ-307">code Ⅲ-307. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 from astroquery.jplhorizons import Horizons
 
 def small_body_ephem(number, epochs, centers):
-    &quot;&quot;&quot;Horizons 천체력 표. Horizons가 응답하지 않으면 JPL SB Ident로 위치·밝기·빠르기만 받음&quot;&quot;&quot;
+    &quot;&quot;&quot;Horizons 천체력 표. Horizons가 응답하지 않으면 JPL SB Ident로
+    위치·밝기·빠르기만 받음&quot;&quot;&quot;
     try:
         eph = Horizons(id=number,
                        id_type=&quot;smallbody&quot;,      # 499(화성) 같은 대형 천체 ID와 혼동 방지
@@ -190,12 +219,15 @@ def small_body_ephem(number, epochs, centers):
                        epochs=[t.jd for t in epochs]).ephemerides()
         return eph.to_pandas()
     except Exception as e:                       # 서버 오류 등
-        print(f&quot;Horizons 응답 없음({type(e).__name__}) → JPL SB Ident로 대신 조회({number})&quot;)
+        print(f&quot;Horizons 응답 없음({type(e).__name__}) → &quot;
+              f&quot;JPL SB Ident로 대신 조회({number})&quot;)
         rows = []
         for t, c in zip(epochs, centers):
-            d = jpl_sb_ident(c, 30 * u.arcmin, t, mpc_code=observatory_code, vmag_lim=25)
+            d = jpl_sb_ident(c, 30 * u.arcmin, t, mpc_code=observatory_code,
+                             vmag_lim=25)
             r = d[d[&quot;Number&quot;] == str(number)].iloc[0]
-            rows.append({&quot;targetname&quot;: f&quot;{number} {r[&#x27;Name&#x27;]}&quot;, &quot;datetime_str&quot;: t.isot,
+            rows.append({&quot;targetname&quot;: f&quot;{number} {r[&#x27;Name&#x27;]}&quot;,
+                         &quot;datetime_str&quot;: t.isot,
                          &quot;RA&quot;: r[&quot;RA&quot;], &quot;DEC&quot;: r[&quot;DEC&quot;], &quot;V&quot;: r[&quot;V&quot;],
                          &quot;RA_rate&quot;: r[&quot;RA_rate&quot;], &quot;DEC_rate&quot;: r[&quot;DEC_rate&quot;]})
         return pd.DataFrame(rows)
@@ -209,10 +241,11 @@ else:
     df_targ_eph = df_targ_eph.reset_index(drop=True)
     df_targ_eph = pd.concat([df_targ, df_targ_eph], axis=1)
     print(df_targ_eph[[&quot;Number&quot;, &quot;targetname&quot;, &quot;datetime_str&quot;]])</code></pre>
-<h2 id="code-Ⅲ-301">code Ⅲ-301. <button class="copy">복사</button></h2><pre><code>duplicated_columns_list = []
+<h2 id="code-Ⅲ-308">code Ⅲ-308. <button class="copy">복사</button></h2><pre><code>duplicated_columns_list = []
 list_of_all_columns = list(df_targ_eph.columns)
 for column in list_of_all_columns:
-    if list_of_all_columns.count(column) &gt; 1 and not column in duplicated_columns_list:
+    if (list_of_all_columns.count(column) &gt; 1
+            and not column in duplicated_columns_list):
         duplicated_columns_list.append(column)
 duplicated_columns_list
 
@@ -221,19 +254,19 @@ for column in duplicated_columns_list:
     list_of_all_columns[list_of_all_columns.index(column)] = column + &#x27;_1&#x27;
 
 df_targ_eph.columns = list_of_all_columns
-#print(df_targ_eph.columns)
+# print(df_targ_eph.columns)
 df_targ_eph.to_csv(f&quot;{proj_dir}/{fpath.stem}_AST_Mag{Mag_UP}.csv&quot;)
-df_targ_eph.dropna(subset = [&#x27;RA&#x27;, &#x27;DEC&#x27;, &#x27;V&#x27;, &#x27;RA_1&#x27;, &#x27;DEC_1&#x27;, &#x27;V_1&#x27;],
+df_targ_eph.dropna(subset=[&#x27;RA&#x27;, &#x27;DEC&#x27;, &#x27;V&#x27;, &#x27;RA_1&#x27;, &#x27;DEC_1&#x27;, &#x27;V_1&#x27;],
                    inplace=True)
 df_targ_eph[[&#x27;RA&#x27;, &#x27;DEC&#x27;, &#x27;V&#x27;, &#x27;RA_1&#x27;, &#x27;DEC_1&#x27;, &#x27;V_1&#x27;]]</code></pre>
-<h2 id="code-Ⅲ-302">code Ⅲ-302. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅲ-309">code Ⅲ-309. <button class="copy">복사</button></h2><pre><code>import numpy as np
 pos_pix_targ_init = SkyCoord(df_targ_eph[&#x27;RA&#x27;]*u.deg, df_targ_eph[&quot;DEC&quot;]*u.deg,
                         **SKYC_KW).to_pixel(wcs, origin=0, mode=&#x27;wcs&#x27;)
 pos_pix_targ_init = np.array(pos_pix_targ_init).T
 print(&quot;pos_pix_targ_init:&quot;, pos_pix_targ_init)</code></pre>
-<h2 id="code-Ⅲ-303">code Ⅲ-303. <button class="copy">복사</button></h2><pre><code># 영상 표시 함수 znorm · zimshow · norm_imshow는 Ⅲ-04 「FITS 파일
+<h2 id="code-Ⅲ-310">code Ⅲ-310. <button class="copy">복사</button></h2><pre><code># 영상 표시 함수 znorm · zimshow · norm_imshow는 Ⅲ-04 「FITS 파일
 # 다루기」에서 설명했고 dses_utils에 들어 있음(du.zimshow 등으로 부름)</code></pre>
-<h2 id="code-Ⅲ-304">code Ⅲ-304. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import CircularAperture as CAp
+<h2 id="code-Ⅲ-311">code Ⅲ-311. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import CircularAperture as CAp
 from photutils.aperture import CircularAnnulus as CAn
 import matplotlib.pyplot as plt
 
@@ -270,8 +303,8 @@ else:
 
     axs.annotate(f&quot;{df_targ_eph[[&#x27;Number&#x27;, &#x27;RA&#x27;, &#x27;DEC&#x27;, &#x27;V&#x27;]]}&quot;,
             xy=(0, 0), xytext=(0, -0.1), xycoords=&#x27;axes fraction&#x27;,
-            va=&#x27;top&#x27;, ha=&#x27;left&#x27;, fontsize = 8)
-plt.colorbar(im, ax = axs, fraction=val_fraction, pad=0.04)
+            va=&#x27;top&#x27;, ha=&#x27;left&#x27;, fontsize=8)
+plt.colorbar(im, ax=axs, fraction=val_fraction, pad=0.04)
 plt.suptitle(f&quot;fname: {fpath.name}&quot;, fontsize=10)
 
 info = (f&quot;image center (RA, DEC): ({cent_coord.ra:.03f}, &quot;
@@ -280,37 +313,45 @@ info = (f&quot;image center (RA, DEC): ({cent_coord.ra:.03f}, &quot;
         f&quot;offset (RA cos DEC, DEC): ({offset_RA:.03f}, {offset_DEC:.03f})\n&quot;
         f&quot;offset (AZ cos ALT, ALT): ({offset_AZ:.03f}, {offset_ALT:.03f})&quot;)
 axs.annotate(info, xy=(0, 0), xytext=(0.6, -0.1), xycoords=&#x27;axes fraction&#x27;,
-            va=&#x27;top&#x27;, ha=&#x27;left&#x27;, fontsize = 8)
+            va=&#x27;top&#x27;, ha=&#x27;left&#x27;, fontsize=8)
 plt.tight_layout()
 plt.savefig(proj_dir / f&quot;{fpath.stem}_AST_Mag{Mag_UP}.png&quot;)
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-305">code Ⅲ-305. <button class="copy">복사</button></h2><pre><code>from astropy.nddata import Cutout2D
+<h2 id="code-Ⅲ-312">code Ⅲ-312. <button class="copy">복사</button></h2><pre><code>from astropy.nddata import Cutout2D
 from photutils.centroids import centroid_com
 from astropy.stats import sigma_clipped_stats</code></pre>
-<h2 id="code-Ⅲ-306">code Ⅲ-306. <button class="copy">복사</button></h2><pre><code>if df_targ.empty:
+<h2 id="code-Ⅲ-313">code Ⅲ-313. <button class="copy">복사</button></h2><pre><code>if df_targ.empty:
     pass
 else:
     cutsizes = 49
     for i, row in df_targ_eph.iterrows():
-        try :
+        try:
             # 1. 소행성 영역 잘라 내기
             cut_hdu = Cutout2D(
-                        data = hdul[0].data,
-                        position = (pos_pix_targ_init[i]),
-                        size=(cutsizes, cutsizes) #CCD 영역 잘라내기
+                        data=hdul[0].data,
+                        position=(pos_pix_targ_init[i]),
+                        size=(cutsizes, cutsizes)              # CCD 영역 잘라내기
                         )
             avg, med, std = sigma_clipped_stats(cut_hdu.data)  # 기본값은 3σ, 5회 반복
 
+            # 조각의 화소 좌표로 그린다(전체 영상 WCS는 조각과 맞지 않음)
             fig, axs = plt.subplots(1, 2, figsize=(7.5, 3.8),
-                        subplot_kw={&#x27;projection&#x27;: wcs},
                         sharex=False, sharey=False, gridspec_kw=None)
 
             im0 = du.zimshow(axs[0], cut_hdu.data)
-            axs[0].plot((cutsizes-1)/2, (cutsizes-1)/2, &#x27;rx&#x27;)   # 중심 인덱스(49 px → 24)
-            axs[0].set_ylabel(&#x27;pixels&#x27;)
+            # 중심 인덱스(49 px → 24)
+            axs[0].plot((cutsizes-1)/2, (cutsizes-1)/2, &#x27;rx&#x27;)
+            for ax in axs:
+                ax.set_xlabel(&#x27;x (pixel)&#x27;)
+                ax.set_ylabel(&#x27;y (pixel)&#x27;)
             axs[0].grid(ls=&#x27;:&#x27;)
             axs[0].set_title(f&#x27;Asteroid area image&#x27;, fontsize=9)
-            axs[0].annotate(   f&quot;mean: {np.mean(cut_hdu.data):.01f}, std: {np.std(cut_hdu.data):.01f} \nmax: {np.max(cut_hdu.data):.01f}, min: {np.min(cut_hdu.data):.01f} \nNumber of Pixel: {np.shape(cut_hdu.data)[0]:.0f}x{np.shape(cut_hdu.data)[1]:.0f}&quot;,
+            axs[0].annotate(f&quot;mean: {np.mean(cut_hdu.data):.01f}, &quot;
+                            f&quot;std: {np.std(cut_hdu.data):.01f} \n&quot;
+                            f&quot;max: {np.max(cut_hdu.data):.01f}, &quot;
+                            f&quot;min: {np.min(cut_hdu.data):.01f} \n&quot;
+                            f&quot;Number of Pixel: {np.shape(cut_hdu.data)[0]:.0f}&quot;
+                            f&quot;x{np.shape(cut_hdu.data)[1]:.0f}&quot;,
                 xy=(0, 0), xytext=(0.1, -0.30), xycoords=&#x27;axes fraction&#x27;,
                 va=&#x27;top&#x27;, ha=&#x27;left&#x27;, fontsize=8)
             plt.colorbar(im0, ax=axs[0], label=&quot;ADU&quot;,
@@ -319,7 +360,7 @@ else:
             # 2. 중심의 dx, dy 구하기
             thresh_3sig = med + 3 * std
             mask_3sig = (cut_hdu.data &lt; thresh_3sig)
-            center = centroid_com(data = cut_hdu.data, mask = mask_3sig)
+            center = centroid_com(data=cut_hdu.data, mask=mask_3sig)
 
             centerdx = center[0] - ((cutsizes-1)/2)
             centerdy = center[1] - ((cutsizes-1)/2)
@@ -329,13 +370,15 @@ else:
             im1 = axs[1].imshow(mask_3sig.astype(int), origin=&quot;lower&quot;)
             axs[1].imshow(cut_hdu.data, alpha=0.4, origin=&quot;lower&quot;)
             axs[0].plot(*center, &#x27;rx&#x27;)
-            axs[1].annotate(f&quot;center: {center[0]:.02f}, {center[1]:.02f}\ncenter dx, dy: {centerdx:.02f}, {centerdy:.02f}&quot;,
+            axs[1].annotate(f&quot;center: {center[0]:.02f}, {center[1]:.02f}\n&quot;
+                            f&quot;center dx, dy: {centerdx:.02f}, {centerdy:.02f}&quot;,
                     xy=(0, 0), xytext=(0.01, -0.30), xycoords=&#x27;axes fraction&#x27;,
                     va=&#x27;top&#x27;, ha=&#x27;left&#x27;, fontsize=8)
 
             plt.colorbar(im1, ax=axs[1], label=&quot;mask&quot;,
                         fraction=0.0455, pad=0.04)
-            plt.suptitle(f&quot;{fpath.name}\nasteroid No.{i}: {row[&#x27;targetname&#x27;]}, \n{row[&#x27;datetime_str&#x27;]}, V_mag {row[&#x27;V&#x27;]}&quot;,
+            plt.suptitle(f&quot;{fpath.name}\nasteroid No.{i}: {row[&#x27;targetname&#x27;]}, \n&quot;
+                         f&quot;{row[&#x27;datetime_str&#x27;]}, V_mag {row[&#x27;V&#x27;]}&quot;,
                         fontsize=9)
 
             plt.tight_layout()
@@ -345,14 +388,14 @@ else:
         except Exception as err:
             print(&quot;Err :&quot;, err)
             continue</code></pre>
-<h2 id="code-Ⅲ-307">code Ⅲ-307. <button class="copy">복사</button></h2><pre><code>fpath2 = Path(fpaths[1])                                   # 약 3시간 20분 뒤 영상
+<h2 id="code-Ⅲ-314">code Ⅲ-314. <button class="copy">복사</button></h2><pre><code>fpath2 = Path(fpaths[1])                                   # 약 3시간 20분 뒤 영상
 hdul2 = fits.open(str(fpath2))
 wcs2 = WCS(hdul2[0].header)
 t_middle2 = (Time(hdul2[0].header[&quot;DATE-OBS&quot;], format=&quot;isot&quot;)
              + hdul2[0].header[&quot;EXPTIME&quot;] * u.s / 2)
 dt = (t_middle2 - t_middle).to(u.hour)
 print(f&quot;첫 영상 {t_middle.isot}, 둘째 영상 {t_middle2.isot}, 간격 {dt:.2f}&quot;)</code></pre>
-<h2 id="code-Ⅲ-308">code Ⅲ-308. <button class="copy">복사</button></h2><pre><code>from photutils.centroids import centroid_sources, centroid_2dg
+<h2 id="code-Ⅲ-315">code Ⅲ-315. <button class="copy">복사</button></h2><pre><code>from photutils.centroids import centroid_sources, centroid_2dg
 
 def measure(data, w, ra, dec):
     &quot;&quot;&quot;예보 위치 둘레에서 소행성 중심을 찾아 하늘 좌표로 돌려줌&quot;&quot;&quot;
@@ -370,20 +413,24 @@ for _, row in df_targ_eph.iterrows():
     c2 = measure(hdul2[0].data, wcs2, eph[&quot;RA&quot;][1], eph[&quot;DEC&quot;][1])
     pred1 = SkyCoord(eph[&quot;RA&quot;][0] * u.deg, eph[&quot;DEC&quot;][0] * u.deg)
     pred2 = SkyCoord(eph[&quot;RA&quot;][1] * u.deg, eph[&quot;DEC&quot;][1] * u.deg)
-    dra = ((c2.ra - c1.ra) * np.cos(c1.dec)).to(u.arcsec)    # 적경 방향 이동(cos δ 곱함)
+    # 적경 방향 이동(cos δ 곱함)
+    dra = ((c2.ra - c1.ra) * np.cos(c1.dec)).to(u.arcsec)
     ddec = (c2.dec - c1.dec).to(u.arcsec)
     name = row[&quot;targetname&quot;].split(&quot; (&quot;)[0]
     tracks[name] = (c1, c2)
     rows.append({&quot;name&quot;: name,
                  &quot;move (arcsec)&quot;: c1.separation(c2).arcsec,
-                 &quot;RA rate meas&quot;: (dra / dt).value, &quot;RA rate JPL&quot;: eph[&quot;RA_rate&quot;].mean(),
-                 &quot;DEC rate meas&quot;: (ddec / dt).value, &quot;DEC rate JPL&quot;: eph[&quot;DEC_rate&quot;].mean(),
+                 &quot;RA rate meas&quot;: (dra / dt).value,
+                 &quot;RA rate JPL&quot;: eph[&quot;RA_rate&quot;].mean(),
+                 &quot;DEC rate meas&quot;: (ddec / dt).value,
+                 &quot;DEC rate JPL&quot;: eph[&quot;DEC_rate&quot;].mean(),
                  &quot;O-C 1 (arcsec)&quot;: c1.separation(pred1).arcsec,
                  &quot;O-C 2 (arcsec)&quot;: c2.separation(pred2).arcsec})
 
 df_move = pd.DataFrame(rows).round(2)
 df_move</code></pre>
-<h2 id="code-Ⅲ-309">code Ⅲ-309. <button class="copy">복사</button></h2><pre><code>fig, axs = plt.subplots(len(tracks), 2, figsize=(7.5, 3.4 * len(tracks)), squeeze=False)
+<h2 id="code-Ⅲ-316">code Ⅲ-316. <button class="copy">복사</button></h2><pre><code>fig, axs = plt.subplots(len(tracks), 2, figsize=(7.5, 3.4 * len(tracks)),
+                        squeeze=False)
 for k, (name, (c1, c2)) in enumerate(tracks.items()):
     mid = SkyCoord((c1.ra + c2.ra) / 2, (c1.dec + c2.dec) / 2)   # 두 위치의 가운데
     for j, (h, w, here, other, t) in enumerate([(hdul, wcs, c1, c2, t_middle),

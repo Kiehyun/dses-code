@@ -107,7 +107,7 @@ t3 = Time(t3_string, format=&#x27;isot&#x27;)
 print(&quot;t3 :&quot;, t3)
 print(&quot;t3.format: &quot;, t3.format)
 
-t3_jd = t3.jd  # 율리우스일
+t3_jd = t3.jd    # 율리우스일
 print(&quot;t3_jd :&quot;, t3_jd)
 print(&quot;type(t3_jd): &quot;, type(t3_jd))
 
@@ -251,25 +251,31 @@ from zoneinfo import ZoneInfo
 from starplot import MapPlot, Projection, Star, _
 from starplot.styles import PlotStyle, extensions
 
-plt.rcParams.update({&#x27;figure.max_open_warning&#x27;: 0})  # 그림 여러 장을 열 때의 경고 끄기
+# 그림 여러 장을 열 때의 경고 끄기
+plt.rcParams.update({&#x27;figure.max_open_warning&#x27;: 0})
 
-tz = ZoneInfo(&quot;Asia/Seoul&quot;)  # pytz의 timezone을 tzinfo=에 넣으면 LMT(+08:28)가 붙음
+tz = ZoneInfo(&quot;Asia/Seoul&quot;)                                           # pytz는 LMT가 붙음
 
 print(f&quot;timezone : {tz}&quot;)
 
 dt = datetime(2023, 7, 13, 22, 0, tzinfo=tz)
-print(f&quot;관측 시각 : {dt.isoformat()}&quot;)  # +09:00 확인
+print(f&quot;관측 시각 : {dt.isoformat()}&quot;)                                # +09:00 확인
+
+# 별 · 별자리 이름 글자 크기(성도가 작게 인쇄되므로 기본보다 크게)
+LABELS = {&quot;star&quot;: {&quot;label&quot;: {&quot;font_size&quot;: 40}},
+          &quot;constellation_labels&quot;: {&quot;font_size&quot;: 30}}
 
 # 성도 설정
 p = MapPlot(
-    projection=Projection.ZENITH,  # 천정 투영
-    lat=37.363484,                 # 관측 위치
+    projection=Projection.ZENITH,                                     # 천정 투영
+    lat=37.363484,                                                    # 관측 위치
     lon=127.836394,
     dt=dt,
     style=PlotStyle().extend(
         extensions.BLUE_MEDIUM,
+        LABELS,
     ),
-    resolution=3600,  # 해상도(픽셀)
+    resolution=3600,                                                  # 해상도(화소)
     autoscale=True,
 )
 p.horizon()
@@ -286,6 +292,7 @@ p.constellation_labels()
     dt=dt,
     style=PlotStyle().extend(
         extensions.BLUE_GOLD,
+        LABELS,                    # 앞 셀의 글자 크기
     ),
     resolution=3600,
     autoscale=True,
@@ -298,13 +305,13 @@ p.galaxies(where=[_.magnitude &lt; 9], true_size=False, labels=None)
 p.open_clusters(where=[_.magnitude &lt; 9], true_size=False, labels=None)
 
 p.constellation_borders()
-p.ecliptic()               # 황도(태양이 지나는 길)
+p.ecliptic()                       # 황도(태양이 지나는 길)
 p.celestial_equator()
 p.milky_way()
 
 # Mel 111(머리털자리 성단) 표시
 p.marker(
-    ra=12.36 * 15,  # 적경: 시 → 도
+    ra=12.36 * 15,                 # 적경: 시 → 도
     dec=25.85,
     style={
         &quot;marker&quot;: {
@@ -320,7 +327,7 @@ p.marker(
         },
         &quot;label&quot;: {
             &quot;zorder&quot;: 200,
-            &quot;font_size&quot;: 22,
+            &quot;font_size&quot;: 40,
             &quot;font_weight&quot;: &quot;bold&quot;,
             &quot;font_color&quot;: &quot;hsl(44, 70%, 64%)&quot;,
             &quot;font_alpha&quot;: 1,

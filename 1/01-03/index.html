@@ -37,7 +37,7 @@ y</code></pre>
 <h2 id="code-Ⅰ-4">code Ⅰ-4. <button class="copy">복사</button></h2><pre><code>y1      =      &#x27;Hello world&#x27;  # = 앞뒤의 공백은 상관없음
 y1</code></pre>
 <h2 id="code-Ⅰ-5">code Ⅰ-5. <button class="copy">복사</button></h2><pre><code>class = &#x27;Hello world&#x27;  # class는 예약어라 식별자로 쓸 수 없음</code></pre>
-<h2 id="code-Ⅰ-6">code Ⅰ-6. <button class="copy">복사</button></h2><pre><code>print(&#x27;괄호 안의 글자가 그대로 출력됩니다.&#x27;)  # 괄호 안의 내용 출력
+<h2 id="code-Ⅰ-6">code Ⅰ-6. <button class="copy">복사</button></h2><pre><code>print(&#x27;괄호 안의 글자가 그대로 출력됩니다.&#x27;)      # 괄호 안의 내용 출력
 y = &#x27;Hello world&#x27;
 y                                                 # 마지막 줄이 아니면 출력되지 않음
 print(y)                                          # print()는 항상 출력
@@ -54,7 +54,7 @@ print(&quot;type(c): &quot;, type(c), &quot;c: &quot;, c)
 print(&quot;type(d): &quot;, type(d), &quot;d: &quot;, d)
 print(&quot;type(e): &quot;, type(e), &quot;e: &quot;, e)
 
-hungry = True  # 불(bool)
+hungry = True   # 불(bool)
 need_coffee = False
 print(&quot;type(hungry): &quot;, type(hungry), &quot;hungry: &quot;, hungry)
 print(&quot;type(need_coffee): &quot;, type(need_coffee), &quot;need_coffee: &quot;, need_coffee)</code></pre>
@@ -65,24 +65,24 @@ print(type(my_value1))
 print(my_value2)
 my_value3 = &#x27;&quot;I love programming in Python.&quot;&#x27;  # 작은따옴표 안에 큰따옴표
 print(my_value3)</code></pre>
-<h2 id="code-Ⅰ-9">code Ⅰ-9. <button class="copy">복사</button></h2><pre><code>my_value4 = &#x27;\&#x27;I love programming in Python.\&#x27;&#x27;  # \&#x27;는 따옴표 문자(이스케이프 문자)
+<h2 id="code-Ⅰ-9">code Ⅰ-9. <button class="copy">복사</button></h2><pre><code>my_value4 = &#x27;\&#x27;I love programming in Python.\&#x27;&#x27;          # \&#x27;는 따옴표 문자(이스케이프 문자)
 print(my_value4)
 my_value5 = &quot;\n\t   Hello      wo\nrld!   \n\n\t\nBye.&quot;  # \n 줄바꿈, \t 탭
 print(my_value5)</code></pre>
-<h2 id="code-Ⅰ-10">code Ⅰ-10. <button class="copy">복사</button></h2><pre><code>my_value5 =&quot;&quot;&quot;MIRANDA
+<h2 id="code-Ⅰ-10">code Ⅰ-10. <button class="copy">복사</button></h2><pre><code>my_value5 = &quot;&quot;&quot;MIRANDA
 O, wonder!
 How many goodly creatures are there here!
 How beauteous mankind is! O brave new world
 That has such people in&#x27;t!&quot;&quot;&quot;
 print(&quot;my_value5 :&quot;, my_value5)
 
-my_value6 =&#x27;&#x27;&#x27;MIRANDA
+my_value6 = &#x27;&#x27;&#x27;MIRANDA
 O, wonder!
 How many goodly creatures are there here!
 How beauteous mankind is! O brave new world
 That has such people in&#x27;t!&#x27;&#x27;&#x27;
 print(&quot;my_value6 :&quot;, my_value6)</code></pre>
-<h2 id="code-Ⅰ-11">code Ⅰ-11. <button class="copy">복사</button></h2><pre><code>text_add1 = &#x27;abc&#x27; + &#x27; &#x27; +&#x27;def&#x27;
+<h2 id="code-Ⅰ-11">code Ⅰ-11. <button class="copy">복사</button></h2><pre><code>text_add1 = &#x27;abc&#x27; + &#x27; &#x27; + &#x27;def&#x27;
 print(&quot;text_add1 :&quot;, text_add1)
 
 text_add2 = &quot;=+&quot;*5  # 문자열 5번 반복
@@ -90,20 +90,21 @@ print(&quot;text_add2 :&quot;, text_add2)</code></pre>
 <h2 id="code-Ⅰ-12">code Ⅰ-12. <button class="copy">복사</button></h2><pre><code>our_string = &#x27;python is the best language ever&#x27;
 print(&quot;our_string.capitalize() :&quot;, our_string.capitalize())  # 첫 글자를 대문자로
 filename = &#x27;../data/PTF_d022683_f02_c06_u000114210_p12_refimg.fits&#x27;
-print(&quot;filename.endswith(&#x27;fits&#x27;) :&quot;, filename.endswith(&#x27;fits&#x27;))  # &#x27;fits&#x27;로 끝나는지 확인
-our_string =&#x27;python is the best language ever&#x27;
-print(&quot;our_string.find(&#x27;the&#x27;) :&quot;, our_string.find(&#x27;the&#x27;))  # &#x27;the&#x27;가 처음 나오는 위치
-print(&quot;our_string.split(&#x27; &#x27;) :&quot;, our_string.split(&#x27; &#x27;))  # 공백 기준으로 나눠 리스트로</code></pre>
+# &#x27;fits&#x27;로 끝나는지 확인
+print(&quot;filename.endswith(&#x27;fits&#x27;) :&quot;, filename.endswith(&#x27;fits&#x27;))
+our_string = &#x27;python is the best language ever&#x27;
+print(&quot;our_string.find(&#x27;the&#x27;) :&quot;, our_string.find(&#x27;the&#x27;))    # &#x27;the&#x27;가 처음 나오는 위치
+print(&quot;our_string.split(&#x27; &#x27;) :&quot;, our_string.split(&#x27; &#x27;))      # 공백 기준으로 나눠 리스트로</code></pre>
 <h2 id="code-Ⅰ-13">code Ⅰ-13. <button class="copy">복사</button></h2><pre><code>z = 10
-print (&#x27;I am a fan of the number: &#x27; + z)  # 정수와 문자열은 더할 수 없음 → TypeError</code></pre>
+print(&#x27;I am a fan of the number: &#x27; + z)  # 정수와 문자열은 더할 수 없음 → TypeError</code></pre>
 <h2 id="code-Ⅰ-14">code Ⅰ-14. <button class="copy">복사</button></h2><pre><code>z = 10
-print (&#x27;I am a fan of the number: &#x27; + str(z))  # str()로 문자열 변환 후 결합</code></pre>
-<h2 id="code-Ⅰ-15">code Ⅰ-15. <button class="copy">복사</button></h2><pre><code>decimalValue, stringValue, floatValue = 42, &#x27;Hello&#x27;, 3.14  # 여러 변수에 한 번에 할당
-print (&#x27;출력 예:&#x27;, decimalValue, stringValue, floatValue)  # (1) 쉼표로 나열
-print (&#x27;출력 예: %d %s %f&#x27; % (decimalValue, stringValue, floatValue))  # (2) % 연산자
+print(&#x27;I am a fan of the number: &#x27; + str(z))  # str()로 문자열 변환 후 결합</code></pre>
+<h2 id="code-Ⅰ-15">code Ⅰ-15. <button class="copy">복사</button></h2><pre><code>decimalValue, stringValue, floatValue = 42, &#x27;Hello&#x27;, 3.14             # 여러 변수 동시 할당
+print(&#x27;출력 예:&#x27;, decimalValue, stringValue, floatValue)              # (1) 쉼표로 나열
+print(&#x27;출력 예: %d %s %f&#x27; % (decimalValue, stringValue, floatValue))  # (2) % 연산자
 # (3) format() 메서드
-print (&#x27;출력 예: {0:d} {1:s} {2:f}&#x27;.format(decimalValue, stringValue, floatValue))
-print (f&#x27;출력 예: {decimalValue} {stringValue} {floatValue}&#x27;)  # (4) f-string</code></pre>
+print(&#x27;출력 예: {0:d} {1:s} {2:f}&#x27;.format(decimalValue, stringValue, floatValue))
+print(f&#x27;출력 예: {decimalValue} {stringValue} {floatValue}&#x27;)          # (4) f-string</code></pre>
 <h2 id="code-Ⅰ-16">code Ⅰ-16. <button class="copy">복사</button></h2><pre><code>print(&quot;4 + 10 =&quot;, 4 + 10)
 print(&quot;4 - 10 =&quot;, 4 - 10)
 print(&quot;5 * 10 =&quot;, 5 * 10)
@@ -111,14 +112,14 @@ print(&quot;5 / 10 =&quot;, 5 / 10)
 print(&quot;10 % 4 =&quot;, 10 % 4)
 print(&quot;2**3 =&quot;, 2**3)</code></pre>
 <h2 id="code-Ⅰ-17">code Ⅰ-17. <button class="copy">복사</button></h2><pre><code>print(&quot;abs(9) :&quot;, abs(9))
-print(&quot;divmod(8, 4) :&quot;, divmod(8, 4))              # (몫, 나머지) 튜플
+print(&quot;divmod(8, 4) :&quot;, divmod(8, 4))               # (몫, 나머지) 튜플
 print(&quot;pow(2, 3) :&quot;, pow(2, 3))
-print(&quot;pow(2, 3, 5) :&quot;, pow(2, 3, 5))              # (2**3) % 5
-print(&quot;round(3.14159) :&quot;, round(3.14159))
+print(&quot;pow(2, 3, 5) :&quot;, pow(2, 3, 5))               # (2**3) % 5
+print(&quot;round(3.14159) :&quot;, round(3.14159))           # .5는 짝수 쪽으로: round(2.5) → 2
 print(&quot;round(3.14159, 2) :&quot;, round(3.14159, 2))
-print(&quot;round(3.14159, -2) :&quot;, round(3.14159, -2))  # 십의 자리에서 반올림
+print(&quot;round(3.14159, -2) :&quot;, round(3.14159, -2))   # 십의 자리에서 반올림
 print(&quot;divmod(9, 4) :&quot;, divmod(9, 4))</code></pre>
-<h2 id="code-Ⅰ-18">code Ⅰ-18. <button class="copy">복사</button></h2><pre><code>print(&quot;8 &gt; 10 :&quot;, 8 &gt; 10 )
+<h2 id="code-Ⅰ-18">code Ⅰ-18. <button class="copy">복사</button></h2><pre><code>print(&quot;8 &gt; 10 :&quot;, 8 &gt; 10)
 print(&quot;256 &lt; 725:&quot;, 256 &lt; 725)
 print(&quot;10 == 10 :&quot;, 10 == 10)
 print(&quot;10 != 10 :&quot;, 10 != 10)
@@ -126,9 +127,9 @@ print(&quot;10 == 10 + 1 :&quot;, 10 == 10 + 1)
 print(&quot;type(8 &gt; 10) :&quot;, type(8 &gt; 10))  # 비교 결과는 불(bool)</code></pre>
 <h2 id="code-Ⅰ-19">code Ⅰ-19. <button class="copy">복사</button></h2><pre><code>print(&quot;10 == 10 and 10 &gt; 10 :&quot;, 10 == 10 and 10 &gt; 10)
 print(&quot;10 == 10 or 10 &gt; 10 :&quot;, 10 == 10 or 10 &gt; 10)
-print(&quot;not(10 == 10) :&quot;, not(10 == 10))
-print(&quot;not(10 == 10 and 10 &gt; 10) :&quot;, not(10 == 10 and 10 &gt; 10))
-print(&quot;not(10 == 10 or 10 &gt; 10) :&quot;, not(10 == 10 or 10 &gt; 10))</code></pre>
+print(&quot;not(10 == 10) :&quot;, not (10 == 10))
+print(&quot;not(10 == 10 and 10 &gt; 10) :&quot;, not (10 == 10 and 10 &gt; 10))
+print(&quot;not(10 == 10 or 10 &gt; 10) :&quot;, not (10 == 10 or 10 &gt; 10))</code></pre>
 <h2 id="code-Ⅰ-20">code Ⅰ-20. <button class="copy">복사</button></h2><pre><code>myLst = []
 print(&quot;myLst: &quot;, myLst)
 print(&quot;type(myLst):&quot;, type(myLst))
@@ -145,14 +146,14 @@ my_newLst1 = [&#x27;new_item1&#x27;, &#x27;new_item2&#x27;, [1, 2, 3, 4], &#x27;
 print(&quot;my_newLst1: &quot;, my_newLst1)</code></pre>
 <h2 id="code-Ⅰ-22">code Ⅰ-22. <button class="copy">복사</button></h2><pre><code>myStrLst = [&#x27;Hello&#x27;, &#x27;Python&#x27;, &#x27;lists&#x27;] 
 print(&quot;len(myStrLst): &quot;, len(myStrLst))
-print(&quot;myStrLst[2]: &quot;,  myStrLst[2])    # 인덱스는 0부터
-print(&quot;myStrLst[-1]: &quot;,  myStrLst[-1])  # 음수 인덱스는 뒤에서부터
+print(&quot;myStrLst[2]: &quot;,  myStrLst[2])             # 인덱스는 0부터
+print(&quot;myStrLst[-1]: &quot;,  myStrLst[-1])           # 음수 인덱스는 뒤에서부터
 
 my_newLst2 = [1, 2, 3, [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]]
 print(&quot;my_newLst2[-1][0]: &quot;, my_newLst2[-1][0])  # 마지막 원소(리스트)의 첫 원소</code></pre>
-<h2 id="code-Ⅰ-23">code Ⅰ-23. <button class="copy">복사</button></h2><pre><code>print(&quot;myStrLst[0:2]: &quot;, myStrLst[0:2])  # 시작 인덱스는 포함, 끝 인덱스는 제외
-print(&quot;myStrLst[:2]: &quot;, myStrLst[:2])    # 시작 생략 → 처음부터
-print(&quot;myStrLst[1:]: &quot;, myStrLst[1:])    # 끝 생략 → 끝까지
+<h2 id="code-Ⅰ-23">code Ⅰ-23. <button class="copy">복사</button></h2><pre><code>print(&quot;myStrLst[0:2]: &quot;, myStrLst[0:2])          # 시작 인덱스는 포함, 끝 인덱스는 제외
+print(&quot;myStrLst[:2]: &quot;, myStrLst[:2])            # 시작 생략 → 처음부터
+print(&quot;myStrLst[1:]: &quot;, myStrLst[1:])            # 끝 생략 → 끝까지
 
 myStrLst_copy = myStrLst[:]                      # 리스트 사본
 print(&quot;myStrLst_copy: &quot;, myStrLst_copy)
@@ -175,20 +176,20 @@ print(&quot;anotherLst:&quot;, anotherLst)
 anotherLst.insert(2, newLst2)  # 리스트 전체가 원소 하나로 들어감(중첩 리스트)
 print(&quot;anotherLst(insert 뒤):&quot;, anotherLst)
 
-newLst3 = [&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;,&#x27;d&#x27;,&#x27;e&#x27;,&#x27;f&#x27;]
+newLst3 = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;, &#x27;f&#x27;]
 print(&quot;newLst3:&quot;, newLst3)
 del newLst3[2]
 print(&quot;newLst3(del 뒤):&quot;, newLst3)
 
-newLst4 = [&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;,&#x27;d&#x27;,&#x27;e&#x27;,&#x27;f&#x27;]
+newLst4 = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;, &#x27;f&#x27;]
 print(&quot;newLst4:&quot;, newLst4)
-newLst4.remove(&#x27;e&#x27;)  # 값 &#x27;e&#x27;를 찾아 삭제
+newLst4.remove(&#x27;e&#x27;)            # 값 &#x27;e&#x27;를 찾아 삭제
 print(&quot;newLst4(remove 뒤):&quot;, newLst4)
 
 newLst5 = [&#x27;h&#x27;, &#x27;i&#x27;, &#x27;j&#x27;, &#x27;k&#x27;, &#x27;l&#x27;, &#x27;m&#x27;, &#x27;n&#x27;, &#x27;o&#x27;, &#x27;p&#x27;]
-newLst5.extend([&#x27;q&#x27;, &#x27;r&#x27;])  # 다른 리스트의 원소를 끝에 추가
+newLst5.extend([&#x27;q&#x27;, &#x27;r&#x27;])     # 다른 리스트의 원소를 끝에 추가
 print(&quot;newLst5:&quot;, newLst5)</code></pre>
-<h2 id="code-Ⅰ-25">code Ⅰ-25. <button class="copy">복사</button></h2><pre><code>myTuple1 = ()  # 빈 튜플
+<h2 id="code-Ⅰ-25">code Ⅰ-25. <button class="copy">복사</button></h2><pre><code>myTuple1 = ()                     # 빈 튜플
 print(&quot;len(myTuple1):&quot;, len(myTuple1))
 print(&quot;myTuple1:&quot;, myTuple1)
 
@@ -200,20 +201,23 @@ print(&quot;myDic1:&quot;, myDic1)
 print(&quot;len(myDic1):&quot;, len(myDic1))
 
 # 감마선 폭발(GRB) 천체 정보
-myDic2 = {&#x27;name&#x27;: &#x27;GRB 130702A&#x27;, &#x27;redshift&#x27;: 0.145, &#x27;ra&#x27;: (14, 29, 14.78), &#x27;dec&#x27;: (15, 46, 26.4)}
+myDic2 = {&#x27;name&#x27;: &#x27;GRB 130702A&#x27;, &#x27;redshift&#x27;: 0.145, &#x27;ra&#x27;: (14, 29, 14.78),
+          &#x27;dec&#x27;: (15, 46, 26.4)}
 print(&quot;myDic2:&quot;, myDic2)
 print(&quot;len(myDic2):&quot;, len(myDic2))
 print(&quot;myDic2[&#x27;ra&#x27;]:&quot;, myDic2[&#x27;ra&#x27;])    # 적경(시, 분, 초)
 print(&quot;myDic2[&#x27;dec&#x27;]:&quot;, myDic2[&#x27;dec&#x27;])  # 적위(도, 분, 초)
 
-myDic3 = {&#x27;name&#x27;: &#x27;GRB 130702A&#x27;, &#x27;redshift&#x27;: 0.145, &#x27;ra&#x27;: (14, 29, 14.78), &#x27;dec&#x27;: (15, 46, 26.4)}
+myDic3 = {&#x27;name&#x27;: &#x27;GRB 130702A&#x27;, &#x27;redshift&#x27;: 0.145, &#x27;ra&#x27;: (14, 29, 14.78),
+          &#x27;dec&#x27;: (15, 46, 26.4)}
 print(&quot;myDic3:&quot;, myDic3)
 myDic3[&#x27;url&#x27;] = &#x27;http://gcn.gsfc.nasa.gov/other/130702A.gcn3&#x27;
 print(&quot;myDic3(&#x27;url&#x27; 추가 뒤):&quot;, myDic3)
 
-myDic4 = {&#x27;name&#x27;: &#x27;GRB 130702A&#x27;, &#x27;redshift&#x27;: 0.145, &#x27;ra&#x27;: (14, 29, 14.78), &#x27;dec&#x27;: (15, 46, 26.4)}
+myDic4 = {&#x27;name&#x27;: &#x27;GRB 130702A&#x27;, &#x27;redshift&#x27;: 0.145, &#x27;ra&#x27;: (14, 29, 14.78),
+          &#x27;dec&#x27;: (15, 46, 26.4)}
 print(&quot;myDic4:&quot;, myDic4)
-del myDic4[&#x27;name&#x27;]  # 키 &#x27;name&#x27;과 그 값 삭제
+del myDic4[&#x27;name&#x27;]                      # 키 &#x27;name&#x27;과 그 값 삭제
 print(&quot;myDic4(&#x27;name&#x27; 삭제 뒤):&quot;, myDic4)</code></pre>
 <h2 id="code-Ⅰ-27">code Ⅰ-27. <button class="copy">복사</button></h2><pre><code>myDic5 = {1: &#x27;a&#x27;, 2: &#x27;b&#x27;, 1: &#x27;c&#x27;}  # 키 1이 중복됨
 print(&quot;myDic5:&quot;, myDic5)           # 마지막 값만 남음</code></pre>
@@ -240,8 +244,10 @@ else:
 학생정보 = {&#x27;이름&#x27;: &#x27;박영희&#x27;, &#x27;학년&#x27;: 3, &#x27;성적&#x27;: &#x27;A&#x27;, &#x27;동아리&#x27;: &#x27;축구부&#x27;}
 print(&quot;-&quot;*20)
 print(&quot;&#x27;이름&#x27; 키가 존재하는가?:&quot;, &#x27;이름&#x27; in 학생정보)
-print(&quot;&#x27;이름&#x27; 키가 없고 &#x27;학년&#x27; 키가 있는가?:&quot;, (not &#x27;이름&#x27; in 학생정보) and &#x27;학년&#x27; in 학생정보)
-print(&quot;&#x27;이름&#x27;과 &#x27;전화번호&#x27; 키가 모두 없는가?:&quot;, (not &#x27;이름&#x27; in 학생정보) and (not &#x27;전화번호&#x27; in 학생정보))
+print(&quot;&#x27;이름&#x27; 키가 없고 &#x27;학년&#x27; 키가 있는가?:&quot;,
+      (not &#x27;이름&#x27; in 학생정보) and &#x27;학년&#x27; in 학생정보)
+print(&quot;&#x27;이름&#x27;과 &#x27;전화번호&#x27; 키가 모두 없는가?:&quot;,
+      (not &#x27;이름&#x27; in 학생정보) and (not &#x27;전화번호&#x27; in 학생정보))
 
 if &#x27;이름&#x27; in 학생정보:
     print(&#x27;학생의 이름 정보가 있습니다&#x27;)
@@ -254,8 +260,10 @@ else:
 날씨정보 = {&#x27;온도&#x27;: 25, &#x27;습도&#x27;: 60, &#x27;풍속&#x27;: 5, &#x27;강수확률&#x27;: 30}
 print(&quot;-&quot;*20)
 print(&quot;&#x27;온도&#x27; 정보가 있는가?:&quot;, &#x27;온도&#x27; in 날씨정보)
-print(&quot;&#x27;온도&#x27; 정보가 없고 &#x27;습도&#x27; 정보가 있는가?:&quot;, (not &#x27;온도&#x27; in 날씨정보) and &#x27;습도&#x27; in 날씨정보)
-print(&quot;&#x27;온도&#x27;와 &#x27;기압&#x27; 정보가 모두 없는가?:&quot;, (not &#x27;온도&#x27; in 날씨정보) and (not &#x27;기압&#x27; in 날씨정보))
+print(&quot;&#x27;온도&#x27; 정보가 없고 &#x27;습도&#x27; 정보가 있는가?:&quot;,
+      (not &#x27;온도&#x27; in 날씨정보) and &#x27;습도&#x27; in 날씨정보)
+print(&quot;&#x27;온도&#x27;와 &#x27;기압&#x27; 정보가 모두 없는가?:&quot;,
+      (not &#x27;온도&#x27; in 날씨정보) and (not &#x27;기압&#x27; in 날씨정보))
 
 if &#x27;온도&#x27; in 날씨정보:
     print(&#x27;현재 온도 정보를 확인할 수 있습니다&#x27;)
@@ -268,21 +276,21 @@ for i in test_list:
     print(i)
 
 print(&quot;-&quot;*20)
-for i in range(0, 5, 1):  # 0, 1, 2, 3, 4
-    print (&quot;value = &quot;, i)
+for i in range(0, 5, 1):        # 0, 1, 2, 3, 4
+    print(&quot;value = &quot;, i)
 
 print(&quot;-&quot;*20)
-for i in range(4, 10):  # 4, 5, ..., 9
-    print (i)
+for i in range(4, 10):          # 4, 5, ..., 9
+    print(i)
 
 print(&quot;-&quot;*20)
 for i in range(2001, 2010, 2):  # 2001, 2003, ..., 2009
-    print (i**2)
+    print(i**2)
 
 print(&quot;-&quot;*20)
-for i in range(1, 10, 2):  # 1부터 9까지 홀수
-    print(i, end=&quot; &quot;)  # 줄바꿈 대신 공백</code></pre>
-<h2 id="code-Ⅰ-30">code Ⅰ-30. <button class="copy">복사</button></h2><pre><code>a = [1,2,3,4]
+for i in range(1, 10, 2):       # 1부터 9까지 홀수
+    print(i, end=&quot; &quot;)           # 줄바꿈 대신 공백</code></pre>
+<h2 id="code-Ⅰ-30">code Ⅰ-30. <button class="copy">복사</button></h2><pre><code>a = [1, 2, 3, 4]
 result1 = []
 for num in a:
     result1.append(num*3)  # 각 원소의 3배를 추가
@@ -291,12 +299,12 @@ print(&quot;result1 :&quot;, result1)
 
 print(&quot;-&quot;*20)
 # 리스트 컴프리헨션: 구구단 2~9단의 곱
-result2 = [x*y for x in range(2,10) for y in range(1,10)]
+result2 = [x*y for x in range(2, 10) for y in range(1, 10)]
 print(&quot;result2 :&quot;, result2)</code></pre>
 <h2 id="code-Ⅰ-31">code Ⅰ-31. <button class="copy">복사</button></h2><pre><code>a = 1
 while a &lt; 5:
     a = a * 2
-    print (a)
+    print(a)
 
 print(&quot;-&quot;*20)
 treeHit = 0  # 나무를 찍은 횟수
@@ -305,15 +313,15 @@ while treeHit &lt; 3:
     print(&quot;나무를 %d번 찍었습니다.&quot; % treeHit)
     if treeHit == 3:
         print(&quot;나무 넘어갑니다.&quot;)</code></pre>
-<h2 id="code-Ⅰ-32">code Ⅰ-32. <button class="copy">복사</button></h2><pre><code>coffee = 3    # 커피 재고
+<h2 id="code-Ⅰ-32">code Ⅰ-32. <button class="copy">복사</button></h2><pre><code>coffee = 3                   # 커피 재고
 money = 30
-while money:  # 0이 아닌 수는 True로 평가
+while money:                 # 0이 아닌 수는 True로 평가
     print(&quot;돈을 받았으니 커피를 줍니다.&quot;)
     coffee = coffee - 1
     print(&quot;남은 커피의 양은 %d개입니다.&quot; % coffee)
     if coffee == 0:
         print(&quot;커피가 다 떨어졌습니다. 판매를 중지합니다.&quot;)
-        break  # while 반복문 종료
+        break                # while 반복문 종료
 print(&quot;-&quot;*20)
 a = 0
 while a &lt; 10:
@@ -329,7 +337,7 @@ while True:
 print(&quot;square(3) :&quot;, square(3))
 
 def powers(n):
-    return n**2, n**3  # 여러 값은 튜플로 반환
+    return n**2, n**3                           # 여러 값은 튜플로 반환
 print(&quot;powers(3) :&quot;, powers(3))
 
 def greet(name):
@@ -345,21 +353,21 @@ def calculate_area(width, height):
 print(&quot;넓이:&quot;, calculate_area(5, 10))
 
 # 같은 이름으로 다시 정의하면 앞의 함수를 덮어씀
-def calculate_area(radius):  # radius는 매개변수
-    return 3.14159 * radius ** 2  # 원주율 근삿값(math.pi로 대체 가능)
+def calculate_area(radius):                     # radius는 매개변수
+    return 3.14159 * radius ** 2                # 원주율 근삿값(math.pi로 대체 가능)
 
-print(&quot;원의 넓이:&quot;, calculate_area(5))  # 5는 인수</code></pre>
-<h2 id="code-Ⅰ-34">code Ⅰ-34. <button class="copy">복사</button></h2><pre><code>def add(a, b):  # a, b는 매개변수
+print(&quot;원의 넓이:&quot;, calculate_area(5))          # 5는 인수</code></pre>
+<h2 id="code-Ⅰ-34">code Ⅰ-34. <button class="copy">복사</button></h2><pre><code>def add(a, b):                            # a, b는 매개변수
     return a+b
-print(&quot;add(3, 4):&quot;, add(3, 4))  # 3, 4는 인수
+print(&quot;add(3, 4):&quot;, add(3, 4))            # 3, 4는 인수
 
-def fibonacci(seed, n):  # 피보나치 수열 만들기
+def fibonacci(seed, n):                   # 피보나치 수열 만들기
     while len(seed) &lt; n:
         seed.append(seed[-1] + seed[-2])  # 마지막 두 원소의 합을 추가
 
 # return 문 없음: 리스트를 직접 수정
-seed = [1, 1]        # 시작값
-fibonacci(seed, 10)  # 원소 10개까지 생성
+seed = [1, 1]                             # 시작값
+fibonacci(seed, 10)                       # 원소 10개까지 생성
 print(&quot;seed :&quot;, seed)</code></pre>
 <h2 id="code-Ⅰ-35">code Ⅰ-35. <button class="copy">복사</button></h2><pre><code>import math
 
@@ -378,10 +386,10 @@ def sinc(x):
     try:
         result = math.sin(x) / x
     except ZeroDivisionError:  # x = 0이면 0으로 나누기 오류
-        result = 1  # 극한값 sinc(0) = 1
+        result = 1             # 극한값 sinc(0) = 1
     return result
 
-print(&quot;sinc(0) :&quot;, sinc(0))  # 예외 처리로 1 반환
+print(&quot;sinc(0) :&quot;, sinc(0))    # 예외 처리로 1 반환
 print(&quot;sinc(0.20) :&quot;, sinc(0.20))</code></pre>
 <script>
 document.querySelectorAll('button.copy').forEach(function (b) {

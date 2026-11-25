@@ -1,13 +1,13 @@
 # 지구과학 데이터 사이언스 1 | II-04. 단진자 운동
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅱ-39.
+# %% code Ⅱ-44.
 import numpy as np
 import matplotlib.pyplot as plt
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 6))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 3.8))
 
-length = 1  # 진자 길이
+length = 1        # 진자 길이
 
 x = 1/np.sqrt(2)  # 45° 기울어진 추의 위치
 y = -1/np.sqrt(2)
@@ -36,8 +36,8 @@ plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "02_04_Simple_pendulum_motion_01"))
 plt.show()
 
-# %% code Ⅱ-40.
-fig, ax = plt.subplots(figsize=(8,8))
+# %% code Ⅱ-45.
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
 # 단진자 추의 (x, y) 좌표
 length = 1 
@@ -56,14 +56,15 @@ line, = ax.plot([], [], color='b', linewidth=2)
 center, = ax.plot(0, 0, 'ko', markersize=5)
 obj, = ax.plot([], [], 'ro', markersize=18)
 
-time_text = ax.text(-length-0.2, -length-0.2, '')  # 시간 표시 자리(애니메이션에서 사용)
+# 시간 표시 자리(애니메이션에서 사용)
+time_text = ax.text(-length-0.2, -length-0.2, '')
 line.set_data([0, x], [0, y])
 obj.set_data([x], [y])
 
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "02_04_Simple_pendulum_motion_02"))
 plt.show()
 
-# %% code Ⅱ-41.
+# %% code Ⅱ-46.
 import numpy as np
 from scipy.integrate import odeint
 
@@ -75,31 +76,31 @@ def odefun(Z, t, k):
     k: g/L (중력가속도/진자길이)
     """
     dZdt = np.zeros(2)
-    dZdt[0] = Z[1]               # dθ/dt = 각속도
-    dZdt[1] = -k * np.sin(Z[0])  # d²θ/dt² = -(g/L)sin(θ)
+    dZdt[0] = Z[1]                                          # dθ/dt = 각속도
+    dZdt[1] = -k * np.sin(Z[0])                             # d²θ/dt² = -(g/L)sin(θ)
     return dZdt
 
-init_angle = 45    # 도
-length = 1.0       # m
-k = 9.81 / length  # g/L
+init_angle = 45                                             # 도
+length = 1.0                                                # m
+k = 9.81 / length                                           # g/L
 
-t = np.linspace(0, 10, 100)                   # 0 ~ 10 s, 100개 시점
-Z0 = np.array([init_angle * np.pi / 180, 0])  # 초기 조건 [각도(라디안), 각속도]
+t = np.linspace(0, 10, 100)                                 # 0 ~ 10 s, 100개 시점
+Z0 = np.array([init_angle * np.pi / 180, 0])                # 초기 조건 [각도(rad), 각속도]
 
-Z = odeint(odefun, Z0, t, args=(k,))  # 미분방정식 수치 적분
+Z = odeint(odefun, Z0, t, args=(k,))                        # 미분방정식 수치 적분
 
 print(f"해의 개수: {len(Z)}")
 print(f"각도 변화 (처음 12개): {Z[:12, 0] * 180 / np.pi}")  # 라디안 → 도
 print(f"각속도 변화 (처음 12개): {Z[:12, 1]}")
 
-# %% code Ⅱ-42.
-fig, ax = plt.subplots(figsize=(8,8))
+# %% code Ⅱ-47.
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
 # 단진자 추의 (x, y) 좌표
-length = 1                             # 진자 길이
-angle = 45                             # 도
+length = 1                                       # 진자 길이
+angle = 45                                       # 도
 x = length*np.sin(np.radians(angle))
-y = -length*np.cos(np.radians(angle))  # 음수: 고정점 아래쪽
+y = -length*np.cos(np.radians(angle))            # 음수: 고정점 아래쪽
 
 ax.set(xlim=[-length-0.5, length+0.5], ylim=[-length-0.5, length-0.5])
 ax.set_aspect('equal', adjustable='box')
@@ -122,21 +123,21 @@ plt.show()
 x_values = []
 y_values = []
 
-for j in Z[:12] :
-    theta = j[0]  # 각도(라디안)
+for j in Z[:12]:
+    theta = j[0]                                 # 각도(라디안)
     x_values.append(length*np.sin(theta))
     y_values.append(-length*np.cos(theta))
 print("x_values :", x_values)
 print("y_values :", y_values)
 
-# %% code Ⅱ-43.
+# %% code Ⅱ-48.
 import matplotlib.pyplot as plt
 import numpy as np
 
 frames = range(1, 13)
 
-fig, axes = plt.subplots(3, 4, figsize=(12, 9))
-fig.suptitle('프레임별 추의 좌표', fontsize=16, fontweight='bold')
+fig, axes = plt.subplots(3, 4, figsize=(7.3, 5.5))
+fig.suptitle('프레임별 추의 좌표', fontsize=12, fontweight='bold')
 
 for i, (frame, x, y) in enumerate(zip(frames, x_values, y_values)):
     row = i // 4
@@ -144,7 +145,8 @@ for i, (frame, x, y) in enumerate(zip(frames, x_values, y_values)):
     ax = axes[row, col]
     
     # 고정점(원점)에서 추까지 화살표
-    ax.arrow(0, 0, x, y, head_width=0.05, head_length=0.05, fc='red', ec='red', linewidth=2)
+    ax.arrow(0, 0, x, y, head_width=0.05, head_length=0.05, fc='red', ec='red',
+             linewidth=2)
     ax.plot(x, y, 'ro', markersize=8)
     
     ax.set_xlim(-1.2, 1.2)
@@ -165,18 +167,18 @@ plt.subplots_adjust(top=0.93, bottom=0.1)
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "02_04_Simple_pendulum_motion_03"))
 plt.show()
 
-# %% code Ⅱ-44.
+# %% code Ⅱ-49.
 length = 1
 init_angle = 30
 k = 9.81/length
 
-tf, dt = 10, 0.05  # 끝 시각 · 시간 간격(s)
+tf, dt = 10, 0.05                                  # 끝 시각 · 시간 간격(s)
 t = np.arange(0, tf+dt, dt)
 
-Z0 = np.array([init_angle * np.pi / 180, 0])  # 초기 각도 30°로 다시 정함
+Z0 = np.array([init_angle * np.pi / 180, 0])       # 초기 각도 30°로 다시 정함
 Z = odeint(odefun, Z0, t, args=(k,))
 
-fig, ax = plt.subplots(figsize=(8,8))
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
 # 초기 각도의 추 위치
 theta_initial = init_angle * np.pi / 180
@@ -202,16 +204,16 @@ obj.set_data([x], [y])
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "02_04_Simple_pendulum_motion_04"))
 plt.show()
 
-# %% code Ⅱ-45.
+# %% code Ⅱ-50.
 def animate(i):
     """애니메이션의 각 프레임을 업데이트하는 함수"""
-    theta = Z[i, 0]              # i번째 시각의 각도
+    theta = Z[i, 0]                                # i번째 시각의 각도
     x = length*np.sin(theta)
     y = -length*np.cos(theta)
     line.set_data([0, x], [0, y])
     obj.set_data([x], [y])
     time_text.set_text('시각 = {:.1f} s'.format(t[i]))
-    return line, obj, time_text  # 다시 그릴 객체(blit=True)
+    return line, obj, time_text                    # 다시 그릴 객체(blit=True)
 
 from matplotlib.animation import FuncAnimation
 ani = FuncAnimation(fig, animate, frames=len(Z), 
@@ -224,7 +226,8 @@ import matplotlib.pyplot as plt
 matplotlib.rcParams['animation.embed_limit'] = 50  # MB(기본값 약 20 MB)
 matplotlib.rcParams['animation.writer'] = 'ffmpeg'
 
-print(f"애니메이션 임베드 제한 설정값: {matplotlib.rcParams['animation.embed_limit']} MB")
+print(f"애니메이션 임베드 제한 설정값: "
+      f"{matplotlib.rcParams['animation.embed_limit']} MB")
 
 from IPython.display import HTML
 # 1) JavaScript 애니메이션: 가볍고 대화형
@@ -237,7 +240,7 @@ HTML(ani.to_jshtml())
 # print(f"애니메이션 HTML 형식: {matplotlib.rcParams['animation.html']}")
 # HTML(ani.to_html5_video())
 
-# %% code Ⅱ-46.
+# %% code Ⅱ-51.
 class Pendulum(object):
     def __init__(self, length=1, init_angle=30, tf=10, dt=0.05):
         self.length = length
@@ -256,7 +259,7 @@ class Pendulum(object):
         dZdt[1] = -k * np.sin(Z[0])
         return dZdt
 
-fig, ax = plt.subplots(figsize=(8,8)) 
+fig, ax = plt.subplots(figsize=(5.5, 5.5)) 
 pend = Pendulum()
 length = pend.length
  
@@ -273,7 +276,7 @@ line, = ax.plot([], [], color='b', linewidth=2)
 obj, = ax.plot([], [], 'ro', markersize=18)
 time_text = ax.text(-length-0.2, -length-0.2, '')
 
-x = length*np.sin(pend.init_angle)   # 초기 각도의 추 위치
+x = length*np.sin(pend.init_angle)              # 초기 각도의 추 위치
 y = -length*np.cos(pend.init_angle)
 line.set_data([0, x], [0, y])
 obj.set_data([x], [y])
@@ -282,7 +285,7 @@ plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(proj_dir, "02_04_Simple_pendulum_motion_05"))
 plt.show()
 
-# %% code Ⅱ-47.
+# %% code Ⅱ-52.
 def animate(i):
     theta = pend.Z[i, 0]
     x = length*np.sin(theta)
@@ -302,7 +305,8 @@ import matplotlib.pyplot as plt
 matplotlib.rcParams['animation.embed_limit'] = 50  # MB(기본값 약 20 MB)
 matplotlib.rcParams['animation.writer'] = 'ffmpeg'
 
-print(f"애니메이션 임베드 제한 설정값: {matplotlib.rcParams['animation.embed_limit']} MB")
+print(f"애니메이션 임베드 제한 설정값: "
+      f"{matplotlib.rcParams['animation.embed_limit']} MB")
 
 from IPython.display import HTML
 # 1) JavaScript 애니메이션: 가볍고 대화형
@@ -315,7 +319,7 @@ HTML(ani.to_jshtml())
 # print(f"애니메이션 HTML 형식: {matplotlib.rcParams['animation.html']}")
 # HTML(ani.to_html5_video())
 
-# %% code Ⅱ-48.
+# %% code Ⅱ-53.
 # 애니메이션 저장
 fname = 'Simple_pendulum'
 

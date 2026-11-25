@@ -26,9 +26,9 @@ response = requests.get(url, params=params, timeout=180)
 response.raise_for_status()
 
 csv_file = DATA_DIR / "pbdb_trilobita_occurrences.csv"
-csv_file.write_bytes(response.content)   # 받은 그대로 저장(윈도우 줄바꿈 중복 방지)
+csv_file.write_bytes(response.content)    # 받은 그대로 저장(Windows 줄바꿈 중복 방지)
 
-# 내려받은 CSV를 DataFrame으로 읽기
+# 내려받은 CSV를 데이터프레임으로 읽기
 fossils = pd.read_csv(StringIO(response.text), low_memory=False)
 
 print(response.url)
@@ -55,7 +55,8 @@ print(f"좌표가 있는 데이터: {len(fossils_geo):,}")
 # %% code Ⅴ-15.
 # 국제 연대층서표(ICS v2026/06)의 고생대 기 경계 (Ma)
 period_edges = [251.902, 298.9, 358.86, 419.62, 443.1, 486.85, 538.8]
-period_names = ["페름기", "석탄기", "데본기", "실루리아기", "오르도비스기", "캄브리아기"]
+period_names = ["페름기", "석탄기", "데본기", "실루리아기", "오르도비스기",
+                "캄브리아기"]
 
 fossils["period"] = pd.cut(fossils["mid_ma"], bins=period_edges,
                            labels=period_names, right=False)
@@ -100,7 +101,8 @@ map_data = fossils_geo.sample(min(800, len(fossils_geo)), random_state=42)
 
 m = folium.Map(location=[20, 0], zoom_start=2, tiles="CartoDB positron")
 for row in map_data.itertuples(index=False):
-    popup = f"{row.accepted_name}<br>{row.early_interval}<br>{row.max_ma}-{row.min_ma} Ma"
+    popup = (f"{row.accepted_name}<br>{row.early_interval}<br>"
+             f"{row.max_ma}-{row.min_ma} Ma")
     folium.CircleMarker(
         [row.lat, row.lng], radius=3, color="darkred", fill=True,
         fill_opacity=0.6, popup=popup,

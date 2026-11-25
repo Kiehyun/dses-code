@@ -14,7 +14,8 @@ try:
         raise ValueError("Location not found. Please check the place name.")
     print("location_Suwon: {}".format(location_Suwon))
 except GeocoderInsufficientPrivileges:
-    print("Error: Insufficient privileges to access the geocoding service. Please check your usage or try again later.")
+    print("Error: Insufficient privileges to access the geocoding service. "
+          "Please check your usage or try again later.")
 except GeocoderTimedOut:
     print("Error: The geocoding service timed out. Please try again later.")
 except Exception as e:
@@ -40,7 +41,8 @@ print(f"city_London: {city_London}")
 # geopy로 얻은 수원의 위도 · 경도 사용
 from astral import LocationInfo
 
-city_Suwon = LocationInfo(place_Suwon, "Korea", "Asia/Seoul", location_Suwon.latitude, location_Suwon.longitude)
+city_Suwon = LocationInfo(place_Suwon, "Korea", "Asia/Seoul", location_Suwon.latitude,
+                          location_Suwon.longitude)
 
 print(f"type(city_Suwon): {type(city_Suwon)}")
 print(f"city_Suwon: {city_Suwon}")
@@ -55,7 +57,7 @@ print(f"city_Suwon.longitude: {city_Suwon.longitude}")
 from datetime import date
 from astral.sun import sun
 
-s = sun(city_Suwon.observer, date = date(2009, 3, 23),
+s = sun(city_Suwon.observer, date=date(2009, 3, 23),
         tzinfo=city_Suwon.timezone)
 
 print(f"type(s): {type(s)}")
@@ -81,13 +83,16 @@ city = LocationInfo("Seoul", "South Korea", "Asia/Seoul", 37.5665, 126.9780)
 
 today = date.today()
 
-# 월출 · 월몰 시각
-moonrise_time = moon.moonrise(city.observer, date=today)
-moonset_time = moon.moonset(city.observer, date=today)
-
+# 월출 · 월몰 시각 — 날짜(UTC 기준 하루)에 따라 달이 뜨거나 지지 않는 날이 있다
 print(f"날짜: {today}")
-print(f"달이 뜨는 시각 (Moonrise): {moonrise_time}")
-print(f"달이 지는 시각 (Moonset): {moonset_time}")
+try:
+    print(f"달이 뜨는 시각 (Moonrise): {moon.moonrise(city.observer, date=today)}")
+except ValueError:
+    print("달이 뜨는 시각 (Moonrise): 이날은 달이 뜨지 않습니다")
+try:
+    print(f"달이 지는 시각 (Moonset): {moon.moonset(city.observer, date=today)}")
+except ValueError:
+    print("달이 지는 시각 (Moonset): 이날은 달이 지지 않습니다")
 
 # %% code Ⅲ-37.
 from datetime import datetime, date, timedelta
@@ -133,8 +138,8 @@ def day_length_hours(sun, day, tz):
     return (sunset - sunrise).total_seconds() / 3600  # 초 → 시간
 
 year = 2021
-latitude = 37.2636    # 수원 위도
-longitude = 127.0286  # 수원 경도
+latitude = 37.2636                                    # 수원 위도
+longitude = 127.0286                                  # 수원 경도
 sun = Sun(latitude, longitude)
 
 dates = []
@@ -147,7 +152,7 @@ while current_date <= date(year, 12, 31):
     current_date += timedelta(days=1)
 
 # 그래프 그리기
-plt.figure(figsize=(12.0, 4.3))
+plt.figure(figsize=(7.5, 2.7))
 plt.plot(dates, day_lengths, color='blue')
 plt.title(f'{year}년 수원에서의 낮의 길이 변화')
 plt.xlabel('날짜')
@@ -181,7 +186,7 @@ suwon_lat, suwon_lon, suwon_tz = 37.2636, 127.0286, 'Asia/Seoul'
 suwon_totals = get_monthly_daytime_totals(year, suwon_lat, suwon_lon, suwon_tz)
 
 # 그래프 그리기
-plt.figure(figsize=(10, 5))
+plt.figure(figsize=(7.5, 3.8))
 plt.bar(months, suwon_totals, color='skyblue')
 plt.title(f'{year}년 수원 월별 낮의 총합')
 plt.xlabel('월')
@@ -202,9 +207,11 @@ moscow_totals = get_monthly_daytime_totals(year, moscow_lat, moscow_lon, moscow_
 x = np.arange(len(months))
 bar_width = 0.35
 
-plt.figure(figsize=(10, 5))
-plt.bar(x - bar_width/2, suwon_totals, width=bar_width, color='skyblue', alpha=0.8, label='수원')
-plt.bar(x + bar_width/2, moscow_totals, width=bar_width, color='salmon', alpha=0.8, label='모스크바')
+plt.figure(figsize=(7.5, 3.8))
+plt.bar(x - bar_width/2, suwon_totals, width=bar_width, color='skyblue', alpha=0.8,
+        label='수원')
+plt.bar(x + bar_width/2, moscow_totals, width=bar_width, color='salmon', alpha=0.8,
+        label='모스크바')
 plt.xticks(x, months, rotation=45)
 plt.title(f'{year}년 수원과 모스크바 월별 낮의 총합 비교')
 plt.xlabel('월')

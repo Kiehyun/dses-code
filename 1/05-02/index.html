@@ -11,11 +11,13 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>V-02. 세계의 지진대</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/05-02/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅴ-12">Ⅴ-12</a> <a href="#code-Ⅴ-13">Ⅴ-13</a> <a href="#code-Ⅴ-14">Ⅴ-14</a> <a href="#code-Ⅴ-15">Ⅴ-15</a> <a href="#code-Ⅴ-16">Ⅴ-16</a> <a href="#code-Ⅴ-17">Ⅴ-17</a> <a href="#code-Ⅴ-18">Ⅴ-18</a> <a href="#code-Ⅴ-19">Ⅴ-19</a> <a href="#code-Ⅴ-20">Ⅴ-20</a> <a href="#code-Ⅴ-21">Ⅴ-21</a> <a href="#code-Ⅴ-22">Ⅴ-22</a> <a href="#code-Ⅴ-23">Ⅴ-23</a></p>
+<p class="jump"><a href="#code-Ⅴ-12">Ⅴ-12</a> <a href="#code-Ⅴ-13">Ⅴ-13</a> <a href="#code-Ⅴ-14">Ⅴ-14</a> <a href="#code-Ⅴ-15">Ⅴ-15</a> <a href="#code-Ⅴ-16">Ⅴ-16</a> <a href="#code-Ⅴ-17">Ⅴ-17</a> <a href="#code-Ⅴ-18">Ⅴ-18</a> <a href="#code-Ⅴ-19">Ⅴ-19</a> <a href="#code-Ⅴ-20">Ⅴ-20</a> <a href="#code-Ⅴ-21">Ⅴ-21</a> <a href="#code-Ⅴ-22">Ⅴ-22</a> <a href="#code-Ⅴ-23">Ⅴ-23</a> <a href="#code-Ⅴ-24">Ⅴ-24</a> <a href="#code-Ⅴ-25">Ⅴ-25</a></p>
 <h2 id="code-Ⅴ-12">code Ⅴ-12. <button class="copy">복사</button></h2><pre><code># USGS 지진 목록(GeoJSON): 최근 30일 전체, 규모 4.5 이상
 usgs_feeds = {
-    &quot;01_usgs_all_month.geojson&quot;: &quot;https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.geojson&quot;,
-    &quot;02_usgs_4.5_month.geojson&quot;: &quot;https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson&quot;,
+    &quot;01_usgs_all_month.geojson&quot;: (&quot;https://earthquake.usgs.gov/earthquakes/feed/&quot;
+                                  &quot;v1.0/summary/all_month.geojson&quot;),
+    &quot;02_usgs_4.5_month.geojson&quot;: (&quot;https://earthquake.usgs.gov/earthquakes/feed/&quot;
+                                  &quot;v1.0/summary/4.5_month.geojson&quot;),
 }
 
 for filename, url in usgs_feeds.items():
@@ -26,7 +28,8 @@ fpaths = sorted(proj_dir.glob(&quot;*.geojson&quot;)) + sorted(proj_dir.glob(&qu
 fpaths = list(dict.fromkeys(fpaths))
 
 if len(fpaths) == 0:
-    raise FileNotFoundError(f&quot;{proj_dir} 폴더에서 JSON/GeoJSON 파일을 찾지 못했습니다.&quot;)
+    raise FileNotFoundError(f&quot;{proj_dir} 폴더에서 JSON/GeoJSON 파일을 &quot;
+                            &quot;찾지 못했습니다.&quot;)
 
 print(f&quot;fpaths: {fpaths}&quot;)
 print(f&quot;len(fpaths): {len(fpaths)}&quot;)</code></pre>
@@ -45,7 +48,8 @@ def earthquake_json_to_dataframe(json_path):
         for feature in data[&quot;features&quot;]:
             props = feature.get(&quot;properties&quot;, {}) or {}
             # coordinates: [경도, 위도, 깊이(km)]
-            coords = (feature.get(&quot;geometry&quot;, {}) or {}).get(&quot;coordinates&quot;, [None, None, None])
+            coords = (feature.get(&quot;geometry&quot;, {})
+                      or {}).get(&quot;coordinates&quot;, [None, None, None])
             row = dict(props)
             row[&quot;longitude&quot;] = coords[0] if len(coords) &gt; 0 else None
             row[&quot;latitude&quot;] = coords[1] if len(coords) &gt; 1 else None
@@ -70,7 +74,8 @@ def earthquake_json_to_dataframe(json_path):
 
     # time: 1970-01-01부터의 밀리초(Unix 시간) → UTC 날짜 · 시각
     if &quot;time&quot; in df_out.columns:
-        df_out[&quot;time_utc&quot;] = pd.to_datetime(df_out[&quot;time&quot;], unit=&quot;ms&quot;, utc=True, errors=&quot;coerce&quot;)
+        df_out[&quot;time_utc&quot;] = pd.to_datetime(df_out[&quot;time&quot;], unit=&quot;ms&quot;, utc=True,
+                                            errors=&quot;coerce&quot;)
 
     return df_out, data
 
@@ -117,7 +122,8 @@ fpaths = sorted((proj_dir).glob(&quot;*.geojson&quot;)) + sorted((proj_dir).glob
 fpaths = list(dict.fromkeys(fpaths))
 
 if len(fpaths) &lt; 2:
-    raise FileNotFoundError(&quot;비교할 두 번째 JSON/GeoJSON 파일이 없습니다. 앞의 내려받기 셀을 먼저 실행해 주세요.&quot;)
+    raise FileNotFoundError(&quot;비교할 두 번째 JSON/GeoJSON 파일이 없습니다. &quot;
+                            &quot;앞의 내려받기 셀을 먼저 실행해 주세요.&quot;)
 
 print(f&quot;fpaths: {fpaths}&quot;)
 print(f&quot;len(fpaths): {len(fpaths)}&quot;)</code></pre>
@@ -153,7 +159,14 @@ print(f&quot;파일명: {fpaths[1].name}&quot;)
 print(f&quot;데이터프레임 크기: {df1.shape}&quot;)
 print(f&quot;열: {df1.columns.tolist()}&quot;)
 display(df1.head(3))</code></pre>
-<h2 id="code-Ⅴ-20">code Ⅴ-20. <button class="copy">복사</button></h2><pre><code>import folium
+<h2 id="code-Ⅴ-20">code Ⅴ-20. <button class="copy">복사</button></h2><pre><code># place의 마지막 쉼표 뒤(나라 · 지역 이름)별 지진 수
+region = df1[&#x27;place&#x27;].str.split(&#x27;, &#x27;).str[-1]
+print(region.value_counts().head(8))</code></pre>
+<h2 id="code-Ⅴ-21">code Ⅴ-21. <button class="copy">복사</button></h2><pre><code># 규모가 가장 큰 지진 5개
+top5 = df1.nlargest(5, &#x27;mag&#x27;).round({&#x27;depth&#x27;: 1})
+top5[&#x27;date&#x27;] = top5[&#x27;time_utc&#x27;].dt.strftime(&#x27;%m-%d&#x27;)
+print(top5[[&#x27;date&#x27;, &#x27;mag&#x27;, &#x27;depth&#x27;, &#x27;place&#x27;]].to_string(index=False))</code></pre>
+<h2 id="code-Ⅴ-22">code Ⅴ-22. <button class="copy">복사</button></h2><pre><code>import folium
 from folium import plugins
 import numpy as np
 
@@ -209,7 +222,7 @@ m.save(str(map_path))
 print(f&quot;\n지도 저장 완료: {map_path}&quot;)
 print(f&quot;지도에 표시된 지진 수: {len(df_clean)}&quot;)
 m</code></pre>
-<h2 id="code-Ⅴ-21">code Ⅴ-21. <button class="copy">복사</button></h2><pre><code>import folium
+<h2 id="code-Ⅴ-23">code Ⅴ-23. <button class="copy">복사</button></h2><pre><code>import folium
 import numpy as np
 
 # 1) 위경도가 있는 지진만(df1: 규모 4.5 이상)
@@ -269,32 +282,32 @@ m1.save(str(map_path1))
 print(f&quot;\n지도 저장 완료: {map_path1}&quot;)
 print(f&quot;지도에 표시된 지진 수: {len(df1_clean)}&quot;)
 m1</code></pre>
-<h2 id="code-Ⅴ-22">code Ⅴ-22. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅴ-24">code Ⅴ-24. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 from mpl_toolkits.basemap import Basemap
 import numpy as np
 
 # 1) 위경도 · 규모가 있는 지진만
 df1_clean = df1.dropna(subset=[&#x27;longitude&#x27;, &#x27;latitude&#x27;, &#x27;mag&#x27;])
 
-plt.figure(figsize=(12.0, 8.0))
+plt.figure(figsize=(7.5, 5))
 
 # 2) 메르카토르 도법(극 쪽은 끝없이 늘어나 위도 ±80°까지)
 m = Basemap(projection=&#x27;merc&#x27;,
             llcrnrlat=-80, urcrnrlat=80,
             llcrnrlon=-180, urcrnrlon=180,
-            lat_ts=20, resolution=&#x27;l&#x27;)  # 축척 기준 위도, 낮은 해상도
+            lat_ts=20, resolution=&#x27;l&#x27;)                          # 축척 기준 위도, 낮은 해상도
 
 m.drawcoastlines()
 m.drawcountries()
-m.drawparallels(np.arange(-90, 91, 30), labels=[1,0,0,0])  # 왼쪽에 위도 눈금
-m.drawmeridians(np.arange(-180, 181, 60), labels=[0,0,0,1])  # 아래쪽에 경도 눈금
+m.drawparallels(np.arange(-90, 91, 30), labels=[1, 0, 0, 0])    # 왼쪽에 위도 눈금
+m.drawmeridians(np.arange(-180, 181, 60), labels=[0, 0, 0, 1])  # 아래쪽에 경도 눈금
 
 # 3) 경위도 → 지도 좌표
 x, y = m(df1_clean[&#x27;longitude&#x27;].values, df1_clean[&#x27;latitude&#x27;].values)
 
 # 4) 규모(mag)가 클수록 크고 붉은 마커
 def get_marker_size(magnitude):
-    return max(8, (magnitude - 4) * 2 * 8)  # 최소 크기 8, 규모 1당 16씩 증가
+    return max(8, (magnitude - 4) * 2 * 8)                      # 최소 8, 규모 1당 +16
 
 def get_marker_color(magnitude):
     if magnitude &gt;= 7: return &#x27;red&#x27;
@@ -309,16 +322,19 @@ colors = df1_clean[&#x27;mag&#x27;].apply(get_marker_color)
 m.scatter(x, y, s=sizes, c=colors, alpha=0.7, edgecolor=&#x27;none&#x27;, zorder=5)
 
 # 5) 범례: 빈 산점도로 대표 규모만 표시
-for mag_val, color_val in zip([3, 5, 7], [&#x27;green&#x27;, &#x27;yellow&#x27;, &#x27;red&#x27;]):
-    plt.scatter([], [], c=color_val, alpha=0.7, s=get_marker_size(mag_val), label=f&#x27;규모 {mag_val} 이상&#x27;)
-plt.legend(scatterpoints=1, frameon=False, labelspacing=1, title=&#x27;규모&#x27;)
+for mag_val in [3, 4, 5, 6, 7]:
+    plt.scatter([], [], c=get_marker_color(mag_val), alpha=0.7,
+                s=get_marker_size(mag_val), label=f&#x27;규모 {mag_val} 이상&#x27;)
+plt.legend(scatterpoints=1, frameon=False, title=&#x27;규모&#x27;, ncol=5, columnspacing=1,
+           handletextpad=0.2, loc=&#x27;upper center&#x27;, bbox_to_anchor=(0.5, -0.06))
 
 plt.title(&#x27;전 세계 지진 분포 (USGS 데이터, Basemap)&#x27;)
-du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;05_02_Visualizing_global_seismic_belts_01&quot;))
+du.save_figure(plt.gcf(),
+               os.path.join(proj_dir, &quot;05_02_Visualizing_global_seismic_belts_01&quot;))
 plt.show()
 
 print(f&quot;지도에 표시된 지진 수: {len(df1_clean)}&quot;)</code></pre>
-<h2 id="code-Ⅴ-23">code Ⅴ-23. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅴ-25">code Ⅴ-25. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
@@ -327,7 +343,7 @@ import numpy as np
 df1_clean = df1.dropna(subset=[&#x27;longitude&#x27;, &#x27;latitude&#x27;, &#x27;mag&#x27;])
 
 # 1) 정거 원통 도법(PlateCarree) 지도
-plt.figure(figsize=(12.0, 8.0))
+plt.figure(figsize=(7.5, 5))
 ax = plt.axes(projection=ccrs.PlateCarree())
 
 # 2) 지리 요소 · 격자선
@@ -339,8 +355,8 @@ ax.add_feature(cfeature.LAKES, alpha=0.5)
 ax.add_feature(cfeature.RIVERS)
 
 gridlines = ax.gridlines(draw_labels=True, linestyle=&#x27;--&#x27;, color=&#x27;gray&#x27;)
-gridlines.top_labels = False    # 위쪽 경도 눈금 숨김
-gridlines.right_labels = False  # 오른쪽 위도 눈금 숨김
+gridlines.top_labels = False       # 위쪽 경도 눈금 숨김
+gridlines.right_labels = False     # 오른쪽 위도 눈금 숨김
 
 # 3) 마커 크기 · 색: 앞 셀의 sizes, colors 사용
 
@@ -361,7 +377,8 @@ ax.set_title(&#x27;전 세계 지진 분포 (USGS 데이터, Cartopy)&#x27;)
 
 # 5) 범례: 빈 산점도로 대표 규모 표시
 legend_elements = []
-for mag_val, color_val in zip([3, 4, 5, 6, 7], [&#x27;green&#x27;, &#x27;blue&#x27;, &#x27;yellow&#x27;, &#x27;orange&#x27;, &#x27;red&#x27;]):
+for mag_val, color_val in zip([3, 4, 5, 6, 7],
+                              [&#x27;green&#x27;, &#x27;blue&#x27;, &#x27;yellow&#x27;, &#x27;orange&#x27;, &#x27;red&#x27;]):
     legend_elements.append(plt.scatter(
         [], [],
         c=color_val,
@@ -372,9 +389,11 @@ for mag_val, color_val in zip([3, 4, 5, 6, 7], [&#x27;green&#x27;, &#x27;blue&#x
         linewidth=0.5
     ))
 
-ax.legend(handles=legend_elements, title=&#x27;규모&#x27;, loc=&#x27;lower left&#x27;, bbox_to_anchor=(0.02, 0.05))
+ax.legend(handles=legend_elements, title=&#x27;규모&#x27;, loc=&#x27;lower left&#x27;,
+          bbox_to_anchor=(0.02, 0.05))
 
-du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;05_02_Visualizing_global_seismic_belts_02&quot;))
+du.save_figure(plt.gcf(),
+               os.path.join(proj_dir, &quot;05_02_Visualizing_global_seismic_belts_02&quot;))
 plt.show()
 
 print(f&quot;지도에 표시된 지진 수: {len(df1_clean)}&quot;)</code></pre>

@@ -113,7 +113,7 @@ t3 = Time(t3_string, format='isot')
 print("t3 :", t3)
 print("t3.format: ", t3.format)
 
-t3_jd = t3.jd  # 율리우스일
+t3_jd = t3.jd    # 율리우스일
 print("t3_jd :", t3_jd)
 print("type(t3_jd): ", type(t3_jd))
 
@@ -281,25 +281,31 @@ from zoneinfo import ZoneInfo
 from starplot import MapPlot, Projection, Star, _
 from starplot.styles import PlotStyle, extensions
 
-plt.rcParams.update({'figure.max_open_warning': 0})  # 그림 여러 장을 열 때의 경고 끄기
+# 그림 여러 장을 열 때의 경고 끄기
+plt.rcParams.update({'figure.max_open_warning': 0})
 
-tz = ZoneInfo("Asia/Seoul")  # pytz의 timezone을 tzinfo=에 넣으면 LMT(+08:28)가 붙음
+tz = ZoneInfo("Asia/Seoul")                                           # pytz는 LMT가 붙음
 
 print(f"timezone : {tz}")
 
 dt = datetime(2023, 7, 13, 22, 0, tzinfo=tz)
-print(f"관측 시각 : {dt.isoformat()}")  # +09:00 확인
+print(f"관측 시각 : {dt.isoformat()}")                                # +09:00 확인
+
+# 별 · 별자리 이름 글자 크기(성도가 작게 인쇄되므로 기본보다 크게)
+LABELS = {"star": {"label": {"font_size": 40}},
+          "constellation_labels": {"font_size": 30}}
 
 # 성도 설정
 p = MapPlot(
-    projection=Projection.ZENITH,  # 천정 투영
-    lat=37.363484,                 # 관측 위치
+    projection=Projection.ZENITH,                                     # 천정 투영
+    lat=37.363484,                                                    # 관측 위치
     lon=127.836394,
     dt=dt,
     style=PlotStyle().extend(
         extensions.BLUE_MEDIUM,
+        LABELS,
     ),
-    resolution=3600,  # 해상도(픽셀)
+    resolution=3600,                                                  # 해상도(화소)
     autoscale=True,
 )
 p.horizon()
@@ -318,6 +324,7 @@ p = MapPlot(
     dt=dt,
     style=PlotStyle().extend(
         extensions.BLUE_GOLD,
+        LABELS,                    # 앞 셀의 글자 크기
     ),
     resolution=3600,
     autoscale=True,
@@ -330,13 +337,13 @@ p.galaxies(where=[_.magnitude < 9], true_size=False, labels=None)
 p.open_clusters(where=[_.magnitude < 9], true_size=False, labels=None)
 
 p.constellation_borders()
-p.ecliptic()               # 황도(태양이 지나는 길)
+p.ecliptic()                       # 황도(태양이 지나는 길)
 p.celestial_equator()
 p.milky_way()
 
 # Mel 111(머리털자리 성단) 표시
 p.marker(
-    ra=12.36 * 15,  # 적경: 시 → 도
+    ra=12.36 * 15,                 # 적경: 시 → 도
     dec=25.85,
     style={
         "marker": {
@@ -352,7 +359,7 @@ p.marker(
         },
         "label": {
             "zorder": 200,
-            "font_size": 22,
+            "font_size": 40,
             "font_weight": "bold",
             "font_color": "hsl(44, 70%, 64%)",
             "font_alpha": 1,

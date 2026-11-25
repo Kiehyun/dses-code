@@ -47,7 +47,8 @@ rocks[cols].head(15)</code></pre>
 rocks[&quot;group&quot;] = rocks[&quot;group&quot;].replace(&quot;&quot;, &quot;not specified&quot;)
 rocks[&quot;class&quot;] = rocks[&quot;class&quot;].replace(&quot;&quot;, &quot;not specified&quot;)
 
-class_counts = rocks[&quot;class&quot;].value_counts().rename_axis(&quot;class&quot;).reset_index(name=&quot;count&quot;)
+class_counts = (rocks[&quot;class&quot;].value_counts().rename_axis(&quot;class&quot;)
+                .reset_index(name=&quot;count&quot;))
 class_counts</code></pre>
 <h2 id="code-Ⅴ-4">code Ⅴ-4. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(7.7, 4.2))
 sns.barplot(data=class_counts, x=&quot;count&quot;, y=&quot;class&quot;, hue=&quot;class&quot;, legend=False,

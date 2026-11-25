@@ -11,13 +11,14 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>II-04. 단진자 운동</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/1/02-04/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅱ-39">Ⅱ-39</a> <a href="#code-Ⅱ-40">Ⅱ-40</a> <a href="#code-Ⅱ-41">Ⅱ-41</a> <a href="#code-Ⅱ-42">Ⅱ-42</a> <a href="#code-Ⅱ-43">Ⅱ-43</a> <a href="#code-Ⅱ-44">Ⅱ-44</a> <a href="#code-Ⅱ-45">Ⅱ-45</a> <a href="#code-Ⅱ-46">Ⅱ-46</a> <a href="#code-Ⅱ-47">Ⅱ-47</a> <a href="#code-Ⅱ-48">Ⅱ-48</a></p>
-<h2 id="code-Ⅱ-39">code Ⅱ-39. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<p class="links">애니메이션 <a href="anim1.html">1</a><a href="anim2.html">2</a></p>
+<p class="jump"><a href="#code-Ⅱ-44">Ⅱ-44</a> <a href="#code-Ⅱ-45">Ⅱ-45</a> <a href="#code-Ⅱ-46">Ⅱ-46</a> <a href="#code-Ⅱ-47">Ⅱ-47</a> <a href="#code-Ⅱ-48">Ⅱ-48</a> <a href="#code-Ⅱ-49">Ⅱ-49</a> <a href="#code-Ⅱ-50">Ⅱ-50</a> <a href="#code-Ⅱ-51">Ⅱ-51</a> <a href="#code-Ⅱ-52">Ⅱ-52</a> <a href="#code-Ⅱ-53">Ⅱ-53</a></p>
+<h2 id="code-Ⅱ-44">code Ⅱ-44. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 6))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 3.8))
 
-length = 1  # 진자 길이
+length = 1        # 진자 길이
 
 x = 1/np.sqrt(2)  # 45° 기울어진 추의 위치
 y = -1/np.sqrt(2)
@@ -45,7 +46,7 @@ ax2.set_title(&#x27;두 번째 그림&#x27;)
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_04_Simple_pendulum_motion_01&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-40">code Ⅱ-40. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(8,8))
+<h2 id="code-Ⅱ-45">code Ⅱ-45. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
 # 단진자 추의 (x, y) 좌표
 length = 1 
@@ -64,13 +65,14 @@ line, = ax.plot([], [], color=&#x27;b&#x27;, linewidth=2)
 center, = ax.plot(0, 0, &#x27;ko&#x27;, markersize=5)
 obj, = ax.plot([], [], &#x27;ro&#x27;, markersize=18)
 
-time_text = ax.text(-length-0.2, -length-0.2, &#x27;&#x27;)  # 시간 표시 자리(애니메이션에서 사용)
+# 시간 표시 자리(애니메이션에서 사용)
+time_text = ax.text(-length-0.2, -length-0.2, &#x27;&#x27;)
 line.set_data([0, x], [0, y])
 obj.set_data([x], [y])
 
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_04_Simple_pendulum_motion_02&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-41">code Ⅱ-41. <button class="copy">복사</button></h2><pre><code>import numpy as np
+<h2 id="code-Ⅱ-46">code Ⅱ-46. <button class="copy">복사</button></h2><pre><code>import numpy as np
 from scipy.integrate import odeint
 
 def odefun(Z, t, k):
@@ -81,29 +83,29 @@ def odefun(Z, t, k):
     k: g/L (중력가속도/진자길이)
     &quot;&quot;&quot;
     dZdt = np.zeros(2)
-    dZdt[0] = Z[1]               # dθ/dt = 각속도
-    dZdt[1] = -k * np.sin(Z[0])  # d²θ/dt² = -(g/L)sin(θ)
+    dZdt[0] = Z[1]                                          # dθ/dt = 각속도
+    dZdt[1] = -k * np.sin(Z[0])                             # d²θ/dt² = -(g/L)sin(θ)
     return dZdt
 
-init_angle = 45    # 도
-length = 1.0       # m
-k = 9.81 / length  # g/L
+init_angle = 45                                             # 도
+length = 1.0                                                # m
+k = 9.81 / length                                           # g/L
 
-t = np.linspace(0, 10, 100)                   # 0 ~ 10 s, 100개 시점
-Z0 = np.array([init_angle * np.pi / 180, 0])  # 초기 조건 [각도(라디안), 각속도]
+t = np.linspace(0, 10, 100)                                 # 0 ~ 10 s, 100개 시점
+Z0 = np.array([init_angle * np.pi / 180, 0])                # 초기 조건 [각도(rad), 각속도]
 
-Z = odeint(odefun, Z0, t, args=(k,))  # 미분방정식 수치 적분
+Z = odeint(odefun, Z0, t, args=(k,))                        # 미분방정식 수치 적분
 
 print(f&quot;해의 개수: {len(Z)}&quot;)
 print(f&quot;각도 변화 (처음 12개): {Z[:12, 0] * 180 / np.pi}&quot;)  # 라디안 → 도
 print(f&quot;각속도 변화 (처음 12개): {Z[:12, 1]}&quot;)</code></pre>
-<h2 id="code-Ⅱ-42">code Ⅱ-42. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(8,8))
+<h2 id="code-Ⅱ-47">code Ⅱ-47. <button class="copy">복사</button></h2><pre><code>fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
 # 단진자 추의 (x, y) 좌표
-length = 1                             # 진자 길이
-angle = 45                             # 도
+length = 1                                       # 진자 길이
+angle = 45                                       # 도
 x = length*np.sin(np.radians(angle))
-y = -length*np.cos(np.radians(angle))  # 음수: 고정점 아래쪽
+y = -length*np.cos(np.radians(angle))            # 음수: 고정점 아래쪽
 
 ax.set(xlim=[-length-0.5, length+0.5], ylim=[-length-0.5, length-0.5])
 ax.set_aspect(&#x27;equal&#x27;, adjustable=&#x27;box&#x27;)
@@ -126,19 +128,19 @@ plt.show()
 x_values = []
 y_values = []
 
-for j in Z[:12] :
-    theta = j[0]  # 각도(라디안)
+for j in Z[:12]:
+    theta = j[0]                                 # 각도(라디안)
     x_values.append(length*np.sin(theta))
     y_values.append(-length*np.cos(theta))
 print(&quot;x_values :&quot;, x_values)
 print(&quot;y_values :&quot;, y_values)</code></pre>
-<h2 id="code-Ⅱ-43">code Ⅱ-43. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅱ-48">code Ⅱ-48. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 import numpy as np
 
 frames = range(1, 13)
 
-fig, axes = plt.subplots(3, 4, figsize=(12, 9))
-fig.suptitle(&#x27;프레임별 추의 좌표&#x27;, fontsize=16, fontweight=&#x27;bold&#x27;)
+fig, axes = plt.subplots(3, 4, figsize=(7.3, 5.5))
+fig.suptitle(&#x27;프레임별 추의 좌표&#x27;, fontsize=12, fontweight=&#x27;bold&#x27;)
 
 for i, (frame, x, y) in enumerate(zip(frames, x_values, y_values)):
     row = i // 4
@@ -146,7 +148,8 @@ for i, (frame, x, y) in enumerate(zip(frames, x_values, y_values)):
     ax = axes[row, col]
     
     # 고정점(원점)에서 추까지 화살표
-    ax.arrow(0, 0, x, y, head_width=0.05, head_length=0.05, fc=&#x27;red&#x27;, ec=&#x27;red&#x27;, linewidth=2)
+    ax.arrow(0, 0, x, y, head_width=0.05, head_length=0.05, fc=&#x27;red&#x27;, ec=&#x27;red&#x27;,
+             linewidth=2)
     ax.plot(x, y, &#x27;ro&#x27;, markersize=8)
     
     ax.set_xlim(-1.2, 1.2)
@@ -166,17 +169,17 @@ plt.tight_layout()
 plt.subplots_adjust(top=0.93, bottom=0.1)
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_04_Simple_pendulum_motion_03&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-44">code Ⅱ-44. <button class="copy">복사</button></h2><pre><code>length = 1
+<h2 id="code-Ⅱ-49">code Ⅱ-49. <button class="copy">복사</button></h2><pre><code>length = 1
 init_angle = 30
 k = 9.81/length
 
-tf, dt = 10, 0.05  # 끝 시각 · 시간 간격(s)
+tf, dt = 10, 0.05                                  # 끝 시각 · 시간 간격(s)
 t = np.arange(0, tf+dt, dt)
 
-Z0 = np.array([init_angle * np.pi / 180, 0])  # 초기 각도 30°로 다시 정함
+Z0 = np.array([init_angle * np.pi / 180, 0])       # 초기 각도 30°로 다시 정함
 Z = odeint(odefun, Z0, t, args=(k,))
 
-fig, ax = plt.subplots(figsize=(8,8))
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
 # 초기 각도의 추 위치
 theta_initial = init_angle * np.pi / 180
@@ -201,15 +204,15 @@ obj.set_data([x], [y])
 
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_04_Simple_pendulum_motion_04&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-45">code Ⅱ-45. <button class="copy">복사</button></h2><pre><code>def animate(i):
+<h2 id="code-Ⅱ-50">code Ⅱ-50. <button class="copy">복사</button></h2><pre><code>def animate(i):
     &quot;&quot;&quot;애니메이션의 각 프레임을 업데이트하는 함수&quot;&quot;&quot;
-    theta = Z[i, 0]              # i번째 시각의 각도
+    theta = Z[i, 0]                                # i번째 시각의 각도
     x = length*np.sin(theta)
     y = -length*np.cos(theta)
     line.set_data([0, x], [0, y])
     obj.set_data([x], [y])
     time_text.set_text(&#x27;시각 = {:.1f} s&#x27;.format(t[i]))
-    return line, obj, time_text  # 다시 그릴 객체(blit=True)
+    return line, obj, time_text                    # 다시 그릴 객체(blit=True)
 
 from matplotlib.animation import FuncAnimation
 ani = FuncAnimation(fig, animate, frames=len(Z), 
@@ -222,7 +225,8 @@ import matplotlib.pyplot as plt
 matplotlib.rcParams[&#x27;animation.embed_limit&#x27;] = 50  # MB(기본값 약 20 MB)
 matplotlib.rcParams[&#x27;animation.writer&#x27;] = &#x27;ffmpeg&#x27;
 
-print(f&quot;애니메이션 임베드 제한 설정값: {matplotlib.rcParams[&#x27;animation.embed_limit&#x27;]} MB&quot;)
+print(f&quot;애니메이션 임베드 제한 설정값: &quot;
+      f&quot;{matplotlib.rcParams[&#x27;animation.embed_limit&#x27;]} MB&quot;)
 
 from IPython.display import HTML
 # 1) JavaScript 애니메이션: 가볍고 대화형
@@ -234,7 +238,7 @@ HTML(ani.to_jshtml())
 # matplotlib.rcParams[&#x27;animation.html&#x27;] = &#x27;html5&#x27;
 # print(f&quot;애니메이션 HTML 형식: {matplotlib.rcParams[&#x27;animation.html&#x27;]}&quot;)
 # HTML(ani.to_html5_video())</code></pre>
-<h2 id="code-Ⅱ-46">code Ⅱ-46. <button class="copy">복사</button></h2><pre><code>class Pendulum(object):
+<h2 id="code-Ⅱ-51">code Ⅱ-51. <button class="copy">복사</button></h2><pre><code>class Pendulum(object):
     def __init__(self, length=1, init_angle=30, tf=10, dt=0.05):
         self.length = length
         self.init_angle = init_angle*np.pi/180  # 도 → 라디안
@@ -252,7 +256,7 @@ HTML(ani.to_jshtml())
         dZdt[1] = -k * np.sin(Z[0])
         return dZdt
 
-fig, ax = plt.subplots(figsize=(8,8)) 
+fig, ax = plt.subplots(figsize=(5.5, 5.5)) 
 pend = Pendulum()
 length = pend.length
  
@@ -269,7 +273,7 @@ line, = ax.plot([], [], color=&#x27;b&#x27;, linewidth=2)
 obj, = ax.plot([], [], &#x27;ro&#x27;, markersize=18)
 time_text = ax.text(-length-0.2, -length-0.2, &#x27;&#x27;)
 
-x = length*np.sin(pend.init_angle)   # 초기 각도의 추 위치
+x = length*np.sin(pend.init_angle)              # 초기 각도의 추 위치
 y = -length*np.cos(pend.init_angle)
 line.set_data([0, x], [0, y])
 obj.set_data([x], [y])
@@ -277,7 +281,7 @@ obj.set_data([x], [y])
 plt.tight_layout()
 du.save_figure(plt.gcf(), os.path.join(proj_dir, &quot;02_04_Simple_pendulum_motion_05&quot;))
 plt.show()</code></pre>
-<h2 id="code-Ⅱ-47">code Ⅱ-47. <button class="copy">복사</button></h2><pre><code>def animate(i):
+<h2 id="code-Ⅱ-52">code Ⅱ-52. <button class="copy">복사</button></h2><pre><code>def animate(i):
     theta = pend.Z[i, 0]
     x = length*np.sin(theta)
     y = -length*np.cos(theta)
@@ -296,7 +300,8 @@ import matplotlib.pyplot as plt
 matplotlib.rcParams[&#x27;animation.embed_limit&#x27;] = 50  # MB(기본값 약 20 MB)
 matplotlib.rcParams[&#x27;animation.writer&#x27;] = &#x27;ffmpeg&#x27;
 
-print(f&quot;애니메이션 임베드 제한 설정값: {matplotlib.rcParams[&#x27;animation.embed_limit&#x27;]} MB&quot;)
+print(f&quot;애니메이션 임베드 제한 설정값: &quot;
+      f&quot;{matplotlib.rcParams[&#x27;animation.embed_limit&#x27;]} MB&quot;)
 
 from IPython.display import HTML
 # 1) JavaScript 애니메이션: 가볍고 대화형
@@ -308,7 +313,7 @@ HTML(ani.to_jshtml())
 # matplotlib.rcParams[&#x27;animation.html&#x27;] = &#x27;html5&#x27;
 # print(f&quot;애니메이션 HTML 형식: {matplotlib.rcParams[&#x27;animation.html&#x27;]}&quot;)
 # HTML(ani.to_html5_video())</code></pre>
-<h2 id="code-Ⅱ-48">code Ⅱ-48. <button class="copy">복사</button></h2><pre><code># 애니메이션 저장
+<h2 id="code-Ⅱ-53">code Ⅱ-53. <button class="copy">복사</button></h2><pre><code># 애니메이션 저장
 fname = &#x27;Simple_pendulum&#x27;
 
 import shutil

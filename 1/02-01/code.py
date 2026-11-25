@@ -55,7 +55,8 @@ except Exception as e:
 
 # %% code Ⅱ-5.
 import scipy.constants as const
-constR1 = const.physical_constants["molar gas constant"]  # 기체 상수(값, 단위, 불확도)
+# 기체 상수(값, 단위, 불확도)
+constR1 = const.physical_constants["molar gas constant"]
 print("type(constR1):", type(constR1))
 print("constR1:", constR1)
 
@@ -71,7 +72,7 @@ print(f"천문단위(AU): {const.au} m")
 import astropy.units as u
 distance = 8 * u.m
 print("type(distance):{}".format(type(distance)))
-print("distance:{}".format(distance ))
+print("distance:{}".format(distance))
 
 time = 4 * u.s
 average_velocity = distance / time
@@ -80,9 +81,12 @@ print("average_velocity:{}".format(average_velocity))
 
 # %% code Ⅱ-7.
 print(f'distance.value:0.1f: {distance.value:.1f}, distance.unit: {distance.unit}')
-print(f'distance.value:0.8f:{distance.value:0.8f}, distance.unit:fits: {distance.unit:fits}')
-print(f'distance.value:0.8f:{distance.value:0.8f}, distance.unit:cds: {distance.unit:cds}')
-print(f'distance.value:0.2f:{distance.value:0.2f}, distance.unit:latex: {distance.unit:latex}')
+print(f'distance.value:0.8f:{distance.value:0.8f}, '
+      f'distance.unit:fits: {distance.unit:fits}')
+print(f'distance.value:0.8f:{distance.value:0.8f}, '
+      f'distance.unit:cds: {distance.unit:cds}')
+print(f'distance.value:0.2f:{distance.value:0.2f}, '
+      f'distance.unit:latex: {distance.unit:latex}')
 
 # %% code Ⅱ-8.
 h = 6.626e-34 * u.J * u.s                  # 플랑크 상수
@@ -99,8 +103,8 @@ print("G (중력 상수): {}".format(G))
 
 # 자유낙하 시간
 height = 100 * u.m
-g = 9.8 * u.m / u.s**2             # 중력가속도
-fall_time = (2 * height / g)**0.5  # t = √(2h/g)
+g = 9.8 * u.m / u.s**2                     # 중력가속도
+fall_time = (2 * height / g)**0.5          # t = √(2h/g)
 
 print(f'낙하시간: {fall_time}')
 print(f'낙하시간 (분): {fall_time.to(u.minute)}')
@@ -179,3 +183,43 @@ p = 1000 * u.hectopascal
 T = 300 * u.kelvin
 rho = p / (Rd * T)
 print(f"밀도(ρ) = {rho.to('kg/m^3')}")
+
+# %% code Ⅱ-13.
+import metpy.calc as mpcalc
+from metpy.units import units as u
+
+theta = mpcalc.potential_temperature(850 * u.hPa, 280 * u.kelvin)
+print(f"온위(θ): {theta:.2f}")
+
+td = mpcalc.dewpoint_from_relative_humidity(25 * u.degC, 60 * u.percent)
+print(f"이슬점: {td:.2f}")
+
+# 기압과 기온의 자리를 바꿔 넣으면 계산하기 전에 오류로 알려 준다
+try:
+    mpcalc.potential_temperature(280 * u.kelvin, 850 * u.hPa)
+except Exception as e:
+    print("오류:", type(e).__name__)
+
+# %% code Ⅱ-14.
+import pint
+
+ureg = pint.UnitRegistry()
+impulse = 1 * ureg.pound_force * ureg.second  # 1 lbf·s
+print(impulse.to(ureg.newton * ureg.second))
+
+# %% code Ⅱ-15.
+import metpy.calc as mpcalc
+from metpy.units import units as u
+
+# 북서풍 20 kt를 동서(u) · 남북(v) 성분(m/s)으로 나누기
+speed = 20 * u.knot
+direction = 315 * u.degree                            # 바람이 불어오는 방향(북서)
+wu, wv = mpcalc.wind_components(speed, direction)
+print(f"풍속: {speed.to('m/s'):.2f}")
+print(f"u 성분: {wu.to('m/s'):.2f}, v 성분: {wv.to('m/s'):.2f}")
+
+# 기압 1000 hPa, 이슬점 16.68°C인 공기의 혼합비
+e = mpcalc.saturation_vapor_pressure(16.68 * u.degC)  # 실제 수증기압
+w = mpcalc.mixing_ratio(e, 1000 * u.hPa)
+print(f"수증기압: {e.to('hPa'):.2f}")
+print(f"혼합비: {w.to('g/kg'):.2f}")

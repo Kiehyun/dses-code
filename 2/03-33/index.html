@@ -11,15 +11,15 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>III-13. 차등 측광과 소행성 광도 곡선</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/03-33/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅲ-310">Ⅲ-310</a> <a href="#code-Ⅲ-311">Ⅲ-311</a> <a href="#code-Ⅲ-312">Ⅲ-312</a> <a href="#code-Ⅲ-313">Ⅲ-313</a> <a href="#code-Ⅲ-314">Ⅲ-314</a> <a href="#code-Ⅲ-315">Ⅲ-315</a> <a href="#code-Ⅲ-316">Ⅲ-316</a> <a href="#code-Ⅲ-317">Ⅲ-317</a> <a href="#code-Ⅲ-318">Ⅲ-318</a> <a href="#code-Ⅲ-319">Ⅲ-319</a></p>
-<h2 id="code-Ⅲ-310">code Ⅲ-310. <button class="copy">복사</button></h2><pre><code>import shutil
+<p class="jump"><a href="#code-Ⅲ-317">Ⅲ-317</a> <a href="#code-Ⅲ-318">Ⅲ-318</a> <a href="#code-Ⅲ-319">Ⅲ-319</a> <a href="#code-Ⅲ-320">Ⅲ-320</a> <a href="#code-Ⅲ-321">Ⅲ-321</a> <a href="#code-Ⅲ-322">Ⅲ-322</a> <a href="#code-Ⅲ-323">Ⅲ-323</a> <a href="#code-Ⅲ-324">Ⅲ-324</a> <a href="#code-Ⅲ-325">Ⅲ-325</a> <a href="#code-Ⅲ-326">Ⅲ-326</a></p>
+<h2 id="code-Ⅲ-317">code Ⅲ-317. <button class="copy">복사</button></h2><pre><code>import shutil
 
 fname = &quot;925ALPHONSINA_V_2016-11-08_RiLA600_reduced.zip&quot;
 fid = &quot;1xRUHe6nvHTD8veUBZKLXQlOTJZmsDI8A&quot;
 du.download(f&quot;https://drive.google.com/uc?id={fid}&quot;, proj_dir / fname)
 shutil.unpack_archive(str(proj_dir / fname), str(proj_dir))   # 압축 풀기</code></pre>
-<h2 id="code-Ⅲ-311">code Ⅲ-311. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;fit*&quot;)</code></pre>
-<h2 id="code-Ⅲ-312">code Ⅲ-312. <button class="copy">복사</button></h2><pre><code>import re
+<h2 id="code-Ⅲ-318">code Ⅲ-318. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;fit*&quot;)</code></pre>
+<h2 id="code-Ⅲ-319">code Ⅲ-319. <button class="copy">복사</button></h2><pre><code>import re
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -55,25 +55,27 @@ observatory_code = &quot;P64&quot;
 # 파일 이름 앞의 소행성 번호(0000925 -&gt; 925)
 OBJID = str(int(re.match(r&quot;\d+&quot;, fpath.name).group()))
 print(&quot;gain, rdnoise :&quot;, gain, rdnoise, &quot;/ 소행성 번호 :&quot;, OBJID)</code></pre>
-<h2 id="code-Ⅲ-313">code Ⅲ-313. <button class="copy">복사</button></h2><pre><code>from astroquery.jplhorizons import Horizons
+<h2 id="code-Ⅲ-320">code Ⅲ-320. <button class="copy">복사</button></h2><pre><code>from astroquery.jplhorizons import Horizons
 from astroquery.mpc import MPC
 
 def asteroid_ephem(objid, times):
-    &quot;&quot;&quot;소행성의 예보 위치(Horizons, 응답하지 않으면 MPC 천체력을 1분 간격으로 받아 보간)&quot;&quot;&quot;
+    &quot;&quot;&quot;소행성의 예보 위치(Horizons, 응답하지 않으면 MPC 천체력을 1분 간격으로 받아
+    보간)&quot;&quot;&quot;
     try:
         eph = Horizons(id=objid, id_type=&quot;smallbody&quot;, location=observatory_code,
                        epochs=list(times.jd)).ephemerides().to_pandas()
         return eph[[&quot;targetname&quot;, &quot;datetime_str&quot;, &quot;RA&quot;, &quot;DEC&quot;]]
-    except Exception as e:                       # 서버 오류 등
+    except Exception as e:                                    # 서버 오류 등
         print(f&quot;Horizons 응답 없음({type(e).__name__}) → MPC 천체력으로 대신 조회&quot;)
-        t0 = Time(times[0].isot[:16])            # 첫 시각의 분 단위 내림
+        t0 = Time(times[0].isot[:16])                         # 첫 시각의 분 단위 내림
         n = int(np.ceil((times[-1] - t0).to_value(u.min))) + 2
         eph = MPC.get_ephemeris(objid, location=observatory_code, start=t0,
                                 step=1 * u.min, number=n)
         dt = (Time(eph[&quot;Date&quot;]) - t0).to_value(u.min)
         x = (times - t0).to_value(u.min)
         # 0000925-ALPHONSINA -&gt; Alphonsina
-        return pd.DataFrame({&quot;targetname&quot;: f&quot;{objid} &quot; + hdr[&quot;OBJECT&quot;].split(&quot;-&quot;, 1)[-1].title(),
+        return pd.DataFrame({&quot;targetname&quot;: f&quot;{objid} &quot;
+                             + hdr[&quot;OBJECT&quot;].split(&quot;-&quot;, 1)[-1].title(),
                              &quot;datetime_str&quot;: times.isot,
                              &quot;RA&quot;: np.interp(x, dt, eph[&quot;RA&quot;]),
                              &quot;DEC&quot;: np.interp(x, dt, eph[&quot;Dec&quot;])})
@@ -88,40 +90,51 @@ ny, nx = hdul[0].data.shape
 img_center = wcs.pixel_to_world((nx - 1) / 2, (ny - 1) / 2)   # 영상 중심
 eph_all = asteroid_ephem(OBJID, t_mids)
 # 소행성 방향의 대기질량(고도에서 계산)
-altaz = SkyCoord(eph_all[&quot;RA&quot;].values * u.deg, eph_all[&quot;DEC&quot;].values * u.deg, **SKYC_KW)\
-    .transform_to(AltAz(obstime=t_mids, location=Suwon))
+altaz = (SkyCoord(eph_all[&quot;RA&quot;].values * u.deg, eph_all[&quot;DEC&quot;].values * u.deg,
+                  **SKYC_KW)
+         .transform_to(AltAz(obstime=t_mids, location=Suwon)))
 eph_all[&quot;airmass&quot;] = altaz.secz.value
 
 # 첫 영상에서의 화소 좌표와 밤사이 지나간 길
-xt, yt = wcs.world_to_pixel(SkyCoord(eph_all[&quot;RA&quot;].values, eph_all[&quot;DEC&quot;].values, **SKYC_KW))
+xt, yt = wcs.world_to_pixel(SkyCoord(eph_all[&quot;RA&quot;].values, eph_all[&quot;DEC&quot;].values,
+                                     **SKYC_KW))
 targ_ap = CAp((xt[0], yt[0]), r=R_AP)
 targ_an = CAn((xt[0], yt[0]), r_in=R_IN, r_out=R_OUT)
 print(f&quot;영상 {len(fpaths)}장, {t_mids[0].isot[11:16]} ~ {t_mids[-1].isot[11:16]} UT&quot;)
 print(f&quot;{eph_all[&#x27;targetname&#x27;][0]}: 첫 영상 (x, y) = ({xt[0]:.1f}, {yt[0]:.1f}), &quot;
       f&quot;밤사이 움직인 거리 {np.hypot(xt[-1] - xt[0], yt[-1] - yt[0]):.0f} px&quot;)</code></pre>
-<h2 id="code-Ⅲ-314">code Ⅲ-314. <button class="copy">복사</button></h2><pre><code>from astroquery.vizier import Vizier
+<h2 id="code-Ⅲ-321">code Ⅲ-321. <button class="copy">복사</button></h2><pre><code>from astroquery.vizier import Vizier
 
 # 영상을 모두 덮는 원(중심 · 반지름) 안의 PS1 별을 받음
-corners = wcs.pixel_to_world([-0.5, nx - 0.5, -0.5, nx - 0.5], [-0.5, -0.5, ny - 0.5, ny - 0.5])
+corners = wcs.pixel_to_world([-0.5, nx - 0.5, -0.5, nx - 0.5],
+                             [-0.5, -0.5, ny - 0.5, ny - 0.5])
 rad = img_center.separation(corners).max().to(u.deg)
-base = &quot;g&quot; if flt == &quot;B&quot; else &quot;r&quot;           # 영상 필터에 가까운 PS1 등급(B -&gt; g, 그 밖 -&gt; r)
+# 영상 필터에 가까운 PS1 등급(B -&gt; g, 그 밖 -&gt; r)
+base = &quot;g&quot; if flt == &quot;B&quot; else &quot;r&quot;
 vquery = Vizier(columns=[&quot;**&quot;, &quot;+_r&quot;], row_limit=-1, timeout=300,
                 column_filters={f&quot;{base}mag&quot;: &quot;11.0..15.0&quot;, f&quot;e_{base}mag&quot;: &quot;&lt;0.10&quot;})
-q = vquery.query_region(img_center, radius=rad, catalog=&quot;II/349/ps1&quot;)[0]
+q = None
+for server in [&quot;vizier.cds.unistra.fr&quot;, &quot;vizier.cfa.harvard.edu&quot;]:  # CDS, 미국 미러
+    vquery.VIZIER_SERVER = server
+    try:
+        q = vquery.query_region(img_center, radius=rad, catalog=&quot;II/349/ps1&quot;)[0]
+        break
+    except Exception as e:                                          # 접속 장애면 다음 서버로
+        print(f&quot;{server} 응답 없음({type(e).__name__}) -&gt; 미러 서버 사용&quot;)
 print(f&quot;PS1   : {len(q)} (반지름 {rad:.3f})&quot;)
 
 # 가장자리 30 px 안쪽
 q = du.select_in_fov(q, wcs, hdul[0].data.shape, bezel=5 * FWHM_INIT)
-q = du.drop_ps1_flags(q, drop_by_kron=True)         # 품질 깃발 · 은하
-q = du.drop_star_groups(q, crit_sep=6 * FWHM_INIT)  # 36 px 안의 쌍
-q = du.add_jc_mags(q)                               # g, r -&gt; B, V, R
+q = du.drop_ps1_flags(q, drop_by_kron=True)                         # 품질 깃발 · 은하
+q = du.drop_star_groups(q, crit_sep=6 * FWHM_INIT)                  # 36 px 안의 쌍
+q = du.add_jc_mags(q)                                               # g, r -&gt; B, V, R
 
 # 소행성이 지나간 길에서 2 * R_OUT 안에 드는 별 빼기
 d_track = np.hypot(np.subtract.outer(np.asarray(q[&quot;x&quot;]), xt),
                    np.subtract.outer(np.asarray(q[&quot;y&quot;]), yt)).min(axis=1)
 print(f&quot;track : {len(q)} -&gt; {(d_track &gt; 2 * R_OUT).sum()} ({2 * R_OUT:.0f} px)&quot;)
 df_stars = q[d_track &gt; 2 * R_OUT].to_pandas()</code></pre>
-<h2 id="code-Ⅲ-315">code Ⅲ-315. <button class="copy">복사</button></h2><pre><code>from astropy.stats import sigma_clip
+<h2 id="code-Ⅲ-322">code Ⅲ-322. <button class="copy">복사</button></h2><pre><code>from astropy.stats import sigma_clip
 from photutils.aperture import ApertureStats
 
 xy = np.c_[df_stars[&quot;x&quot;], df_stars[&quot;y&quot;]]
@@ -133,12 +146,14 @@ good = (ph[&quot;merr&quot;].to_numpy() &lt; 0.1) &amp; (peak &lt; 40000) &amp; 
 print(f&quot;후보 {len(df_stars)}개 -&gt; 오차 · 포화 조건 {good.sum()}개&quot;, end=&quot;&quot;)
 clip = sigma_clip(dm[good], sigma=3, maxiters=5, cenfunc=&quot;median&quot;, stdfunc=&quot;mad_std&quot;)
 good[np.flatnonzero(good)[clip.mask]] = False
-comp_ids = np.flatnonzero(good)  # 비교성(df_stars의 행 번호)
+comp_ids = np.flatnonzero(good)                               # 비교성(df_stars의 행 번호)
 print(f&quot; -&gt; 3σ 클리핑 뒤 비교성 {len(comp_ids)}개&quot;)
 z0 = np.median(dm[good])
-print(f&quot;첫 영상: 영점 Z = {z0:.3f}, 비교성 잔차의 표준편차 {np.std(dm[good] - z0, ddof=1):.3f} mag, &quot;
-      f&quot;{flt} 등급 {df_stars.loc[comp_ids, f&#x27;{flt}mag&#x27;].min():.1f} ~ {df_stars.loc[comp_ids, f&#x27;{flt}mag&#x27;].max():.1f}&quot;)</code></pre>
-<h2 id="code-Ⅲ-316">code Ⅲ-316. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+print(f&quot;첫 영상: 영점 Z = {z0:.3f}, &quot;
+      f&quot;비교성 잔차의 표준편차 {np.std(dm[good] - z0, ddof=1):.3f} mag, &quot;
+      f&quot;{flt} 등급 {df_stars.loc[comp_ids, f&#x27;{flt}mag&#x27;].min():.1f} ~ &quot;
+      f&quot;{df_stars.loc[comp_ids, f&#x27;{flt}mag&#x27;].max():.1f}&quot;)</code></pre>
+<h2 id="code-Ⅲ-323">code Ⅲ-323. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(6.4, 5.6), subplot_kw={&quot;projection&quot;: wcs})
 du.zimshow(ax, hdul[0].data, cmap=&quot;gray&quot;)
@@ -148,33 +163,37 @@ targ_ap.plot(ax=ax, color=&quot;b&quot;, lw=1)
 CAp(xy[~good], r=R_IN).plot(ax=ax, color=&quot;0.6&quot;, lw=0.8)
 CAp(xy[good], r=R_IN).plot(ax=ax, color=&quot;orange&quot;, lw=1)
 for n in comp_ids:
-    ax.text(xy[n, 0] + 20, xy[n, 1] + 20, n, color=&quot;orange&quot;, fontsize=7)
+    ax.text(xy[n, 0] + 20, xy[n, 1] + 20, n, color=&quot;orange&quot;, fontsize=9)
 ax.coords[&quot;ra&quot;].set_axislabel(&quot;Right Ascension (J2000)&quot;, fontsize=9.5)
 ax.coords[&quot;dec&quot;].set_axislabel(&quot;Declination (J2000)&quot;, fontsize=9.5)
 ax.coords[&quot;ra&quot;].set_ticklabel(size=9)
 ax.coords[&quot;dec&quot;].set_ticklabel(size=9)
-ax.set_title(f&quot;925 Alphonsina와 비교성 ({flt}, {t_mids[0].isot[:16]} UT)&quot;, fontsize=11)
+ax.set_title(f&quot;925 Alphonsina와 비교성 ({flt}, {t_mids[0].isot[:16]} UT)&quot;,
+             fontsize=11)
 from matplotlib.lines import Line2D
 ring = dict(ls=&quot;&quot;, marker=&quot;o&quot;, mfc=&quot;none&quot;, ms=8)
 handles = [Line2D([], [], ls=&quot;:&quot;, color=&quot;c&quot;, label=&quot;소행성이 지나간 길&quot;),
            Line2D([], [], color=&quot;b&quot;, label=&quot;소행성(첫 영상)&quot;, **ring),
            Line2D([], [], color=&quot;orange&quot;, label=&quot;비교성&quot;, **ring),
            Line2D([], [], color=&quot;0.6&quot;, label=&quot;뺀 후보&quot;, **ring)]
-ax.legend(handles=handles, loc=&quot;lower left&quot;, fontsize=8)
+ax.legend(handles=handles, loc=&quot;lower left&quot;, fontsize=9)
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅲ-317">code Ⅲ-317. <button class="copy">복사</button></h2><pre><code>from astropy.io import fits
+<h2 id="code-Ⅲ-324">code Ⅲ-324. <button class="copy">복사</button></h2><pre><code>from astropy.io import fits
 
 def phot_frame(fpath, ra, dec, ids):
     &quot;&quot;&quot;영상 한 장에서 소행성(ra, dec)과 비교성(df_stars의 행 ids)을 구경 측광&quot;&quot;&quot;
     data = fits.getdata(fpath).astype(float)
     w = WCS(fits.getheader(fpath))
     x0, y0 = w.world_to_pixel(SkyCoord(ra * u.deg, dec * u.deg, **SKYC_KW))
-    pt = du.apphot_annulus(data, CAp([x0, y0], r=R_AP), CAn([x0, y0], r_in=R_IN, r_out=R_OUT),
+    pt = du.apphot_annulus(data, CAp([x0, y0], r=R_AP),
+                           CAn([x0, y0], r_in=R_IN, r_out=R_OUT),
                            gain=gain, rdnoise=rdnoise)
     c = df_stars.loc[ids]
-    xs, ys = w.world_to_pixel(SkyCoord(c[&quot;RAJ2000&quot;].values * u.deg, c[&quot;DEJ2000&quot;].values * u.deg, **SKYC_KW))
-    ps = du.apphot_annulus(data, CAp(np.c_[xs, ys], r=R_AP), CAn(np.c_[xs, ys], r_in=R_IN, r_out=R_OUT),
+    xs, ys = w.world_to_pixel(SkyCoord(c[&quot;RAJ2000&quot;].values * u.deg,
+                                       c[&quot;DEJ2000&quot;].values * u.deg, **SKYC_KW))
+    ps = du.apphot_annulus(data, CAp(np.c_[xs, ys], r=R_AP),
+                           CAn(np.c_[xs, ys], r_in=R_IN, r_out=R_OUT),
                            gain=gain, rdnoise=rdnoise)
     ps.index = list(ids)
     return pt.iloc[0], ps
@@ -188,9 +207,11 @@ def zero_point(ps, ids):
 
 # 점검성: 첫 영상에서 소행성과 밝기가 가장 비슷한 비교성
 pt0, _ = phot_frame(fpaths[0], eph_all[&quot;RA&quot;][0], eph_all[&quot;DEC&quot;][0], comp_ids)
-chk = comp_ids[np.argmin(np.abs(df_stars.loc[comp_ids, f&quot;{flt}mag&quot;].to_numpy() - (pt0[&quot;mag&quot;] - z0)))]
+chk = comp_ids[np.argmin(np.abs(df_stars.loc[comp_ids, f&quot;{flt}mag&quot;].to_numpy()
+                                - (pt0[&quot;mag&quot;] - z0)))]
 ens_ids = comp_ids[comp_ids != chk]                 # 영점(앙상블)에 쓰는 비교성
-print(f&quot;점검성 {chk}번 ({flt} = {df_stars.loc[chk, f&#x27;{flt}mag&#x27;]:.2f}), 앙상블 비교성 {len(ens_ids)}개&quot;)
+print(f&quot;점검성 {chk}번 ({flt} = {df_stars.loc[chk, f&#x27;{flt}mag&#x27;]:.2f}), &quot;
+      f&quot;앙상블 비교성 {len(ens_ids)}개&quot;)
 
 rows = []
 for f, t, (_, e) in zip(fpaths, t_mids, eph_all.iterrows()):
@@ -198,20 +219,24 @@ for f, t, (_, e) in zip(fpaths, t_mids, eph_all.iterrows()):
     zp, e_zp, n = zero_point(ps, ens_ids)
     rows.append({&quot;utc&quot;: t.isot[11:19], &quot;jd&quot;: t.jd,
                  flt: pt[&quot;mag&quot;] - zp, f&quot;e_{flt}&quot;: np.hypot(pt[&quot;merr&quot;], e_zp),
-                 &quot;check&quot;: ps.loc[chk, &quot;mag&quot;] - zp, &quot;e_check&quot;: np.hypot(ps.loc[chk, &quot;merr&quot;], e_zp),
-                 &quot;zeropt&quot;: zp, &quot;e_zeropt&quot;: e_zp, &quot;n_comp&quot;: n, &quot;airmass&quot;: e[&quot;airmass&quot;]})
+                 &quot;check&quot;: ps.loc[chk, &quot;mag&quot;] - zp,
+                 &quot;e_check&quot;: np.hypot(ps.loc[chk, &quot;merr&quot;], e_zp),
+                 &quot;zeropt&quot;: zp, &quot;e_zeropt&quot;: e_zp, &quot;n_comp&quot;: n,
+                 &quot;airmass&quot;: e[&quot;airmass&quot;]})
 df_lc = pd.DataFrame(rows)
 df_lc.to_csv(proj_dir / f&quot;925_Alphonsina_{flt}_lightcurve.csv&quot;, index=False)
 df_lc.round(3)</code></pre>
-<h2 id="code-Ⅲ-318">code Ⅲ-318. <button class="copy">복사</button></h2><pre><code>hours = (df_lc[&quot;jd&quot;] - df_lc[&quot;jd&quot;].iloc[0]) * 24          # 첫 영상부터 지난 시간
+<h2 id="code-Ⅲ-325">code Ⅲ-325. <button class="copy">복사</button></h2><pre><code>hours = (df_lc[&quot;jd&quot;] - df_lc[&quot;jd&quot;].iloc[0]) * 24          # 첫 영상부터 지난 시간
 fig, axs = plt.subplots(3, 1, figsize=(7.5, 6.4), sharex=True,
                         gridspec_kw={&quot;height_ratios&quot;: [2.2, 1, 1]})
 axs[0].errorbar(hours, df_lc[flt], yerr=df_lc[f&quot;e_{flt}&quot;], fmt=&quot;o&quot;, ms=4, capsize=2)
 axs[0].invert_yaxis()
 axs[0].set_ylabel(f&quot;{flt} (mag)&quot;, fontsize=11)
-axs[0].set_title(f&quot;925 Alphonsina, 2016-11-08 ({t_mids[0].isot[11:16]} UT 부터)&quot;, fontsize=12)
+axs[0].set_title(f&quot;925 Alphonsina, 2016-11-08 ({t_mids[0].isot[11:16]} UT 부터)&quot;,
+                 fontsize=12)
 dchk = df_lc[&quot;check&quot;] - df_lc[&quot;check&quot;].mean()
-axs[1].errorbar(hours, dchk, yerr=df_lc[&quot;e_check&quot;], fmt=&quot;s&quot;, ms=3, color=&quot;C2&quot;, capsize=2)
+axs[1].errorbar(hours, dchk, yerr=df_lc[&quot;e_check&quot;], fmt=&quot;s&quot;, ms=3, color=&quot;C2&quot;,
+                capsize=2)
 axs[1].set_ylim(0.15, -0.15)
 axs[1].set_ylabel(&quot;점검성 (mag)&quot;, fontsize=11)
 axs[2].plot(hours, df_lc[&quot;zeropt&quot;], &quot;s&quot;, ms=3, color=&quot;C1&quot;)
@@ -230,14 +255,17 @@ plt.show()
 v = df_lc[flt]
 print(f&quot;소행성: {v.min():.2f} ~ {v.max():.2f} (변광 폭 {v.max() - v.min():.2f} mag), &quot;
       f&quot;등급 오차 중앙값 {df_lc[f&#x27;e_{flt}&#x27;].median():.3f} mag&quot;)
-print(f&quot;점검성: 표준편차 {df_lc[&#x27;check&#x27;].std(ddof=1):.3f} mag, 등급 오차 중앙값 {df_lc[&#x27;e_check&#x27;].median():.3f} mag&quot;)
-print(f&quot;영점: {df_lc[&#x27;zeropt&#x27;].min():.3f} ~ {df_lc[&#x27;zeropt&#x27;].max():.3f} (폭 {df_lc[&#x27;zeropt&#x27;].max() - df_lc[&#x27;zeropt&#x27;].min():.2f} mag), &quot;
+print(f&quot;점검성: 표준편차 {df_lc[&#x27;check&#x27;].std(ddof=1):.3f} mag, &quot;
+      f&quot;등급 오차 중앙값 {df_lc[&#x27;e_check&#x27;].median():.3f} mag&quot;)
+print(f&quot;영점: {df_lc[&#x27;zeropt&#x27;].min():.3f} ~ {df_lc[&#x27;zeropt&#x27;].max():.3f} &quot;
+      f&quot;(폭 {df_lc[&#x27;zeropt&#x27;].max() - df_lc[&#x27;zeropt&#x27;].min():.2f} mag), &quot;
       f&quot;대기질량 {df_lc[&#x27;airmass&#x27;].min():.2f} ~ {df_lc[&#x27;airmass&#x27;].max():.2f}&quot;)</code></pre>
-<h2 id="code-Ⅲ-319">code Ⅲ-319. <button class="copy">복사</button></h2><pre><code>from astropy.timeseries import LombScargle
+<h2 id="code-Ⅲ-326">code Ⅲ-326. <button class="copy">복사</button></h2><pre><code>from astropy.timeseries import LombScargle
 
 t_h, mag, emag = hours.to_numpy(), df_lc[flt].to_numpy(), df_lc[f&quot;e_{flt}&quot;].to_numpy()
 ls = LombScargle(t_h, mag, emag)
-freq, power = ls.autopower(minimum_frequency=1 / 20, maximum_frequency=1 / 2, samples_per_peak=50)
+freq, power = ls.autopower(minimum_frequency=1 / 20, maximum_frequency=1 / 2,
+                           samples_per_peak=50)
 P_half = 1 / freq[np.argmax(power)]  # 가장 높은 봉우리의 주기(h)
 P_rot = 2 * P_half                   # 자전 주기 = 두 배
 print(f&quot;주기도의 가장 높은 봉우리 {P_half:.2f} h -&gt; 자전 주기 {P_rot:.2f} h&quot;)

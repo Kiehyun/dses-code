@@ -41,7 +41,8 @@ rocks[cols].head(15)
 rocks["group"] = rocks["group"].replace("", "not specified")
 rocks["class"] = rocks["class"].replace("", "not specified")
 
-class_counts = rocks["class"].value_counts().rename_axis("class").reset_index(name="count")
+class_counts = (rocks["class"].value_counts().rename_axis("class")
+                .reset_index(name="count"))
 class_counts
 
 # %% code Ⅴ-4.

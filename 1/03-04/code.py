@@ -14,9 +14,13 @@ from pathlib import Path
 
 # 그 기간 발사 위성이 없으면 404 오류 → 우주정거장(stations) 데이터
 try:
-    du.download("https://celestrak.org/NORAD/elements/gp.php?GROUP=last-30-days&FORMAT=tle", Path(proj_dir) / (fname), overwrite=True)
+    du.download("https://celestrak.org/NORAD/elements/gp.php"
+                "?GROUP=last-30-days&FORMAT=tle",
+                Path(proj_dir) / (fname), overwrite=True)
 except Exception:
-    du.download("https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle", Path(proj_dir) / (fname), overwrite=True)
+    du.download("https://celestrak.org/NORAD/elements/gp.php"
+                "?GROUP=stations&FORMAT=tle",
+                Path(proj_dir) / (fname), overwrite=True)
 
 # %% code Ⅲ-43.
 from skyfield.api import Loader
@@ -65,7 +69,7 @@ lons, lats = earth_graticule(re)
 print("len(lons): {}".format(len(lons)))
 print("len(lats): {}".format(len(lats)))
 
-fig = plt.figure(figsize=[10, 10])
+fig = plt.figure(figsize=[5.5, 5.5])
 ax  = fig.add_subplot(1, 1, 1, projection='3d')
 
 plot_earth(ax)
@@ -106,7 +110,7 @@ print("Rpos.shape: {}".format(Rpos.shape))
 print("Rposecl.shape: {}".format(Rposecl.shape))
 
 # %% code Ⅲ-46.
-fig = plt.figure(figsize=[10, 10])
+fig = plt.figure(figsize=[5.5, 5.5])
 ax  = fig.add_subplot(1, 1, 1, projection='3d')
 
 plot_earth(ax)   # 앞에서 만든 함수로 지구 그리기
@@ -158,7 +162,7 @@ def makecubelimits(axis, centers=None, hw=None):
 
     return centers, hw
 
-fig = plt.figure(figsize=[10, 10])
+fig = plt.figure(figsize=[5.5, 5.5])
 
 ax  = fig.add_subplot(1, 1, 1, projection='3d')
 
@@ -194,14 +198,14 @@ r_sat = np.sqrt((Rpos**2).sum(axis=0))
 # 고도 = 지구 중심 거리 - 지구 반지름
 alt_sat = r_sat - re
 
-plt.figure(figsize=(12, 6))
+plt.figure(figsize=(7.5, 3.8))
 
 plt.plot(hours, r_sat, 'b-', linewidth=2, label='지구 중심 거리 (km)')
 plt.plot(hours, alt_sat, 'r-', linewidth=2, label='고도 (km)')
 
-plt.xlabel('시간 (hours)', fontsize=14)
-plt.ylabel('거리 (km)', fontsize=14)
-plt.title(f'{L0} 위성의 지구 중심 거리 및 고도 변화', fontsize=16)
+plt.xlabel('시간 (hours)', fontsize=12)
+plt.ylabel('거리 (km)', fontsize=12)
+plt.title(f'{L0} 위성의 지구 중심 거리 및 고도 변화', fontsize=12)
 plt.legend(fontsize=12)
 plt.grid(True, alpha=0.3)
 
@@ -236,7 +240,7 @@ Rpos = sat.at(time).position.km
 print(Rpos.shape)
 
 # 3D 궤도 그리기(지구는 앞에서 만든 plot_earth 함수로)
-fig = plt.figure(figsize=[10, 10])
+fig = plt.figure(figsize=[5.5, 5.5])
 ax  = fig.add_subplot(1, 1, 1, projection='3d')
 
 x, y, z = Rpos
@@ -256,13 +260,13 @@ alt_sat = r_sat - re
 plt.figure()
 plt.plot(hours, r_sat, label='지구 중심 거리')
 plt.plot(hours, alt_sat, label='고도')
-plt.xlabel('시간 (hours)', fontsize=14)
-plt.ylabel('지구 중심 거리 또는 고도 (km)', fontsize=14)
+plt.xlabel('시간 (hours)', fontsize=12)
+plt.ylabel('지구 중심 거리 또는 고도 (km)', fontsize=12)
 plt.legend()
 plt.show()
 
 # 축 비율을 고정한 3D 궤도
-fig = plt.figure(figsize=[12, 10])
+fig = plt.figure(figsize=[6.6, 5.5])
 ax = fig.add_subplot(1, 1, 1, projection='3d')
 
 plot_earth(ax, alpha=0.3)
@@ -274,7 +278,7 @@ ax.set_xlabel('X (km)', fontsize=12)
 ax.set_ylabel('Y (km)', fontsize=12)
 ax.set_zlabel('Z (km)', fontsize=12)
 
-ax.set_title('Starlink 위성의 3D 궤도 시각화 (축 비율 고정)', fontsize=14)
+ax.set_title('Starlink 위성의 3D 궤도 시각화 (축 비율 고정)', fontsize=12)
 ax.legend()
 
 centers, hw = makecubelimits(ax)
@@ -292,7 +296,7 @@ url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle"
 
 try:
     response = requests.get(url, timeout=30)
-    response.raise_for_status()  # HTTP 오류면 예외 발생
+    response.raise_for_status()     # HTTP 오류면 예외 발생
     
     print("TLE 데이터 내려받기 완료!")
     print(f"응답 상태 코드: {response.status_code}")
@@ -302,7 +306,7 @@ except requests.exceptions.RequestException as e:
     print(f"TLE 데이터 내려받기 실패: {e}")
     response = None
 
-iss_tle = []  # 내려받기에 실패해도 이름은 있도록 미리 비워 두기
+iss_tle = []                        # 내려받기에 실패해도 이름은 있도록 미리 비워 두기
 
 # ZARYA: ISS 첫 모듈 이름(TLE에서 ISS를 찾는 표지)
 if response:
@@ -348,7 +352,7 @@ Rpos = sat.at(time).position.km
 print("Rpos.shape:", Rpos.shape)
 
 # %% code Ⅲ-52.
-fig = plt.figure(figsize=[10, 10])
+fig = plt.figure(figsize=[5.5, 5.5])
 ax  = fig.add_subplot(1, 1, 1, projection='3d')
 
 plot_earth(ax, linewidth=0.5)
@@ -405,7 +409,8 @@ except requests.exceptions.RequestException as e:
 # 2) 첫 번째 스타링크 위성의 TLE 찾기: 이름 줄 다음에 '1 ', '2 '로 시작하는 두 줄
 starlink_name, starlink_tle = None, []
 for i in range(len(lines)-2):
-    if (lines[i].strip() and lines[i+1].startswith('1 ') and lines[i+2].startswith('2 ')):
+    if (lines[i].strip() and lines[i+1].startswith('1 ')
+            and lines[i+2].startswith('2 ')):
         starlink_name = lines[i].strip()
         starlink_tle = [lines[i+1].strip(), lines[i+2].strip()]
         break
@@ -424,7 +429,7 @@ if starlink_tle:
     Rpos = sat.at(time).position.km   # 지구 중심 좌표(km)
 
     # 4) 3D 궤도 그리기(앞에서 만든 plot_earth, makecubelimits 사용)
-    fig = plt.figure(figsize=[12, 10])
+    fig = plt.figure(figsize=[6.6, 5.5])
     ax = fig.add_subplot(1, 1, 1, projection='3d')
     plot_earth(ax, linewidth=0.5, alpha=0.7)
     x, y, z = Rpos
@@ -434,7 +439,7 @@ if starlink_tle:
     ax.set_xlabel('X (km)', fontsize=12)
     ax.set_ylabel('Y (km)', fontsize=12)
     ax.set_zlabel('Z (km)', fontsize=12)
-    ax.set_title(f"스타링크 위성 궤도 시각화\n{starlink_name}", fontsize=14)
+    ax.set_title(f"스타링크 위성 궤도 시각화\n{starlink_name}", fontsize=12)
     ax.legend(fontsize=12)
 
     # 5) 고도 통계

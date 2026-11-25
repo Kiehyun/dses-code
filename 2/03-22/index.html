@@ -11,7 +11,7 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>III-02. 허블-르메트르 법칙</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/03-22/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅲ-14">Ⅲ-14</a> <a href="#code-Ⅲ-15">Ⅲ-15</a> <a href="#code-Ⅲ-16">Ⅲ-16</a> <a href="#code-Ⅲ-17">Ⅲ-17</a> <a href="#code-Ⅲ-18">Ⅲ-18</a> <a href="#code-Ⅲ-19">Ⅲ-19</a> <a href="#code-Ⅲ-20">Ⅲ-20</a> <a href="#code-Ⅲ-21">Ⅲ-21</a> <a href="#code-Ⅲ-22">Ⅲ-22</a> <a href="#code-Ⅲ-23">Ⅲ-23</a></p>
+<p class="jump"><a href="#code-Ⅲ-14">Ⅲ-14</a> <a href="#code-Ⅲ-15">Ⅲ-15</a> <a href="#code-Ⅲ-16">Ⅲ-16</a> <a href="#code-Ⅲ-17">Ⅲ-17</a> <a href="#code-Ⅲ-18">Ⅲ-18</a> <a href="#code-Ⅲ-19">Ⅲ-19</a> <a href="#code-Ⅲ-20">Ⅲ-20</a> <a href="#code-Ⅲ-21">Ⅲ-21</a> <a href="#code-Ⅲ-22">Ⅲ-22</a> <a href="#code-Ⅲ-23">Ⅲ-23</a> <a href="#code-Ⅲ-24">Ⅲ-24</a></p>
 <h2 id="code-Ⅲ-14">code Ⅲ-14. <button class="copy">복사</button></h2><pre><code># NED-D 거리 목록(2020년 4월 판)을 프로젝트 폴더에 내려받기(이미 있으면 건너뜀)
 fname = &quot;NED30.5.1-D-17.1.2-20200415.csv&quot;
 url = &quot;https://ned.ipac.caltech.edu/Archive/Distances/&quot; + fname
@@ -44,7 +44,19 @@ for col in [&quot;m-M&quot;, &quot;err&quot;, &quot;D (Mpc)&quot;, &quot;redshif
 
 print(f&quot;측정값(행) {len(df):,}개, 천체 {df[&#x27;Galaxy ID&#x27;].nunique():,}개&quot;)
 display(df[[&quot;Galaxy ID&quot;, &quot;m-M&quot;, &quot;err&quot;, &quot;D (Mpc)&quot;, &quot;Method&quot;]].head(8))</code></pre>
-<h2 id="code-Ⅲ-17">code Ⅲ-17. <button class="copy">복사</button></h2><pre><code>print(f&quot;거리 측정 방법: {df[&#x27;Method&#x27;].nunique()}가지&quot;)
+<h2 id="code-Ⅲ-17">code Ⅲ-17. <button class="copy">복사</button></h2><pre><code>counts = df[&quot;Galaxy ID&quot;].value_counts()          # 천체마다 측정값 수
+print(f&quot;한 번만 잰 천체: {(counts == 1).sum():,}개, &quot;
+      f&quot;두 번 이상 잰 천체: {(counts &gt; 1).sum():,}개&quot;)
+print(&quot;[가장 여러 번 잰 천체 5개]&quot;)
+for name, n in counts.head(5).items():
+    d = df.loc[df[&quot;Galaxy ID&quot;] == name, &quot;D (Mpc)&quot;]
+    print(f&quot;{name:12} {n:6,}번  중앙값 {d.median():5.2f} Mpc &quot;
+          f&quot;(범위 {d.min():.2f}~{d.max():.2f})&quot;)
+
+near = (df[&quot;D (Mpc)&quot;] &lt; 1).mean()               # 1 Mpc보다 가까운 비율
+print()
+print(f&quot;거리 1 Mpc 미만 측정값의 비율: {near:.1%}&quot;)</code></pre>
+<h2 id="code-Ⅲ-18">code Ⅲ-18. <button class="copy">복사</button></h2><pre><code>print(f&quot;거리 측정 방법: {df[&#x27;Method&#x27;].nunique()}가지&quot;)
 method_table = pd.DataFrame({
     &quot;측정값 수&quot;: df[&quot;Method&quot;].value_counts(),
     &quot;적색편이가 있는 수&quot;: df.groupby(&quot;Method&quot;)[&quot;redshift (z)&quot;].count(),
@@ -54,14 +66,15 @@ print(&quot;\n[측정값이 많은 방법 10개]&quot;)
 display(method_table.sort_values(&quot;측정값 수&quot;, ascending=False).head(10))
 print(&quot;[적색편이가 함께 적힌 방법 6개]&quot;)
 display(method_table.sort_values(&quot;적색편이가 있는 수&quot;, ascending=False).head(6))</code></pre>
-<h2 id="code-Ⅲ-18">code Ⅲ-18. <button class="copy">복사</button></h2><pre><code>c = 299792.458  # 빛의 속력(km/s)
+<h2 id="code-Ⅲ-19">code Ⅲ-19. <button class="copy">복사</button></h2><pre><code>c = 299792.458                                         # 빛의 속력(km/s)
 
 z = df[&quot;redshift (z)&quot;]
-df[&quot;v_approx&quot;] = c * z  # 비상대론 근사 v = cz
+df[&quot;v_approx&quot;] = c * z                                 # 비상대론 근사 v = cz
 df[&quot;v_rel&quot;] = c * ((1 + z)**2 - 1) / ((1 + z)**2 + 1)  # 상대론적 도플러 관계
 
 has_z = df.dropna(subset=[&quot;redshift (z)&quot;])
-print(f&quot;적색편이가 있는 측정값: {len(has_z):,}개, z 범위 {z.min():.5f} ~ {z.max():.3f}&quot;)
+print(f&quot;적색편이가 있는 측정값: {len(has_z):,}개, &quot;
+      f&quot;z 범위 {z.min():.5f} ~ {z.max():.3f}&quot;)
 display(has_z[[&quot;Galaxy ID&quot;, &quot;redshift (z)&quot;, &quot;v_approx&quot;, &quot;v_rel&quot;, &quot;D (Mpc)&quot;]].head(5)
         .round({&quot;v_approx&quot;: 1, &quot;v_rel&quot;: 1}))
 
@@ -70,7 +83,7 @@ for z0 in [0.01, 0.05, 0.1, 0.5, 1.0, 2.0]:
     v_a = c * z0
     v_r = c * ((1 + z0)**2 - 1) / ((1 + z0)**2 + 1)
     print(f&quot;{z0:4.2f}  {v_a:10,.0f}  {v_r:12,.0f}   {100 * (v_a - v_r) / v_r:5.1f}%&quot;)</code></pre>
-<h2 id="code-Ⅲ-19">code Ⅲ-19. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
+<h2 id="code-Ⅲ-20">code Ⅲ-20. <button class="copy">복사</button></h2><pre><code>import matplotlib.pyplot as plt
 
 def fit_through_origin(x, y):
     # 원점을 지나는 직선 y = slope * x를 최소제곱으로 맞춤
@@ -104,7 +117,8 @@ ax.plot(x_line, H0_local * x_line, color=&quot;tab:red&quot;, lw=2,
 ax.set(xlim=(0, 105), ylim=(0, 10500), xlabel=&quot;거리 (Mpc)&quot;,
        ylabel=&quot;후퇴속도 $cz$ (km/s)&quot;, title=&quot;(a) 간단한 범위 필터&quot;)
 ax.text(0.03, 0.97,
-        f&quot;$H_0$ = {H0_local:.1f} km/s/Mpc\nr = {r_local:.3f}\n$R^2$ = {r2_local:.3f}\nN = {mask_local.sum():,}&quot;,
+        f&quot;$H_0$ = {H0_local:.1f} km/s/Mpc\nr = {r_local:.3f}\n&quot;
+        f&quot;$R^2$ = {r2_local:.3f}\nN = {mask_local.sum():,}&quot;,
         transform=ax.transAxes, va=&quot;top&quot;, fontsize=10,
         bbox=dict(boxstyle=&quot;round&quot;, fc=&quot;white&quot;, ec=&quot;0.3&quot;, alpha=0.9))
 ax.legend(loc=&quot;lower right&quot;)
@@ -120,7 +134,8 @@ ax.set(xscale=&quot;log&quot;, yscale=&quot;log&quot;, xlabel=&quot;거리 (Mpc)
        title=&quot;(b) 양수인 모든 행(로그-로그 축)&quot;)
 ax.text(0.03, 0.97,
         f&quot;양수인 행 = {mask_pos.sum():,}\n범위 밖 = {mask_out.sum():,}\n&quot;
-        f&quot;최대 D = {d_all[mask_pos].max():,.0f} Mpc\n최대 v = {v_all[mask_pos].max():,.0f} km/s&quot;,
+        f&quot;최대 D = {d_all[mask_pos].max():,.0f} Mpc\n&quot;
+        f&quot;최대 v = {v_all[mask_pos].max():,.0f} km/s&quot;,
         transform=ax.transAxes, va=&quot;top&quot;, fontsize=10,
         bbox=dict(boxstyle=&quot;round&quot;, fc=&quot;white&quot;, ec=&quot;0.3&quot;, alpha=0.9))
 ax.legend(loc=&quot;lower right&quot;)
@@ -130,11 +145,13 @@ plt.tight_layout()
 du.save_figure(fig, proj_dir / &quot;hubble_first_look&quot;)
 plt.show()
 
-print(f&quot;간단한 범위로 고른 표본: H0 = {H0_local:.1f} ± {se_local:.1f} km/s/Mpc (N = {mask_local.sum():,})&quot;)
+print(f&quot;간단한 범위로 고른 표본: H0 = {H0_local:.1f} ± {se_local:.1f} km/s/Mpc &quot;
+      f&quot;(N = {mask_local.sum():,})&quot;)
 print(&quot;\n속도가 가장 큰 측정값:&quot;)
-display(df[mask_pos][[&quot;Galaxy ID&quot;, &quot;D (Mpc)&quot;, &quot;redshift (z)&quot;, &quot;v_approx&quot;, &quot;err&quot;, &quot;Method&quot;]]
+display(df[mask_pos][[&quot;Galaxy ID&quot;, &quot;D (Mpc)&quot;, &quot;redshift (z)&quot;, &quot;v_approx&quot;, &quot;err&quot;,
+                      &quot;Method&quot;]]
         .sort_values(&quot;v_approx&quot;, ascending=False).head(8).round({&quot;v_approx&quot;: 0}))</code></pre>
-<h2 id="code-Ⅲ-20">code Ⅲ-20. <button class="copy">복사</button></h2><pre><code>trusted_methods = [&quot;SNIa&quot;, &quot;SNIa SDSS&quot;, &quot;SNII optical&quot;]
+<h2 id="code-Ⅲ-21">code Ⅲ-21. <button class="copy">복사</button></h2><pre><code>trusted_methods = [&quot;SNIa&quot;, &quot;SNIa SDSS&quot;, &quot;SNII optical&quot;]
 
 sel = df.dropna(subset=[&quot;Galaxy ID&quot;, &quot;D (Mpc)&quot;, &quot;redshift (z)&quot;, &quot;err&quot;,
                         &quot;Method&quot;]).copy()
@@ -163,7 +180,8 @@ print(rows[&quot;Method&quot;].value_counts().to_string())
 
 H0_fit, H0_se, r2_fit = fit_through_origin(gal[&quot;D&quot;], gal[&quot;v_approx&quot;])
 r_fit = np.corrcoef(gal[&quot;D&quot;], gal[&quot;v_approx&quot;])[0, 1]
-print(f&quot;\n믿을 만한 표본의 허블 상수: H0 = {H0_fit:.1f} ± {H0_se:.1f} km/s/Mpc (통계 오차만)&quot;)
+print(f&quot;\n믿을 만한 표본의 허블 상수: H0 = {H0_fit:.1f} ± {H0_se:.1f} km/s/Mpc &quot;
+      &quot;(통계 오차만)&quot;)
 
 fig, ax = plt.subplots(figsize=(7.5, 4.4))
 ax.scatter(d_all[mask_pos], v_all[mask_pos], s=6, alpha=0.08, color=&quot;lightsteelblue&quot;,
@@ -186,7 +204,7 @@ plt.show()
 
 display(gal.sort_values(&quot;n_meas&quot;, ascending=False).head(8)
         .round({&quot;v_approx&quot;: 0, &quot;v_rel&quot;: 0}))</code></pre>
-<h2 id="code-Ⅲ-21">code Ⅲ-21. <button class="copy">복사</button></h2><pre><code>rows[&quot;assumed_H0&quot;] = rows[&quot;Hubble const.&quot;].round(0)
+<h2 id="code-Ⅲ-22">code Ⅲ-22. <button class="copy">복사</button></h2><pre><code>rows[&quot;assumed_H0&quot;] = rows[&quot;Hubble const.&quot;].round(0)
 print(&quot;가정한 H0   은하 수   맞춘 기울기 (km/s/Mpc)&quot;)
 for assumed, group in rows.dropna(subset=[&quot;assumed_H0&quot;]).groupby(&quot;assumed_H0&quot;):
     per_gal = group.groupby(&quot;Galaxy ID&quot;)[[&quot;D (Mpc)&quot;, &quot;v_approx&quot;]].median()
@@ -194,7 +212,7 @@ for assumed, group in rows.dropna(subset=[&quot;assumed_H0&quot;]).groupby(&quot
         continue
     slope, se, _ = fit_through_origin(per_gal[&quot;D (Mpc)&quot;], per_gal[&quot;v_approx&quot;])
     print(f&quot;{assumed:8.0f}   {len(per_gal):6d}   {slope:6.1f} ± {se:.1f}&quot;)</code></pre>
-<h2 id="code-Ⅲ-22">code Ⅲ-22. <button class="copy">복사</button></h2><pre><code>fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.2), sharey=True)
+<h2 id="code-Ⅲ-23">code Ⅲ-23. <button class="copy">복사</button></h2><pre><code>fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.2), sharey=True)
 results = {}
 for ax, col, title in zip(axes, [&quot;v_approx&quot;, &quot;v_rel&quot;],
                           [&quot;(a) 비상대론 근사: $v = cz$&quot;,
@@ -202,8 +220,8 @@ for ax, col, title in zip(axes, [&quot;v_approx&quot;, &quot;v_rel&quot;],
     H0_i, se_i, r2_i = fit_through_origin(gal[&quot;D&quot;], gal[col])
     r_i = np.corrcoef(gal[&quot;D&quot;], gal[col])[0, 1]
     results[col] = (H0_i, se_i)
-    ax.scatter(gal[&quot;D&quot;], gal[col], s=14, alpha=0.6, color=&quot;tab:blue&quot;, edgecolors=&quot;none&quot;,
-               label=&quot;믿을 만한 표본&quot;)
+    ax.scatter(gal[&quot;D&quot;], gal[col], s=14, alpha=0.6, color=&quot;tab:blue&quot;,
+               edgecolors=&quot;none&quot;, label=&quot;믿을 만한 표본&quot;)
     ax.plot(x_line, H0_i * x_line, color=&quot;crimson&quot;, lw=2,
             label=f&quot;맞춘 직선: $H_0$ = {H0_i:.1f} km/s/Mpc&quot;)
     ax.text(0.03, 0.97, f&quot;$H_0$ = {H0_i:.1f} ± {se_i:.1f} km/s/Mpc\nr = {r_i:.3f}\n&quot;
@@ -221,7 +239,7 @@ plt.show()
 H0_a, H0_r = results[&quot;v_approx&quot;][0], results[&quot;v_rel&quot;][0]
 print(f&quot;비상대론 근사: {H0_a:.1f} km/s/Mpc, 상대론적 관계: {H0_r:.1f} km/s/Mpc, &quot;
       f&quot;차이 {100 * (H0_a - H0_r) / H0_r:.1f}%&quot;)</code></pre>
-<h2 id="code-Ⅲ-23">code Ⅲ-23. <button class="copy">복사</button></h2><pre><code>from astropy.cosmology import Planck18
+<h2 id="code-Ⅲ-24">code Ⅲ-24. <button class="copy">복사</button></h2><pre><code>from astropy.cosmology import Planck18
 
 print(f&quot;이 장, 간단한 범위로 고른 표본 : {H0_local:6.2f} ± {se_local:.2f} km/s/Mpc&quot;)
 print(f&quot;이 장, 믿을 만한 표본(v = cz)  : {H0_fit:6.2f} ± {H0_se:.2f} km/s/Mpc&quot;)

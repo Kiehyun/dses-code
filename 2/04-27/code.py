@@ -1,20 +1,20 @@
 # 지구과학 데이터 사이언스 2 | IV-07. MODIS 에어로졸 광학 두께(AOD) 지도 그리기
 # 책에 실린 코드만 모았습니다. 설명은 책을 참고하세요.
 
-# %% code Ⅳ-97.
+# %% code Ⅳ-99.
 from mpl_toolkits.basemap import Basemap
 from pyhdf.SD import SD, SDC
 
-# %% code Ⅳ-98.
+# %% code Ⅳ-100.
 # 구글 드라이브에 공유한 MODIS 에어로졸 파일 내려받기
 modis_url = (
     "https://docs.google.com/uc?export=download&id=1x5NgxKJR7w2dmS3NsC3nd8r0-CdG7XDA")
 du.download(modis_url, proj_dir / "MOD04_L2.A2023103.0135.061.2023134174649.hdf")
 
-# %% code Ⅳ-99.
+# %% code Ⅳ-101.
 from pyhdf.SD import SD, SDC
 
-# 파일명 변수 설정
+# 파일 이름 변수 설정
 base_dr = str(proj_dir) + "/"
 filename = "MOD04_L2.A2023103.0135.061.2023134174649.hdf"
 
@@ -22,103 +22,105 @@ filename = "MOD04_L2.A2023103.0135.061.2023134174649.hdf"
 hdf = SD("{}{}".format(base_dr, filename), SDC.READ)
 print("hdf: {}".format(hdf))
 
-# %% code Ⅳ-100.
+# %% code Ⅳ-102.
 print([name for name in dir(hdf) if not name.startswith("_")])
 
-# %% code Ⅳ-101.
+# %% code Ⅳ-103.
 hdf.datasets()
 
-# %% code Ⅳ-102.
+# %% code Ⅳ-104.
 DATAFIELD_NAME = "Optical_Depth_Land_And_Ocean"
 hdf_raw = hdf.select(DATAFIELD_NAME)
 print("hdf_raw: {}".format(hdf_raw))
 
-# %% code Ⅳ-103.
-hdf_raw[:,:]
+# %% code Ⅳ-105.
+hdf_raw[:, :]
 
-# %% code Ⅳ-104.
+# %% code Ⅳ-106.
 import numpy as np
-hdf_array = np.array(hdf_raw[:,:])
+hdf_array = np.array(hdf_raw[:, :])
 print("np.shape(hdf_array): {}".format(np.shape(hdf_array)))
 print("hdf_array:\n {}".format(hdf_array))
 
-# %% code Ⅳ-105.
+# %% code Ⅳ-107.
 import numpy as np
 
 # 위도값
 lat_raw = hdf.select('Latitude')
-latitude = np.array(lat_raw[:,:])
+latitude = np.array(lat_raw[:, :])
 print("np.shape(latitude): {}".format(np.shape(latitude)))
 print("latitude: {}".format(latitude))
 
 # 경도값
 lon_raw = hdf.select('Longitude')
-longitude = np.array(lon_raw[:,:])
+longitude = np.array(lon_raw[:, :])
 print("np.shape(longitude): {}".format(np.shape(longitude)))
 print("longitude: {}".format(longitude))
 
-# %% code Ⅳ-106.
-for i in longitude[:10] :
+# %% code Ⅳ-108.
+for i in longitude[:10]:
     print("longitude: {}".format(i))
 
-# %% code Ⅳ-107.
-for i in latitude[:10] :
+# %% code Ⅳ-109.
+for i in latitude[:10]:
     print("latitude: {}".format(i))
 
-# %% code Ⅳ-108.
+# %% code Ⅳ-110.
 print("np.shape(hdf_array): {}".format(np.shape(hdf_array)))
 print("np.shape(latitude): {}".format(np.shape(latitude)))
 print("np.shape(longitude): {}".format(np.shape(longitude)))
 
-# %% code Ⅳ-109.
+# %% code Ⅳ-111.
 print("hdf_array: {}".format(hdf_array))
 print("np.shape(hdf_array): {}".format(np.shape(hdf_array)))
 print("type(hdf_array): {}".format(type(hdf_array)))
 print("hdf_array.dtype: {}".format(hdf_array.dtype))
 
-# %% code Ⅳ-110.
+# %% code Ⅳ-112.
 print("hdf_raw.attributes(): {}".format(hdf_raw.attributes()))
 print("hdf_raw.dimensions(): {}".format(hdf_raw.dimensions()))
 print("hdf_raw.getfillvalue(): {}".format(hdf_raw.getfillvalue()))
 
-# %% code Ⅳ-111.
+# %% code Ⅳ-113.
 print("hdf_array.dtype : {}".format(hdf_array.dtype))
 print("latitude.dtype : {}".format(latitude.dtype))
 print("longitude.dtype : {}".format(longitude.dtype))
 
-# %% code Ⅳ-112.
+# %% code Ⅳ-114.
 hdf_array = hdf_array.astype(dtype=np.float64)
 print("type(hdf_array): {}".format(type(hdf_array)))
 
 hdf_array[hdf_array == hdf_raw.attributes()['_FillValue']] = np.nan
 print("hdf_array: {}".format(hdf_array))
 
-# %% code Ⅳ-113.
+# %% code Ⅳ-115.
 hdf_array[hdf_array < hdf_raw.attributes()['valid_range'][0]] = np.nan
 hdf_array[hdf_array > hdf_raw.attributes()['valid_range'][1]] = np.nan
 print("hdf_array: {}".format(hdf_array))
 
-# %% code Ⅳ-114.
+# %% code Ⅳ-116.
 print("lon_raw.attributes(): {}".format(lon_raw.attributes()))
-print("lon_raw.attributes()['valid_range']: {}".format(lon_raw.attributes()['valid_range']))
+print("lon_raw.attributes()['valid_range']: {}".format(
+    lon_raw.attributes()['valid_range']))
 
 longitude[longitude < lon_raw.attributes()['valid_range'][0]] = np.nan
 longitude[longitude > lon_raw.attributes()['valid_range'][1]] = np.nan
 print("longitude: {}".format(longitude))
 
 print("lat_raw.attributes(): {}".format(lat_raw.attributes()))
-print("lat_raw.attributes()['valid_range']: {}".format(lat_raw.attributes()['valid_range']))
+print("lat_raw.attributes()['valid_range']: {}".format(
+    lat_raw.attributes()['valid_range']))
 
 latitude[latitude < lat_raw.attributes()['valid_range'][0]] = np.nan
 latitude[latitude > lat_raw.attributes()['valid_range'][1]] = np.nan
 print("latitude: {}".format(latitude))
 
-# %% code Ⅳ-115.
+# %% code Ⅳ-117.
 attrs = hdf_raw.attributes()
 print("hdf_raw.attributes()['scale_factor']: {}".format(attrs['scale_factor']))
 print("hdf_raw.attributes()['add_offset']: {}".format(attrs['add_offset']))
 
-# %% code Ⅳ-116.
+# %% code Ⅳ-118.
 fill_value = hdf_raw.attributes()['_FillValue']
 scale_factor = hdf_raw.attributes()['scale_factor']
 offset = hdf_raw.attributes()['add_offset']
@@ -126,7 +128,7 @@ hdf_value = hdf_array * scale_factor + offset
 hdf_value = np.array(hdf_value)
 print("hdf_value: {}".format(hdf_value))
 
-# %% code Ⅳ-117.
+# %% code Ⅳ-119.
 print("np.shape(hdf_value): {}".format(np.shape(hdf_value)))
 print("np.shape(latitude): {}".format(np.shape(latitude)))
 print("np.shape(longitude): {}".format(np.shape(longitude)))
@@ -135,7 +137,7 @@ print("hdf_value.dtype : {}".format(hdf_value.dtype))
 print("latitude.dtype : {}".format(latitude.dtype))
 print("longitude.dtype : {}".format(longitude.dtype))
 
-# %% code Ⅳ-118.
+# %% code Ⅳ-120.
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -169,7 +171,7 @@ print("유효한 AOD 칸: {} / {} ({:.1f}%)".format(valid.size, hdf_value.size,
 plt.grid(True)
 plt.show()
 
-# %% code Ⅳ-119.
+# %% code Ⅳ-121.
 import numpy as np
 from mpl_toolkits.basemap import Basemap
 import matplotlib.pyplot as plt
@@ -189,7 +191,7 @@ m.drawmeridians(np.arange(-180., 180.1, 30.), labels=[1, 1, 1, 1], fontsize=9)
 
 plt.show()
 
-# %% code Ⅳ-120.
+# %% code Ⅳ-122.
 import numpy as np
 from mpl_toolkits.basemap import Basemap
 import matplotlib.pyplot as plt
@@ -199,7 +201,7 @@ plt.figure(figsize=(4.6, 4.2))
 #####
 # 지도
 m = Basemap(projection='laea', resolution='l', lat_ts=37,
-            lat_0 = 37, lon_0 = 127, width=1.5e7, height=1.5e7)
+            lat_0=37, lon_0=127, width=1.5e7, height=1.5e7)
 
 # 해안선 · 국경 그리기, 대륙 채우기
 m.drawcoastlines(linewidth=0.25)
@@ -211,21 +213,21 @@ m.drawmeridians(np.arange(-180., 180.1, 45.), labels=[0, 1, 0, 1], fontsize=8)
 
 plt.show()
 
-# %% code Ⅳ-121.
+# %% code Ⅳ-123.
 print("np.nanmin(longitude):{}".format(np.nanmin(longitude)))
 print("np.nanmax(longitude):{}".format(np.nanmax(longitude))) 
 print("np.nanmin(latitude):{}".format(np.nanmin(latitude)))
 print("np.nanmax(latitude):{}".format(np.nanmax(latitude)))
 
-# %% code Ⅳ-122.
+# %% code Ⅳ-124.
 Wlon, Elon = np.nanmin(longitude), np.nanmax(longitude)  # 서 · 동 경계
-Slat, Nlat = np.nanmin(latitude), np.nanmax(latitude)  # 남 · 북 경계
-Clon, Clat = (Wlon + Elon) / 2, (Slat + Nlat) / 2  # 중심 좌표
+Slat, Nlat = np.nanmin(latitude), np.nanmax(latitude)    # 남 · 북 경계
+Clon, Clat = (Wlon + Elon) / 2, (Slat + Nlat) / 2        # 중심 좌표
 
 print(f"서 {Wlon:.2f}°, 동 {Elon:.2f}°, 남 {Slat:.2f}°, 북 {Nlat:.2f}°")
 print(f"중심 ({Clon:.2f}°E, {Clat:.2f}°N)")
 
-# %% code Ⅳ-123.
+# %% code Ⅳ-125.
 def findRangeOfMap(longitude, latitude, idl=False):
     """경위도 배열로 지도의 서 · 동 · 남 · 북 경계와 중심 좌표를 구한다.
 
@@ -244,15 +246,16 @@ Wlon, Elon, Slat, Nlat, Clon, Clat = findRangeOfMap(longitude, latitude)
 print(f"서 {Wlon:.2f}°, 동 {Elon:.2f}°, 남 {Slat:.2f}°, 북 {Nlat:.2f}°")
 print(f"중심 ({Clon:.2f}°E, {Clat:.2f}°N)")
 
-# %% code Ⅳ-124.
-lon_idl = np.array([[170.0, 175.0, -175.0, -170.0]])       # 날짜 변경선을 지나는 가상 장면
+# %% code Ⅳ-126.
+# 날짜 변경선을 지나는 가상 장면
+lon_idl = np.array([[170.0, 175.0, -175.0, -170.0]])
 lat_idl = np.array([[30.0, 31.0, 32.0, 33.0]])
 
 for idl in (False, True):
     W, E, S, N, Cx, Cy = findRangeOfMap(lon_idl, lat_idl, idl)
     print(f"idl={idl!s:5}: 서 {W:7.1f}°, 동 {E:7.1f}°, 중심 경도 {Cx:7.1f}°")
 
-# %% code Ⅳ-125.
+# %% code Ⅳ-127.
 import numpy as np
 from mpl_toolkits.basemap import Basemap
 import matplotlib.pyplot as plt
@@ -274,12 +277,12 @@ m.drawmeridians(np.arange(-180., 180.1, 30.), labels=[1, 1, 1, 1], fontsize=9)
 plt.title('MODIS {} \n'.format(DATAFIELD_NAME), fontsize=12)      
 
 # 지도 위에 데이터 표시
-x, y = m(longitude, latitude) # 투영 지도로 변환
+x, y = m(longitude, latitude)  # 투영 지도로 변환
 m.pcolormesh(x, y, hdf_value)
 
 plt.show()
 
-# %% code Ⅳ-126.
+# %% code Ⅳ-128.
 import numpy as np
 from mpl_toolkits.basemap import Basemap
 import matplotlib.pyplot as plt
@@ -301,7 +304,7 @@ m.drawmeridians(np.arange(-180., 180.1, 30.), labels=[1, 1, 1, 1], fontsize=9)
 plt.title('MODIS {} \n'.format(DATAFIELD_NAME), fontsize=12)      
 
 # 지도 위에 데이터 표시
-x, y = m(longitude, latitude) # 투영 지도로 변환
+x, y = m(longitude, latitude)  # 투영 지도로 변환
 m.pcolormesh(x, y, hdf_value)
 
 # 컬러바 추가
@@ -325,7 +328,7 @@ plt.annotate("파일 : {}".format(filename),
 
 plt.show()
 
-# %% code Ⅳ-127.
+# %% code Ⅳ-129.
 import numpy as np
 from mpl_toolkits.basemap import Basemap
 import matplotlib.pyplot as plt
@@ -337,7 +340,7 @@ Wlon, Elon, Slat, Nlat, Clon, Clat = findRangeOfMap(longitude, latitude)
 
 #####
 # 지도
-m = Basemap(projection='laea', lat_ts = Clat, lat_0 = Clat, lon_0 = Clon,\
+m = Basemap(projection='laea', lat_ts=Clat, lat_0=Clat, lon_0=Clon, \
             width=4e6, height=4e6, resolution='i')
 
 # 해안선 · 국경 그리기, 대륙 채우기

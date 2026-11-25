@@ -11,8 +11,8 @@ overflow-x:auto;font-size:13px;border-radius:4px}h2{font-size:15px;color:#0a6b5e
 <h1>IV-08. 우리 바다의 수온</h1>
 <p class="links"><a href="https://colab.research.google.com/github/Kiehyun/dses-code/blob/main/2/04-28/code.ipynb">Colab에서 열기</a><a href="code.ipynb" download>노트북(.ipynb)</a><a href="code.py" download>파이썬(.py)</a></p>
 <p class="note">책에 실린 코드만 있습니다. 설명과 실행 결과는 책을 참고하세요.</p>
-<p class="jump"><a href="#code-Ⅳ-128">Ⅳ-128</a> <a href="#code-Ⅳ-129">Ⅳ-129</a> <a href="#code-Ⅳ-130">Ⅳ-130</a> <a href="#code-Ⅳ-131">Ⅳ-131</a> <a href="#code-Ⅳ-132">Ⅳ-132</a> <a href="#code-Ⅳ-133">Ⅳ-133</a> <a href="#code-Ⅳ-134">Ⅳ-134</a> <a href="#code-Ⅳ-135">Ⅳ-135</a> <a href="#code-Ⅳ-136">Ⅳ-136</a></p>
-<h2 id="code-Ⅳ-128">code Ⅳ-128. <button class="copy">복사</button></h2><pre><code># 필요한 라이브러리 불러오기
+<p class="jump"><a href="#code-Ⅳ-130">Ⅳ-130</a> <a href="#code-Ⅳ-131">Ⅳ-131</a> <a href="#code-Ⅳ-132">Ⅳ-132</a> <a href="#code-Ⅳ-133">Ⅳ-133</a> <a href="#code-Ⅳ-134">Ⅳ-134</a> <a href="#code-Ⅳ-135">Ⅳ-135</a> <a href="#code-Ⅳ-136">Ⅳ-136</a> <a href="#code-Ⅳ-137">Ⅳ-137</a> <a href="#code-Ⅳ-138">Ⅳ-138</a></p>
+<h2 id="code-Ⅳ-130">code Ⅳ-130. <button class="copy">복사</button></h2><pre><code># 필요한 라이브러리 불러오기
 import io
 from zipfile import ZipFile
 
@@ -24,13 +24,13 @@ import matplotlib.pyplot as plt
 
 # 해역마다 쓸 색 정해 두기
 COLOR = {&quot;동해&quot;: &quot;#2b6cb0&quot;, &quot;남해&quot;: &quot;#38a169&quot;, &quot;서해&quot;: &quot;#e2553d&quot;}</code></pre>
-<h2 id="code-Ⅳ-129">code Ⅳ-129. <button class="copy">복사</button></h2><pre><code># 데이터를 저장할 폴더를 만들고 압축 파일 내려받기
+<h2 id="code-Ⅳ-131">code Ⅳ-131. <button class="copy">복사</button></h2><pre><code># 데이터를 저장할 폴더를 만들고 압축 파일 내려받기
 proj_dir = du.make_project_dir(du.current_notebook_name())
 
 url = &quot;https://www.nifs.go.kr/risa/cmmn/pastRisaInfoDown/total_2025.zip&quot;
 zip_path = os.path.join(proj_dir, &quot;total_2025.zip&quot;)
 
-if not os.path.exists(zip_path):                     # 이미 받아 두었으면 다시 받지 않음
+if not os.path.exists(zip_path):  # 이미 받아 두었으면 다시 받지 않음
     print(&quot;내려받는 중입니다 …&quot;)
     urllib.request.urlretrieve(url, zip_path)
 
@@ -40,7 +40,8 @@ print(f&quot;파일 크기: {os.path.getsize(zip_path) / 1e6:.1f} MB&quot;)
 with ZipFile(zip_path) as z:
     print(&quot;안에 들어 있는 파일:&quot;, z.namelist())
     z.extractall(proj_dir)</code></pre>
-<h2 id="code-Ⅳ-130">code Ⅳ-130. <button class="copy">복사</button></h2><pre><code>SEA = {&quot;es_2025&quot;: &quot;동해&quot;, &quot;ss_2025&quot;: &quot;남해&quot;, &quot;ys_2025&quot;: &quot;서해&quot;}   # 파일 이름 : 해역 이름
+<h2 id="code-Ⅳ-132">code Ⅳ-132. <button class="copy">복사</button></h2><pre><code># 파일 이름 : 해역 이름
+SEA = {&quot;es_2025&quot;: &quot;동해&quot;, &quot;ss_2025&quot;: &quot;남해&quot;, &quot;ys_2025&quot;: &quot;서해&quot;}
 USE = [&quot;관측소&quot;, &quot;관측일시&quot;, &quot;표층수온(℃)&quot;, &quot;표층수심(m)&quot;, &quot;저층수온(℃)&quot;,
        &quot;저층수심(m)&quot;]
 
@@ -67,7 +68,7 @@ df[&quot;지점&quot;] = df[&quot;관측소&quot;].str.replace(r&quot;\(.*\)$&qu
 print(f&quot;데이터 크기 : {df.shape[0]:,} 행 × {df.shape[1]} 열&quot;)
 print(f&quot;기간      : {df[&#x27;관측일시&#x27;].min()} ~ {df[&#x27;관측일시&#x27;].max()}&quot;)
 df.head()</code></pre>
-<h2 id="code-Ⅳ-131">code Ⅳ-131. <button class="copy">복사</button></h2><pre><code>print(&quot;해역별 관측 지점 수&quot;)
+<h2 id="code-Ⅳ-133">code Ⅳ-133. <button class="copy">복사</button></h2><pre><code>print(&quot;해역별 관측 지점 수&quot;)
 print(df.groupby(&quot;해역&quot;)[&quot;지점&quot;].nunique().to_string())
 
 print(&quot;\n해역별 데이터 수&quot;)
@@ -78,7 +79,7 @@ print((df[[&quot;표층수온&quot;, &quot;저층수온&quot;]].isna().mean() * 
 
 print(&quot;\n관측 수심의 중앙값 (m)&quot;)
 print(df.groupby(&quot;해역&quot;)[[&quot;표층수심&quot;, &quot;저층수심&quot;]].median().to_string())</code></pre>
-<h2 id="code-Ⅳ-132">code Ⅳ-132. <button class="copy">복사</button></h2><pre><code># 하루 단위로 묶어 해역별 평균 수온 구하기
+<h2 id="code-Ⅳ-134">code Ⅳ-134. <button class="copy">복사</button></h2><pre><code># 하루 단위로 묶어 해역별 평균 수온 구하기
 daily = (df.set_index(&quot;관측일시&quot;)
            .groupby(&quot;해역&quot;)[&quot;표층수온&quot;]
            .resample(&quot;D&quot;).mean()
@@ -99,7 +100,7 @@ ax.grid(True, linestyle=&quot;:&quot;, alpha=0.5)
 
 plt.tight_layout()
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-133">code Ⅳ-133. <button class="copy">복사</button></h2><pre><code>df[&quot;월&quot;] = df[&quot;관측일시&quot;].dt.month
+<h2 id="code-Ⅳ-135">code Ⅳ-135. <button class="copy">복사</button></h2><pre><code>df[&quot;월&quot;] = df[&quot;관측일시&quot;].dt.month
 
 # 행은 월, 열은 해역인 표 만들기
 monthly = df.pivot_table(index=&quot;월&quot;, columns=&quot;해역&quot;, values=&quot;표층수온&quot;,
@@ -119,9 +120,10 @@ axes[0].legend()
 axes[0].grid(True, linestyle=&quot;:&quot;, alpha=0.5)
 
 axes[1].bar(yearly_range.index, yearly_range.values,
-            color=[COLOR[s] for s in yearly_range.index], alpha=0.85, edgecolor=&quot;black&quot;)
+            color=[COLOR[s] for s in yearly_range.index], alpha=0.85,
+            edgecolor=&quot;black&quot;)
 for i, v in enumerate(yearly_range.values):
-    axes[1].text(i, v + 0.3, f&quot;{v:.1f} °C&quot;, ha=&quot;center&quot;, fontsize=10,
+    axes[1].text(i, v + 0.3, f&quot;{v:.1f}°C&quot;, ha=&quot;center&quot;, fontsize=10,
                  fontweight=&quot;bold&quot;)
 axes[1].set_title(&quot;해역별 수온 연교차&quot;, fontsize=12, fontweight=&quot;bold&quot;)
 axes[1].set_ylabel(&quot;연교차 (°C)&quot;)
@@ -132,7 +134,7 @@ plt.tight_layout()
 plt.show()
 
 print(monthly.round(1).to_string())</code></pre>
-<h2 id="code-Ⅳ-134">code Ⅳ-134. <button class="copy">복사</button></h2><pre><code># 표층과 저층이 모두 기록된 데이터만 고르기
+<h2 id="code-Ⅳ-136">code Ⅳ-136. <button class="copy">복사</button></h2><pre><code># 표층과 저층이 모두 기록된 데이터만 고르기
 both = df.dropna(subset=[&quot;표층수온&quot;, &quot;저층수온&quot;]).copy()
 both[&quot;수온차&quot;] = both[&quot;표층수온&quot;] - both[&quot;저층수온&quot;]
 
@@ -170,7 +172,7 @@ plt.show()
 
 print(&quot;월별 표층 − 저층 수온차 (°C)&quot;)
 print(samcheok[&quot;수온차&quot;].groupby(samcheok.index.month).mean().round(1).to_string())</code></pre>
-<h2 id="code-Ⅳ-135">code Ⅳ-135. <button class="copy">복사</button></h2><pre><code>df[&quot;날짜&quot;] = df[&quot;관측일시&quot;].dt.normalize()
+<h2 id="code-Ⅳ-137">code Ⅳ-137. <button class="copy">복사</button></h2><pre><code>df[&quot;날짜&quot;] = df[&quot;관측일시&quot;].dt.normalize()
 
 # 정시·30분 관측만 사용 (불규칙 시각은 표본이 한두 개뿐이라 제외)
 reg = df[df[&quot;관측일시&quot;].dt.minute.isin([0, 30])].copy()
@@ -210,9 +212,10 @@ for label, months in SEASONS.items():
     print(f&quot;{label} (시각 칸 최소 표본 {n_min:,}개)&quot;)
     for sea in [&quot;동해&quot;, &quot;남해&quot;, &quot;서해&quot;]:
         c = curve[sea]
-        print(f&quot;  {sea} : 변화 폭 {c.max() - c.min():.2f} °C, &quot;
-              f&quot;가장 높은 시각 {c.idxmax():4.1f}시, 가장 낮은 시각 {c.idxmin():4.1f}시&quot;)</code></pre>
-<h2 id="code-Ⅳ-136">code Ⅳ-136. <button class="copy">복사</button></h2><pre><code>import matplotlib.dates as mdates
+        print(f&quot;  {sea} : 변화 폭 {c.max() - c.min():.2f}°C, &quot;
+              f&quot;가장 높은 시각 {c.idxmax():4.1f}시, &quot;
+              f&quot;가장 낮은 시각 {c.idxmin():4.1f}시&quot;)</code></pre>
+<h2 id="code-Ⅳ-138">code Ⅳ-138. <button class="copy">복사</button></h2><pre><code>import matplotlib.dates as mdates
 
 THRESHOLD = 28.0     # 고수온 주의보 기준 (°C)
 
@@ -229,7 +232,7 @@ for sea in [&quot;동해&quot;, &quot;남해&quot;, &quot;서해&quot;]:
     one = hot_by_day[hot_by_day[&quot;해역&quot;] == sea]
     axes[0].plot(one[&quot;날짜&quot;], one[&quot;지점수&quot;], marker=&quot;o&quot;, markersize=3,
                  color=COLOR[sea], linewidth=1.4, label=sea)
-axes[0].set_title(f&quot;하루 최고 수온이 {THRESHOLD:.0f} °C 이상인 지점 수&quot;,
+axes[0].set_title(f&quot;하루 최고 수온이 {THRESHOLD:.0f}°C 이상인 지점 수&quot;,
                   fontsize=12, fontweight=&quot;bold&quot;)
 axes[0].set_xlabel(&quot;날짜 (월/일)&quot;)
 axes[0].xaxis.set_major_locator(mdates.MonthLocator())
@@ -241,8 +244,9 @@ axes[0].grid(True, linestyle=&quot;:&quot;, alpha=0.5)
 top10 = hot_by_station.head(10)[::-1]
 labels = [f&quot;{name} ({sea})&quot; for sea, name in top10.index]
 axes[1].barh(labels, top10.values,
-             color=[COLOR[sea] for sea, name in top10.index], alpha=0.85, edgecolor=&quot;black&quot;)
-axes[1].set_title(f&quot;{THRESHOLD:.0f} °C 이상을 기록한 날이 많은 지점&quot;,
+             color=[COLOR[sea] for sea, name in top10.index], alpha=0.85,
+             edgecolor=&quot;black&quot;)
+axes[1].set_title(f&quot;{THRESHOLD:.0f}°C 이상을 기록한 날이 많은 지점&quot;,
                   fontsize=12, fontweight=&quot;bold&quot;)
 axes[1].set_xlabel(&quot;일수&quot;)
 axes[1].grid(axis=&quot;x&quot;, linestyle=&quot;:&quot;, alpha=0.5)
@@ -250,7 +254,7 @@ axes[1].grid(axis=&quot;x&quot;, linestyle=&quot;:&quot;, alpha=0.5)
 plt.tight_layout()
 plt.show()
 
-print(f&quot;{THRESHOLD:.0f} °C 이상을 기록한 (지점, 날짜)의 수 : {len(hot):,}&quot;)
+print(f&quot;{THRESHOLD:.0f}°C 이상을 기록한 (지점, 날짜)의 수 : {len(hot):,}&quot;)
 print(hot[&quot;해역&quot;].value_counts().to_string())
 print(&quot;\n연중 가장 높았던 수온&quot;)
 top3 = df.nlargest(3, &quot;표층수온&quot;)[[&quot;해역&quot;, &quot;지점&quot;, &quot;관측일시&quot;, &quot;표층수온&quot;]]

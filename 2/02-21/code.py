@@ -4,12 +4,12 @@
 # %% code Ⅱ-1.
 import numpy as np
 
-rng = np.random.default_rng(0)          # 결과를 재현할 수 있게 씨앗 고정
+rng = np.random.default_rng(0)                          # 결과를 재현할 수 있게 씨앗 고정
 
-TRUE_PERIOD = 2.000  # 참값(초) — 실제 실험에서는 알 수 없다
-SIGMA = 0.05         # 한 번 잴 때의 우연오차 크기(초)
+TRUE_PERIOD = 2.000                                     # 참값(초) — 실험에서는 알 수 없다
+SIGMA = 0.05                                            # 한 번 잴 때의 우연오차 크기(초)
 
-measurements = rng.normal(TRUE_PERIOD, SIGMA, size=20)   # 20번 측정
+measurements = rng.normal(TRUE_PERIOD, SIGMA, size=20)  # 20번 측정
 print("측정값 (앞 5개):", np.round(measurements[:5], 3))
 print(f"측정 횟수 : {measurements.size}회")
 
@@ -44,8 +44,8 @@ du.save_figure(fig, os.path.join(proj_dir, "standard_error"))
 plt.show()
 
 # %% code Ⅱ-4.
-L, L_err = 1.000, 0.002  # 진자 길이 (m)
-T, T_err = 2.000, 0.011  # 주기 (초)
+L, L_err = 1.000, 0.002            # 진자 길이 (m)
+T, T_err = 2.000, 0.011            # 주기 (초)
 
 g = 4 * np.pi**2 * L / T**2        # 중력가속도
 

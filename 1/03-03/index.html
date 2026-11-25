@@ -24,7 +24,8 @@ try:
         raise ValueError(&quot;Location not found. Please check the place name.&quot;)
     print(&quot;location_Suwon: {}&quot;.format(location_Suwon))
 except GeocoderInsufficientPrivileges:
-    print(&quot;Error: Insufficient privileges to access the geocoding service. Please check your usage or try again later.&quot;)
+    print(&quot;Error: Insufficient privileges to access the geocoding service. &quot;
+          &quot;Please check your usage or try again later.&quot;)
 except GeocoderTimedOut:
     print(&quot;Error: The geocoding service timed out. Please try again later.&quot;)
 except Exception as e:
@@ -46,7 +47,8 @@ print(f&quot;city_London: {city_London}&quot;)</code></pre>
 <h2 id="code-Ⅲ-33">code Ⅲ-33. <button class="copy">복사</button></h2><pre><code># geopy로 얻은 수원의 위도 · 경도 사용
 from astral import LocationInfo
 
-city_Suwon = LocationInfo(place_Suwon, &quot;Korea&quot;, &quot;Asia/Seoul&quot;, location_Suwon.latitude, location_Suwon.longitude)
+city_Suwon = LocationInfo(place_Suwon, &quot;Korea&quot;, &quot;Asia/Seoul&quot;, location_Suwon.latitude,
+                          location_Suwon.longitude)
 
 print(f&quot;type(city_Suwon): {type(city_Suwon)}&quot;)
 print(f&quot;city_Suwon: {city_Suwon}&quot;)
@@ -59,7 +61,7 @@ print(f&quot;city_Suwon.longitude: {city_Suwon.longitude}&quot;)</code></pre>
 <h2 id="code-Ⅲ-34">code Ⅲ-34. <button class="copy">복사</button></h2><pre><code>from datetime import date
 from astral.sun import sun
 
-s = sun(city_Suwon.observer, date = date(2009, 3, 23),
+s = sun(city_Suwon.observer, date=date(2009, 3, 23),
         tzinfo=city_Suwon.timezone)
 
 print(f&quot;type(s): {type(s)}&quot;)
@@ -81,13 +83,16 @@ city = LocationInfo(&quot;Seoul&quot;, &quot;South Korea&quot;, &quot;Asia/Seoul
 
 today = date.today()
 
-# 월출 · 월몰 시각
-moonrise_time = moon.moonrise(city.observer, date=today)
-moonset_time = moon.moonset(city.observer, date=today)
-
+# 월출 · 월몰 시각 — 날짜(UTC 기준 하루)에 따라 달이 뜨거나 지지 않는 날이 있다
 print(f&quot;날짜: {today}&quot;)
-print(f&quot;달이 뜨는 시각 (Moonrise): {moonrise_time}&quot;)
-print(f&quot;달이 지는 시각 (Moonset): {moonset_time}&quot;)</code></pre>
+try:
+    print(f&quot;달이 뜨는 시각 (Moonrise): {moon.moonrise(city.observer, date=today)}&quot;)
+except ValueError:
+    print(&quot;달이 뜨는 시각 (Moonrise): 이날은 달이 뜨지 않습니다&quot;)
+try:
+    print(f&quot;달이 지는 시각 (Moonset): {moon.moonset(city.observer, date=today)}&quot;)
+except ValueError:
+    print(&quot;달이 지는 시각 (Moonset): 이날은 달이 지지 않습니다&quot;)</code></pre>
 <h2 id="code-Ⅲ-37">code Ⅲ-37. <button class="copy">복사</button></h2><pre><code>from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 from suntime import Sun
@@ -129,8 +134,8 @@ def day_length_hours(sun, day, tz):
     return (sunset - sunrise).total_seconds() / 3600  # 초 → 시간
 
 year = 2021
-latitude = 37.2636    # 수원 위도
-longitude = 127.0286  # 수원 경도
+latitude = 37.2636                                    # 수원 위도
+longitude = 127.0286                                  # 수원 경도
 sun = Sun(latitude, longitude)
 
 dates = []
@@ -143,7 +148,7 @@ while current_date &lt;= date(year, 12, 31):
     current_date += timedelta(days=1)
 
 # 그래프 그리기
-plt.figure(figsize=(12.0, 4.3))
+plt.figure(figsize=(7.5, 2.7))
 plt.plot(dates, day_lengths, color=&#x27;blue&#x27;)
 plt.title(f&#x27;{year}년 수원에서의 낮의 길이 변화&#x27;)
 plt.xlabel(&#x27;날짜&#x27;)
@@ -175,7 +180,7 @@ suwon_lat, suwon_lon, suwon_tz = 37.2636, 127.0286, &#x27;Asia/Seoul&#x27;
 suwon_totals = get_monthly_daytime_totals(year, suwon_lat, suwon_lon, suwon_tz)
 
 # 그래프 그리기
-plt.figure(figsize=(10, 5))
+plt.figure(figsize=(7.5, 3.8))
 plt.bar(months, suwon_totals, color=&#x27;skyblue&#x27;)
 plt.title(f&#x27;{year}년 수원 월별 낮의 총합&#x27;)
 plt.xlabel(&#x27;월&#x27;)
@@ -194,9 +199,11 @@ moscow_totals = get_monthly_daytime_totals(year, moscow_lat, moscow_lon, moscow_
 x = np.arange(len(months))
 bar_width = 0.35
 
-plt.figure(figsize=(10, 5))
-plt.bar(x - bar_width/2, suwon_totals, width=bar_width, color=&#x27;skyblue&#x27;, alpha=0.8, label=&#x27;수원&#x27;)
-plt.bar(x + bar_width/2, moscow_totals, width=bar_width, color=&#x27;salmon&#x27;, alpha=0.8, label=&#x27;모스크바&#x27;)
+plt.figure(figsize=(7.5, 3.8))
+plt.bar(x - bar_width/2, suwon_totals, width=bar_width, color=&#x27;skyblue&#x27;, alpha=0.8,
+        label=&#x27;수원&#x27;)
+plt.bar(x + bar_width/2, moscow_totals, width=bar_width, color=&#x27;salmon&#x27;, alpha=0.8,
+        label=&#x27;모스크바&#x27;)
 plt.xticks(x, months, rotation=45)
 plt.title(f&#x27;{year}년 수원과 모스크바 월별 낮의 총합 비교&#x27;)
 plt.xlabel(&#x27;월&#x27;)
