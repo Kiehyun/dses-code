@@ -59,7 +59,7 @@ def get_vectors(nasaid, jd):
                   'vz': [vel[2]] * u.AU / u.d},
                  masked=True)                        # Horizons 결과와 같은 형식의 표
 
-# 수성의 위치 · 속도 벡터
+# 수성의 위치·속도 벡터
 obj1 = get_vectors('199', specific_time.jd)
 
 print("type(obj1): ", type(obj1))
@@ -165,7 +165,7 @@ plot = ax.scatter(0, 0,
 from astropy.time import Time
 specific_time = Time("2017-01-01")
 
-# 수성의 위치 · 속도 벡터
+# 수성의 위치·속도 벡터
 obj1 = get_vectors('199', specific_time.jd)
 
 print("type(obj1): ", type(obj1))
@@ -203,7 +203,7 @@ ax.text(.03, .94,                          # 축 좌표(0~1) 기준 위치
         transform=ax.transAxes,
         fontsize='x-large')
 
-# 수성 · 금성 · 지구 · 화성
+# 수성·금성·지구·화성
 ids = ['199', '299', '399', '499']         # Horizons ID(행성 본체)
 sizes = [0.38, 0.95, 1., 0.53]             # 상대 크기(지구 = 1)
 names = ['수성', '금성', '지구', '화성']
@@ -235,7 +235,7 @@ sun = ax.scatter(0, 0, color="red", s=28**2, edgecolors=None, zorder=10)
 ax.text(.03, .94, '날짜: {}'.format(specific_time.iso[:10]), color='w',
         transform=ax.transAxes, fontsize='x-large')
 
-# 지구(id='399')의 위치 · 속도 벡터
+# 지구(id='399')의 위치·속도 벡터
 obj = get_vectors('399', specific_time.jd)
 
 plot = ax.scatter(obj["x"], obj["y"], s=10**2, edgecolors=None, zorder=10)
@@ -263,7 +263,7 @@ dts = [t.iso for t in
        astropyTime_range(Time(start_time_text), Time(end_time_text),
        TimeDelta(dt, format='jd'))]
 
-# 지구의 처음 위치 · 속도
+# 지구의 처음 위치·속도
 obj = get_vectors('399', Time(start_time_text).jd)
 
 r = np.array([np.double(obj[xi]) for xi in ['x', 'y', 'z']], dtype=np.float64)
@@ -502,7 +502,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from astropy.time import Time
 
-# 앞에서 만든 Object · SolarSystem 클래스와 sim_start_date, sim_duration,
+# 앞에서 만든 Object·SolarSystem 클래스와 sim_start_date, sim_duration,
 # ids, colors, sizes, names를 그대로 씀(축이 3D이면 3D로 그림)
 plt.style.use('dark_background')
 fig = plt.figure(figsize=(6.6, 5.5), facecolor='black')

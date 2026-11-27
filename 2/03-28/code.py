@@ -149,7 +149,7 @@ print(f"peak가 배경 중앙값의 1.5배({1.5 * med:.0f})를 넘는 별: "
       f"{(df['peak'] > 1.5 * med).sum()}개")
 
 # %% code Ⅲ-199.
-# 영상 표시 함수 znorm · zimshow · norm_imshow 는 Ⅲ-04 「FITS
+# 영상 표시 함수 znorm·zimshow·norm_imshow 는 Ⅲ-04 「FITS
 # 파일 다루기」에서 설명했고 dses_utils 에 들어 있음
 
 # %% code Ⅲ-200.

@@ -70,7 +70,7 @@ def get_vectors(nasaid, jd):
                   &#x27;vz&#x27;: [vel[2]] * u.AU / u.d},
                  masked=True)                        # Horizons 결과와 같은 형식의 표
 
-# 수성의 위치 · 속도 벡터
+# 수성의 위치·속도 벡터
 obj1 = get_vectors(&#x27;199&#x27;, specific_time.jd)
 
 print(&quot;type(obj1): &quot;, type(obj1))
@@ -168,7 +168,7 @@ plot = ax.scatter(0, 0,
 <h2 id="code-Ⅲ-59">code Ⅲ-59. <button class="copy">복사</button></h2><pre><code>from astropy.time import Time
 specific_time = Time(&quot;2017-01-01&quot;)
 
-# 수성의 위치 · 속도 벡터
+# 수성의 위치·속도 벡터
 obj1 = get_vectors(&#x27;199&#x27;, specific_time.jd)
 
 print(&quot;type(obj1): &quot;, type(obj1))
@@ -204,7 +204,7 @@ ax.text(.03, .94,                          # 축 좌표(0~1) 기준 위치
         transform=ax.transAxes,
         fontsize=&#x27;x-large&#x27;)
 
-# 수성 · 금성 · 지구 · 화성
+# 수성·금성·지구·화성
 ids = [&#x27;199&#x27;, &#x27;299&#x27;, &#x27;399&#x27;, &#x27;499&#x27;]         # Horizons ID(행성 본체)
 sizes = [0.38, 0.95, 1., 0.53]             # 상대 크기(지구 = 1)
 names = [&#x27;수성&#x27;, &#x27;금성&#x27;, &#x27;지구&#x27;, &#x27;화성&#x27;]
@@ -234,7 +234,7 @@ sun = ax.scatter(0, 0, color=&quot;red&quot;, s=28**2, edgecolors=None, zorder=1
 ax.text(.03, .94, &#x27;날짜: {}&#x27;.format(specific_time.iso[:10]), color=&#x27;w&#x27;,
         transform=ax.transAxes, fontsize=&#x27;x-large&#x27;)
 
-# 지구(id=&#x27;399&#x27;)의 위치 · 속도 벡터
+# 지구(id=&#x27;399&#x27;)의 위치·속도 벡터
 obj = get_vectors(&#x27;399&#x27;, specific_time.jd)
 
 plot = ax.scatter(obj[&quot;x&quot;], obj[&quot;y&quot;], s=10**2, edgecolors=None, zorder=10)
@@ -260,7 +260,7 @@ dts = [t.iso for t in
        astropyTime_range(Time(start_time_text), Time(end_time_text),
        TimeDelta(dt, format=&#x27;jd&#x27;))]
 
-# 지구의 처음 위치 · 속도
+# 지구의 처음 위치·속도
 obj = get_vectors(&#x27;399&#x27;, Time(start_time_text).jd)
 
 r = np.array([np.double(obj[xi]) for xi in [&#x27;x&#x27;, &#x27;y&#x27;, &#x27;z&#x27;]], dtype=np.float64)
@@ -481,7 +481,7 @@ except Exception as e:
 import matplotlib.pyplot as plt
 from astropy.time import Time
 
-# 앞에서 만든 Object · SolarSystem 클래스와 sim_start_date, sim_duration,
+# 앞에서 만든 Object·SolarSystem 클래스와 sim_start_date, sim_duration,
 # ids, colors, sizes, names를 그대로 씀(축이 3D이면 3D로 그림)
 plt.style.use(&#x27;dark_background&#x27;)
 fig = plt.figure(figsize=(6.6, 5.5), facecolor=&#x27;black&#x27;)

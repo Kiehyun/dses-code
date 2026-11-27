@@ -172,7 +172,7 @@ length = 1
 init_angle = 30
 k = 9.81/length
 
-tf, dt = 10, 0.05                                  # 끝 시각 · 시간 간격(s)
+tf, dt = 10, 0.05                                  # 끝 시각·시간 간격(s)
 t = np.arange(0, tf+dt, dt)
 
 Z0 = np.array([init_angle * np.pi / 180, 0])       # 초기 각도 30°로 다시 정함

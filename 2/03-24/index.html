@@ -280,9 +280,9 @@ from astropy.visualization import (
             log_a=log_a,              # 로그 스트레칭 매개변수
             invalid=invalid           # 유효하지 않은 값 처리
         )
-        try:                          # astropy 6.1부터 인자 이름이 vmin · vmax
+        try:                          # astropy 6.1부터 인자 이름이 vmin·vmax
             norm = simple_norm(vmin=min_cut, vmax=max_cut, **kw)
-        except TypeError:             # 옛 버전 astropy는 min_cut · max_cut
+        except TypeError:             # 옛 버전 astropy는 min_cut·max_cut
             norm = simple_norm(min_cut=min_cut, max_cut=max_cut, **kw)
         im = ax.imshow(data, origin=origin, norm=norm, **kwargs)
     return im</code></pre>
@@ -837,7 +837,7 @@ def plot_star_cutouts(data, daofound, star_indices, cutsize=51):
     plt.show()
 
 # 예시 사용법 (hdul과 DAOfound가 있다고 가정)
-# 0 · 100 · 200 · 250번 별
+# 0·100·200·250번 별
 plot_star_cutouts(hdul[0].data, DAOfound, [0, 100, 200, 250])</code></pre>
 <h2 id="code-Ⅲ-74">code Ⅲ-74. <button class="copy">복사</button></h2><pre><code>import numpy as np
 import matplotlib.pyplot as plt
@@ -945,7 +945,7 @@ def peak_label(peak):
 
 def plot_3d_surfaces(data, DAOfound, sky, cutsize=31):
     peak_raw = np.asarray(DAOfound[&#x27;peak&#x27;]) + sky  # 배경을 더해 원래 화소값으로
-    # 가장 밝은 별, 그리고 peak가 45000 · 30000 · 10000 ADU에 가장 가까운 별
+    # 가장 밝은 별, 그리고 peak가 45000·30000·10000 ADU에 가장 가까운 별
     indices = [int(np.argmax(peak_raw))]
     indices += [int(np.argmin(np.abs(peak_raw - level)))
                 for level in (45000, 30000, 10000)]

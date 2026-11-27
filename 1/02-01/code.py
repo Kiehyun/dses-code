@@ -211,7 +211,7 @@ print(impulse.to(ureg.newton * ureg.second))
 import metpy.calc as mpcalc
 from metpy.units import units as u
 
-# 북서풍 20 kt를 동서(u) · 남북(v) 성분(m/s)으로 나누기
+# 북서풍 20 kt를 동서(u)·남북(v) 성분(m/s)으로 나누기
 speed = 20 * u.knot
 direction = 315 * u.degree                            # 바람이 불어오는 방향(북서)
 wu, wv = mpcalc.wind_components(speed, direction)

@@ -36,7 +36,7 @@ for row in rows:
 # 3) DataFrame으로 변환
 df_vol = pd.DataFrame(data)
 
-# 둘째 행을 열 이름으로, 앞 두 행(메타 정보 · 머리글)은 제거
+# 둘째 행을 열 이름으로, 앞 두 행(메타 정보·머리글)은 제거
 df_vol.columns = df_vol.iloc[1]
 df_vol = df_vol.drop([0, 1]).reset_index(drop=True)
 
@@ -58,7 +58,7 @@ print("df_vol :", df_vol)
 df_vol.columns
 
 # %% code Ⅴ-6.
-# 십진 도(°) 단위 위도 · 경도를 짧은 열 이름으로
+# 십진 도(°) 단위 위도·경도를 짧은 열 이름으로
 df_vol['Latitude'] = df_vol['LatitudeDecimal']
 df_vol['Longitude'] = df_vol['LongitudeDecimal']
 print(df_vol[['Latitude', 'Longitude']])
@@ -72,7 +72,7 @@ plt.scatter(df_vol['Longitude'], df_vol['Latitude'],
             c='red', s=15, alpha=0.6, marker='^', 
             edgecolors='darkred', linewidth=0.3)
 
-# 축 범위 · 기준선
+# 축 범위·기준선
 plt.xlim(-180, 180)                                    # 경도(°)
 plt.ylim(-90, 90)                                      # 위도(°)
 plt.xlabel('경도', fontsize=12)
@@ -98,7 +98,7 @@ plt.figure(figsize=(7.5, 5))
 
 # 원통 도법(cyl) 세계 지도
 m = Basemap(projection='cyl', resolution='c',
-            llcrnrlat=-90, urcrnrlat=90,    # 왼쪽 아래 · 오른쪽 위 모서리의 위도
+            llcrnrlat=-90, urcrnrlat=90,    # 왼쪽 아래·오른쪽 위 모서리의 위도
             llcrnrlon=-180, urcrnrlon=180)  # 같은 모서리의 경도
 
 # 지도 기본 요소 그리기

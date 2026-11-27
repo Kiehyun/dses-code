@@ -19,7 +19,7 @@ STATION_URL = "https://service.ncedc.org/fdsnws/station/1/query"  # 관측소 �
 params = {
     "format": "xml",
     "eventid": EVENT_ID,
-    "includearrivals": "true",                                    # P · S파 도착 시각 포함
+    "includearrivals": "true",                                    # P·S파 도착 시각 포함
 }
 
 # 2) 이미 받은(또는 동봉된) 파일이 있으면 그 파일을, 없으면 내려받아 저장
@@ -37,7 +37,7 @@ else:
 print(f"파일 크기: {event_file.stat().st_size:,} bytes")
 
 # %% code Ⅴ-27.
-# XML 도우미 함수(태그 이름 · 자식 요소 · 글자 읽기)
+# XML 도우미 함수(태그 이름·자식 요소·글자 읽기)
 def tag_name(element):
     return element.tag.split("}")[-1]
 
@@ -58,7 +58,7 @@ def child_text(element, path):
 def parse_time(value):
     return pd.to_datetime(value, utc=True)
 
-# 진원 정보(발생 시각 · 위치 · 깊이) 추출
+# 진원 정보(발생 시각·위치·깊이) 추출
 root = ET.fromstring(xml_text)
 event = next(elem for elem in root.iter() if tag_name(elem) == "event")
 origin = next(elem for elem in event.iter() if tag_name(elem) == "origin")
@@ -74,7 +74,7 @@ origin_info = {
 origin_info
 
 # %% code Ⅴ-28.
-# 위상 판독(pick)마다 위상 · 시각 · 관측소 정보 모으기
+# 위상 판독(pick)마다 위상·시각·관측소 정보 모으기
 pick_rows = []
 
 for pick in [elem for elem in event.iter() if tag_name(elem) == "pick"]:
@@ -99,7 +99,7 @@ print(picks)
 picks["phase"].value_counts(dropna=False)
 
 # %% code Ⅴ-30.
-# 관측소마다 가장 이른 P · S 도착 시각을 한 행으로
+# 관측소마다 가장 이른 P·S 도착 시각을 한 행으로
 phase_table = (
     picks[picks["phase"].isin(["P", "S"])]
     .sort_values("pick_time")
@@ -120,7 +120,7 @@ phase_table = phase_table.sort_values("s_minus_p_sec").reset_index(drop=True)
 print(phase_table)
 
 # %% code Ⅴ-31.
-# 관측소 위치(위도 · 경도 · 고도) 조회
+# 관측소 위치(위도·경도·고도) 조회
 def download_station_metadata(network, station, event_time):
     params = {
         "format": "text",
@@ -255,14 +255,14 @@ plt.show()
 # %% code Ⅴ-35.
 import folium
 
-# 지도 중심: 추정 · 발표 진앙의 중간
+# 지도 중심: 추정·발표 진앙의 중간
 center_lat = np.mean([estimated_lat, origin_info["latitude"]])
 center_lon = np.mean([estimated_lon, origin_info["longitude"]])
 
 m = folium.Map(location=[center_lat, center_lon], zoom_start=7,
                tiles="CartoDB positron")
 
-# 발표 진앙(빨강) · 추정 진앙(파랑)
+# 발표 진앙(빨강)·추정 진앙(파랑)
 folium.Marker(
     [origin_info["latitude"], origin_info["longitude"]], popup="발표 진앙",
     icon=folium.Icon(color="red", icon="star"),

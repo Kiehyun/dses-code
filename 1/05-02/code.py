@@ -60,13 +60,13 @@ def earthquake_json_to_dataframe(json_path):
     else:
         df_out = pd.DataFrame(data)
 
-    # 규모 열을 mag · magnitude 두 이름으로 모두 쓸 수 있게
+    # 규모 열을 mag·magnitude 두 이름으로 모두 쓸 수 있게
     if "mag" in df_out.columns and "magnitude" not in df_out.columns:
         df_out["magnitude"] = df_out["mag"]
     if "magnitude" in df_out.columns and "mag" not in df_out.columns:
         df_out["mag"] = df_out["magnitude"]
 
-    # time: 1970-01-01부터의 밀리초(Unix 시간) → UTC 날짜 · 시각
+    # time: 1970-01-01부터의 밀리초(Unix 시간) → UTC 날짜·시각
     if "time" in df_out.columns:
         df_out["time_utc"] = pd.to_datetime(df_out["time"], unit="ms", utc=True,
                                             errors="coerce")
@@ -79,7 +79,7 @@ df, data = earthquake_json_to_dataframe(fpaths[0])
 print(f"파일명: {fpaths[0].name}")
 
 # %% code Ⅴ-15.
-# 위도 · 경도 · 깊이(km) · 규모(mag) 열이 들어 있는지 확인
+# 위도·경도·깊이(km)·규모(mag) 열이 들어 있는지 확인
 print(f"파일명: {fpaths[0].name}")
 print(f"데이터프레임 크기: {df.shape}")
 print(f"열: {df.columns.tolist()}")
@@ -131,7 +131,7 @@ print(f"len(fpaths): {len(fpaths)}")
 # %% code Ⅴ-18.
 import json
 
-# 두 번째 파일(규모 4.5 이상) 읽기 · 구조 확인
+# 두 번째 파일(규모 4.5 이상) 읽기·구조 확인
 print(f"파일명: {fpaths[1].name}")
 print(f"파일 크기: {fpaths[1].stat().st_size / 1024:.2f} KB")
 print(f"전체 경로: {fpaths[1]}")
@@ -165,7 +165,7 @@ print(f"열: {df1.columns.tolist()}")
 display(df1.head(3))
 
 # %% code Ⅴ-20.
-# place의 마지막 쉼표 뒤(나라 · 지역 이름)별 지진 수
+# place의 마지막 쉼표 뒤(나라·지역 이름)별 지진 수
 region = df1['place'].str.split(', ').str[-1]
 print(region.value_counts().head(8))
 
@@ -226,7 +226,7 @@ for idx, row in df_clean.iterrows():
         fillColor=color, fillOpacity=0.7, weight=1
     ).add_to(m)
 
-# 4) 지도 저장 · 표시
+# 4) 지도 저장·표시
 map_path = proj_dir / "earthquake_map.html"
 m.save(str(map_path))
 print(f"\n지도 저장 완료: {map_path}")
@@ -270,7 +270,7 @@ for idx, row in df1_clean.iterrows():
 
     # 클릭하면 보일 정보(HTML)
     place = row.get('place', 'N/A')
-    time_val = f"{row['time_utc']:%Y-%m-%d %H:%M} UTC"  # 밀리초 숫자 대신 날짜 · 시각
+    time_val = f"{row['time_utc']:%Y-%m-%d %H:%M} UTC"  # 밀리초 숫자 대신 날짜·시각
 
     popup_text = f"""
     <b>지진 정보</b><br>
@@ -288,7 +288,7 @@ for idx, row in df1_clean.iterrows():
         fillColor=color, fillOpacity=0.7, weight=1
     ).add_to(m1)
 
-# 4) 지도 저장 · 표시
+# 4) 지도 저장·표시
 map_path1 = proj_dir / "usgs_earthquake_map.html"
 m1.save(str(map_path1))
 print(f"\n지도 저장 완료: {map_path1}")
@@ -300,7 +300,7 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.basemap import Basemap
 import numpy as np
 
-# 1) 위경도 · 규모가 있는 지진만
+# 1) 위경도·규모가 있는 지진만
 df1_clean = df1.dropna(subset=['longitude', 'latitude', 'mag'])
 
 plt.figure(figsize=(7.5, 5))
@@ -355,14 +355,14 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
 
-# 위경도 · 규모가 있는 지진만
+# 위경도·규모가 있는 지진만
 df1_clean = df1.dropna(subset=['longitude', 'latitude', 'mag'])
 
 # 1) 정거 원통 도법(PlateCarree) 지도
 plt.figure(figsize=(7.5, 5))
 ax = plt.axes(projection=ccrs.PlateCarree())
 
-# 2) 지리 요소 · 격자선
+# 2) 지리 요소·격자선
 ax.add_feature(cfeature.LAND)
 ax.add_feature(cfeature.OCEAN)
 ax.add_feature(cfeature.COASTLINE)
@@ -374,7 +374,7 @@ gridlines = ax.gridlines(draw_labels=True, linestyle='--', color='gray')
 gridlines.top_labels = False       # 위쪽 경도 눈금 숨김
 gridlines.right_labels = False     # 오른쪽 위도 눈금 숨김
 
-# 3) 마커 크기 · 색: 앞 셀의 sizes, colors 사용
+# 3) 마커 크기·색: 앞 셀의 sizes, colors 사용
 
 # 4) 지진 표시
 ax.scatter(

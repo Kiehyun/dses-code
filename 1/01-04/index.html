@@ -749,7 +749,7 @@ print(df_txt2.head(3))</code></pre>
 df_r[&quot;일시&quot;] = pd.to_datetime(df_r[&quot;일시&quot;])                    # 문자열 → datetime64
 print(&quot;변환 후:&quot;, df_r[&quot;일시&quot;].dtype, type(df_r[&quot;일시&quot;][0]))
 
-df_r[&quot;날짜&quot;] = df_r[&quot;일시&quot;].dt.date                            # .dt로 날짜 · 시 꺼내기
+df_r[&quot;날짜&quot;] = df_r[&quot;일시&quot;].dt.date                            # .dt로 날짜·시 꺼내기
 df_r[&quot;시&quot;] = df_r[&quot;일시&quot;].dt.hour
 print(df_r.head(5))
 

@@ -76,7 +76,7 @@ no_pm25 = df.groupby('측정소코드')['PM25'].count() == 0
 print("PM2.5 측정값이 없는 측정소:", no_pm25.sum(), "/", len(no_pm25))
 
 # %% code Ⅳ-50.
-# 분기별 전국 평균 PM10 · PM2.5 농도와 그 비
+# 분기별 전국 평균 PM10·PM2.5 농도와 그 비
 pm = df[["PM10", "PM25"]].dropna()
 q_mean = pm.groupby(pm.index.quarter).mean()
 q_mean["PM25/PM10"] = q_mean["PM25"] / q_mean["PM10"]
@@ -122,7 +122,7 @@ print("type(df_MI.xs('2016-01-01 00:00:00', level=1)):{}".format(
 print(df_MI.xs("2016-01-01 00:00:00", level=1))
 
 # %% code Ⅳ-58.
-# 측정소 · 오염 물질 · 기간 고르기
+# 측정소·오염 물질·기간 고르기
 Ocode = 632151
 DATA_column1 = "O3"
 DATA_column2 = "NO2"
@@ -148,7 +148,7 @@ plt.title("Histogram of {0} concentration (측정소코드 : {1})".\
 plt.hist(df_MI_selected1[DATA_column1])
 plt.grid(True)
 
-# 그림 아래에 출처 · 기간 · 통계 쓰기
+# 그림 아래에 출처·기간·통계 쓰기
 plt.annotate('Air quality product using AirKorea data',
         xy=(1, 0), xytext=(12, -28), va='top', ha='right',
         xycoords='axes fraction', textcoords='offset points', fontsize=8)
@@ -238,7 +238,7 @@ plt.annotate('mean : {0:.02f}, max: {1:.02f}, min: {2:.02f}'\
 # %% code Ⅳ-62.
 import matplotlib.pyplot as plt
 
-# 오염 물질 농도 열끼리의 피어슨 상관계수(측정소코드 · 측정일시 같은 숫자 열은 빼고)
+# 오염 물질 농도 열끼리의 피어슨 상관계수(측정소코드·측정일시 같은 숫자 열은 빼고)
 pollutants = ["SO2", "CO", "O3", "NO2", "PM10", "PM25"]
 corr = df_MI[pollutants].corr()
 

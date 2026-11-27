@@ -60,7 +60,6 @@ help(my_units.k_to_c)
 
 # %% code Ⅰ-5.
 import importlib
-
 print("sys.modules에 있음:", "my_units" in sys.modules)
 
 mod_path.write_text(src + '''

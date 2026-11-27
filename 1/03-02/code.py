@@ -43,7 +43,7 @@ def parse_flattening(text):
         return 1.0 / float(reciprocal.group(1))
     return first_float(s)
 
-# 정보상자의 알베도 칸에는 본드(Bond) · 기하(geometric) 알베도가 함께 적혀 있음
+# 정보상자의 알베도 칸에는 본드(Bond)·기하(geometric) 알베도가 함께 적혀 있음
 # → 'Bond' 앞의 수치만 골라냄(복사 평형 계산에는 본드 알베도를 씀)
 def bond_albedo(text):
     m = re.search(r"(\d*\.\d+)\s*\(?\s*bond", clean_text(text), flags=re.I)

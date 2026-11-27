@@ -63,7 +63,7 @@ saturn_opposition_2024_kst = saturn_opposition_2024_utc.astimezone(KST)
 print(&quot;2024년 토성의 충 (KST, 근삿값):&quot;, 
       saturn_opposition_2024_kst.strftime(&quot;%Y-%m-%d %H:%M:%S %Z%z&quot;))</code></pre>
 <h2 id="code-Ⅲ-7">code Ⅲ-7. <button class="copy">복사</button></h2><pre><code>from datetime import datetime, timedelta
-from dateutil import relativedelta        # 월 · 연 단위도 되는 시간 간격
+from dateutil import relativedelta        # 월·연 단위도 되는 시간 간격
 
 def create_datetime_list(
         start_time,
@@ -172,7 +172,7 @@ print(&quot;len(t_list) : \n&quot;, len(t_list))
 print(&quot;t_list : \n&quot;, t_list)</code></pre>
 <h2 id="code-Ⅲ-13">code Ⅲ-13. <button class="copy">복사</button></h2><pre><code>from astropy.coordinates import SkyCoord
 
-# 문자열로 적경 · 적위 입력
+# 문자열로 적경·적위 입력
 c = SkyCoord(ra=&#x27;20h41m25.9s&#x27;, dec=&#x27;+45d16m49s&#x27;)
 print(&quot;type(c):&quot;, type(c))
 print(&quot;c :&quot;, c)
@@ -190,7 +190,7 @@ dec_new = f&quot;+{dec_d}d{dec_m}m{dec_s}s&quot;
 print(f&quot;ra=&#x27;{ra_new}&#x27;, dec=&#x27;{dec_new}&#x27;&quot;)
 
 from astropy import units as u
-# 도 단위로 적경 · 적위 입력(ICRS)
+# 도 단위로 적경·적위 입력(ICRS)
 c = SkyCoord(ra=10.625*u.degree, dec=41.2*u.degree, frame=&#x27;icrs&#x27;)</code></pre>
 <h2 id="code-Ⅲ-14">code Ⅲ-14. <button class="copy">복사</button></h2><pre><code>print(&quot;c :&quot;, c)
 print(&quot;c.ra :&quot;, c.ra)
@@ -261,7 +261,7 @@ print(f&quot;timezone : {tz}&quot;)
 dt = datetime(2023, 7, 13, 22, 0, tzinfo=tz)
 print(f&quot;관측 시각 : {dt.isoformat()}&quot;)                                # +09:00 확인
 
-# 별 · 별자리 이름 글자 크기(성도가 작게 인쇄되므로 기본보다 크게)
+# 별·별자리 이름 글자 크기(성도가 작게 인쇄되므로 기본보다 크게)
 LABELS = {&quot;star&quot;: {&quot;label&quot;: {&quot;font_size&quot;: 40}},
           &quot;constellation_labels&quot;: {&quot;font_size&quot;: 30}}
 

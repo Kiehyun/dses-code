@@ -13,7 +13,7 @@ import requests
 
 MACROSTRAT_URL = "https://macrostrat.org/api/v2/geologic_units/map"  # 지질도 API
 
-# 지질 단위를 조회할 지점(위도 · 경도, °)
+# 지질 단위를 조회할 지점(위도·경도, °)
 places = pd.DataFrame([
     {"name": "서울", "lat": 37.5665, "lng": 126.9780},
     {"name": "대전", "lat": 36.3504, "lng": 127.3845},
@@ -83,8 +83,8 @@ print(gdf.shape)
 gdf.head()
 
 # lith: 암상, best_int_name: 대표 시대
-# t_ · b_int_name: 가장 젊은 · 오래된 시대
-# t_ · b_age: 연대(Ma, 백만 년 전)
+# t_·b_int_name: 가장 젊은·오래된 시대
+# t_·b_age: 연대(Ma, 백만 년 전)
 columns_to_show = [
     "map_id", "source_id", "name", "lith", "t_int_name", "b_int_name",
     "best_int_name", "t_age", "b_age", "color"

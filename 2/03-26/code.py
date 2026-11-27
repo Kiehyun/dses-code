@@ -63,7 +63,7 @@ fig.colorbar(im2, ax=axs[1], fraction=0.035, pad=0.04)
 plt.tight_layout()
 
 # %% code Ⅲ-142.
-# 영상 표시 함수 znorm · zimshow · norm_imshow 는 Ⅲ-04 「FITS
+# 영상 표시 함수 znorm·zimshow·norm_imshow 는 Ⅲ-04 「FITS
 # 파일 다루기」에서 설명했고 dses_utils 에 들어 있음
 
 # %% code Ⅲ-143.

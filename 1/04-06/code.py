@@ -22,7 +22,7 @@ du.download(f"http://nmsc.kma.go.kr/IMG/COMS/MI/L1/L1B/201907/10/"
             Path(proj_dir) / 'coms_mi_le1b_wv_en040ge_201907101045.png')
 
 # %% code Ⅳ-107.
-# 내려받은 원본 영상만(이 노트북이 만든 합성 · 이어 붙인 그림은 빼고)
+# 내려받은 원본 영상만(이 노트북이 만든 합성·이어 붙인 그림은 빼고)
 fpaths = [p for p in du.list_files(proj_dir, "png") if "_le1b_" in str(p)]
 
 # %% code Ⅳ-108.

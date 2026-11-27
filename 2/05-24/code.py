@@ -129,7 +129,7 @@ if not raw_file.exists():                   # 이미 받아 둔 파일은 다시
     response.raise_for_status()
     raw_file.write_bytes(response.content)  # 받은 바이트 그대로 저장
 
-# 맨 위 세 줄(이용 허락 · 인용 문구)은 건너뜀
+# 맨 위 세 줄(이용 허락·인용 문구)은 건너뜀
 ball = pd.read_csv(raw_file, skiprows=3, encoding="latin-1", low_memory=False)
 kor = ball[ball["Region"] == "Korea"].copy()
 
@@ -164,7 +164,7 @@ du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_03"))
 plt.show()
 
 # %% code Ⅴ-25.
-# 지역 · 방법 · 연대 · 오차가 같은 시료를 한 묶음으로
+# 지역·방법·연대·오차가 같은 시료를 한 묶음으로
 age_groups = (kor.groupby(["region", "Method", "Age", "Uncertainty"])
               .size().reset_index(name="n_samples")
               .sort_values("Age").reset_index(drop=True))

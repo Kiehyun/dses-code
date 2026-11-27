@@ -43,7 +43,7 @@ gl.yformatter = LatitudeFormatter()
 gl.xlabel_style = {&#x27;size&#x27;: 8, &#x27;color&#x27;: &#x27;k&#x27;}
 gl.ylabel_style = {&#x27;size&#x27;: 8, &#x27;color&#x27;: &#x27;k&#x27;}
 
-# 다윈 · 타히티: SOI를 계산하는 두 지점
+# 다윈·타히티: SOI를 계산하는 두 지점
 latDarwin, lonDarwin = -12, 130
 latTahiti, lonTahiti = -17, -149
 
@@ -57,7 +57,7 @@ ax2.scatter(lonTahiti, latTahiti, color=&#x27;red&#x27;, marker=&#x27;o&#x27;,
 ax2.text(lonTahiti, latTahiti-5, &quot;Tahiti&quot;, color=&#x27;red&#x27;, fontsize=8,
          transform=ccrs.PlateCarree())
 
-# 3) 니뇨 영역 경계(꼭짓점 위도 · 경도, 서경은 음수)
+# 3) 니뇨 영역 경계(꼭짓점 위도·경도, 서경은 음수)
 #    경위선을 따르는 사각형이므로 PlateCarree로 잇는다
 #    (Geodetic은 대원으로 이어 변이 휜다)
 latsNino1 = [0, -10, -10, 0, 0]
@@ -143,7 +143,7 @@ except Exception:
     print(&quot;SOI 출처: NOAA CPC&quot;, url3)</code></pre>
 <h2 id="code-Ⅳ-120">code Ⅳ-120. <button class="copy">복사</button></h2><pre><code>fpaths = du.list_files(proj_dir, &quot;txt&quot;)</code></pre>
 <h2 id="code-Ⅳ-121">code Ⅳ-121. <button class="copy">복사</button></h2><pre><code>du.preview_text(oni_path, n=10);  # ONI 파일 앞 10줄</code></pre>
-<h2 id="code-Ⅳ-122">code Ⅳ-122. <button class="copy">복사</button></h2><pre><code>du.preview_text(soi_path, n=10);  # SOI 파일 앞 10줄</code></pre>
+<h2 id="code-Ⅳ-122">code Ⅳ-122. <button class="copy">복사</button></h2><pre><code>du.preview_text(soi_path, n=10, number=False);  # SOI 파일 앞 10줄(줄 번호 없이 — 한 줄에 들어가게)</code></pre>
 <h2 id="code-Ⅳ-123">code Ⅳ-123. <button class="copy">복사</button></h2><pre><code>import pandas as pd
 import numpy as np
 

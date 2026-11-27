@@ -553,7 +553,7 @@ import seaborn as sns
 import pandas as pd
 import numpy as np
 
-# 1분 데이터를 하루 단위로 묶어 일평균 · 일최고 · 일최저를 구함
+# 1분 데이터를 하루 단위로 묶어 일평균·일최고·일최저를 구함
 daily_stats = df.resample('D').agg(
     일평균기온=('기온(°C)', 'mean'),
     일최고기온=('기온(°C)', 'max'),
@@ -598,7 +598,7 @@ plt.xlabel('월')
 plt.ylabel('연도')
 
 # 3) 시계열: 기온 변화
-plt.subplot(3, 2, (3, 4))                                         # 3 · 4번 칸을 합쳐 넓게
+plt.subplot(3, 2, (3, 4))                                         # 3·4번 칸을 합쳐 넓게
 plt.plot(daily_stats.index, daily_stats['일평균기온'],
          linewidth=1, label='일평균기온', color='blue', alpha=0.7)
 plt.plot(daily_stats.index, daily_stats['일최고기온'],
@@ -613,7 +613,7 @@ plt.grid(True, alpha=0.3)
 plt.xticks(rotation=45)
 
 # 4) 영역 그래프: 기온 범위
-plt.subplot(3, 2, (5, 6))                                         # 5 · 6번 칸을 합쳐 넓게
+plt.subplot(3, 2, (5, 6))                                         # 5·6번 칸을 합쳐 넓게
 daily_stats['기온범위'] = daily_stats['일최고기온'] - daily_stats['일최저기온']
 
 sample_idx = daily_stats.index[::7]                               # 7일 간격
@@ -683,7 +683,7 @@ import seaborn as sns
 import pandas as pd
 import numpy as np
 
-# 월별 평균 · 최고 · 최저 기온과 평균 습도
+# 월별 평균·최고·최저 기온과 평균 습도
 monthly_stats = df.resample('ME').agg({
     '기온(°C)': ['mean', 'max', 'min'],
     '습도(%)': 'mean'
@@ -697,7 +697,7 @@ print(f"\n데이터 형태: {monthly_stats.shape}")
 
 plt.figure(figsize=(8.8, 5.8))
 
-# 1) 시계열: 월평균 · 최고 · 최저 기온
+# 1) 시계열: 월평균·최고·최저 기온
 plt.subplot(2, 2, 1)
 plt.plot(monthly_stats.index, monthly_stats['월평균기온'],
          marker='o', linewidth=2, label='월평균기온', color='blue')
@@ -874,20 +874,20 @@ import matplotlib.pyplot as plt
 from windrose import WindroseAxes
 import seaborn as sns
 
-# 풍향 · 풍속을 동서(u) · 남북(v) 성분으로(풍향은 바람이 불어오는 방향이므로 - 부호)
+# 풍향·풍속을 동서(u)·남북(v) 성분으로(풍향은 바람이 불어오는 방향이므로 - 부호)
 rad = np.deg2rad(df['direction'])
 df_uv = pd.DataFrame({'u': -df['speed'] * np.sin(rad),   # 동쪽으로 부는 성분이 +
                       'v': -df['speed'] * np.cos(rad),   # 북쪽으로 부는 성분이 +
                       'speed': df['speed']}, index=df.index)
 
 def mean_wind(rule):
-    # u · v는 벡터 평균, 풍속은 산술평균
+    # u·v는 벡터 평균, 풍속은 산술평균
     m = df_uv.resample(rule).mean().dropna()
-    # 평균 u · v를 다시 「불어오는 방향」(0~360°)으로
+    # 평균 u·v를 다시 「불어오는 방향」(0~360°)으로
     m['direction'] = np.rad2deg(np.arctan2(-m['u'], -m['v'])) % 360
     return m[['direction', 'speed']]
 
-# 일평균 · 월평균 바람
+# 일평균·월평균 바람
 df_daily = mean_wind('D')
 df_monthly = mean_wind('ME')
 

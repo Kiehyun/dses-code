@@ -188,7 +188,7 @@ init = Table({"x": found[xc], "y": found[yc], "flux": found["flux"]})
 error = np.sqrt(np.clip(sub + bkg.background, 0, None) / gain + (rdnoise / gain)**2)
 # photutils 3.0의 PSF 측광 결과는 future_column_names와 상관없이
 # DeprecatedColumnQTable로 나와 출력에 'Deprecated'가 찍히므로,
-# 보통 QTable로 바꾸어 씀(열 이름 · 값은 그대로)
+# 보통 QTable로 바꾸어 씀(열 이름·값은 그대로)
 from astropy.table import QTable
 psf_tab = QTable(psfphot(sub, error=error, init_params=init))
 

@@ -140,12 +140,12 @@ print("df : \n", df)
 # 현지기압 관측값이 없으므로 1000 hPa로 가정
 df['현지기압(hPa)'] = 1000
 
-# 기온 · 상대습도 → 이슬점온도
+# 기온·상대습도 → 이슬점온도
 df['이슬점온도(°C)'] = mpcalc.dewpoint_from_relative_humidity(
             df["기온(°C)"].values * u.degC, df["습도(%)"].values * u.percent
         )
 
-# 기압 · 기온 · 이슬점온도 → 습구온도
+# 기압·기온·이슬점온도 → 습구온도
 df['습구온도(°C)'] = mpcalc.wet_bulb_temperature(
             df["현지기압(hPa)"].values * u.hPa,
             df["기온(°C)"].values * u.degC,
@@ -156,19 +156,19 @@ print("df[['기온(°C)', '습도(%)', '이슬점온도(°C)', '습구온도(°C
       df[['기온(°C)', '습도(%)', '이슬점온도(°C)', '습구온도(°C)']])
 
 # %% code Ⅳ-80.
-# 기압 · 기온 · 상대습도 → 혼합비
+# 기압·기온·상대습도 → 혼합비
 df['혼합비(kg/kg)'] = mpcalc.mixing_ratio_from_relative_humidity(
             df["현지기압(hPa)"].values * u.hPa,
             df["기온(°C)"].values * u.degC, df["습도(%)"].values * u.percent
         )
 
-# 기압 · 이슬점온도 → 비습
+# 기압·이슬점온도 → 비습
 df['비습(kg/kg)'] = mpcalc.specific_humidity_from_dewpoint(
             df["현지기압(hPa)"].values * u.hPa,
             df['이슬점온도(°C)'].values * u.degC,
         )
 
-# 기압 · 혼합비 → 수증기압
+# 기압·혼합비 → 수증기압
 df['수증기압(hPa)'] = mpcalc.vapor_pressure(
             df["현지기압(hPa)"].values * u.hPa,
             df["혼합비(kg/kg)"].values * u.kg / u.kg

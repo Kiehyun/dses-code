@@ -66,13 +66,13 @@ def earthquake_json_to_dataframe(json_path):
     else:
         df_out = pd.DataFrame(data)
 
-    # 규모 열을 mag · magnitude 두 이름으로 모두 쓸 수 있게
+    # 규모 열을 mag·magnitude 두 이름으로 모두 쓸 수 있게
     if &quot;mag&quot; in df_out.columns and &quot;magnitude&quot; not in df_out.columns:
         df_out[&quot;magnitude&quot;] = df_out[&quot;mag&quot;]
     if &quot;magnitude&quot; in df_out.columns and &quot;mag&quot; not in df_out.columns:
         df_out[&quot;mag&quot;] = df_out[&quot;magnitude&quot;]
 
-    # time: 1970-01-01부터의 밀리초(Unix 시간) → UTC 날짜 · 시각
+    # time: 1970-01-01부터의 밀리초(Unix 시간) → UTC 날짜·시각
     if &quot;time&quot; in df_out.columns:
         df_out[&quot;time_utc&quot;] = pd.to_datetime(df_out[&quot;time&quot;], unit=&quot;ms&quot;, utc=True,
                                             errors=&quot;coerce&quot;)
@@ -83,7 +83,7 @@ def earthquake_json_to_dataframe(json_path):
 df, data = earthquake_json_to_dataframe(fpaths[0])
 
 print(f&quot;파일명: {fpaths[0].name}&quot;)</code></pre>
-<h2 id="code-Ⅴ-15">code Ⅴ-15. <button class="copy">복사</button></h2><pre><code># 위도 · 경도 · 깊이(km) · 규모(mag) 열이 들어 있는지 확인
+<h2 id="code-Ⅴ-15">code Ⅴ-15. <button class="copy">복사</button></h2><pre><code># 위도·경도·깊이(km)·규모(mag) 열이 들어 있는지 확인
 print(f&quot;파일명: {fpaths[0].name}&quot;)
 print(f&quot;데이터프레임 크기: {df.shape}&quot;)
 print(f&quot;열: {df.columns.tolist()}&quot;)
@@ -129,7 +129,7 @@ print(f&quot;fpaths: {fpaths}&quot;)
 print(f&quot;len(fpaths): {len(fpaths)}&quot;)</code></pre>
 <h2 id="code-Ⅴ-18">code Ⅴ-18. <button class="copy">복사</button></h2><pre><code>import json
 
-# 두 번째 파일(규모 4.5 이상) 읽기 · 구조 확인
+# 두 번째 파일(규모 4.5 이상) 읽기·구조 확인
 print(f&quot;파일명: {fpaths[1].name}&quot;)
 print(f&quot;파일 크기: {fpaths[1].stat().st_size / 1024:.2f} KB&quot;)
 print(f&quot;전체 경로: {fpaths[1]}&quot;)
@@ -159,7 +159,7 @@ print(f&quot;파일명: {fpaths[1].name}&quot;)
 print(f&quot;데이터프레임 크기: {df1.shape}&quot;)
 print(f&quot;열: {df1.columns.tolist()}&quot;)
 display(df1.head(3))</code></pre>
-<h2 id="code-Ⅴ-20">code Ⅴ-20. <button class="copy">복사</button></h2><pre><code># place의 마지막 쉼표 뒤(나라 · 지역 이름)별 지진 수
+<h2 id="code-Ⅴ-20">code Ⅴ-20. <button class="copy">복사</button></h2><pre><code># place의 마지막 쉼표 뒤(나라·지역 이름)별 지진 수
 region = df1[&#x27;place&#x27;].str.split(&#x27;, &#x27;).str[-1]
 print(region.value_counts().head(8))</code></pre>
 <h2 id="code-Ⅴ-21">code Ⅴ-21. <button class="copy">복사</button></h2><pre><code># 규모가 가장 큰 지진 5개
@@ -216,7 +216,7 @@ for idx, row in df_clean.iterrows():
         fillColor=color, fillOpacity=0.7, weight=1
     ).add_to(m)
 
-# 4) 지도 저장 · 표시
+# 4) 지도 저장·표시
 map_path = proj_dir / &quot;earthquake_map.html&quot;
 m.save(str(map_path))
 print(f&quot;\n지도 저장 완료: {map_path}&quot;)
@@ -258,7 +258,7 @@ for idx, row in df1_clean.iterrows():
 
     # 클릭하면 보일 정보(HTML)
     place = row.get(&#x27;place&#x27;, &#x27;N/A&#x27;)
-    time_val = f&quot;{row[&#x27;time_utc&#x27;]:%Y-%m-%d %H:%M} UTC&quot;  # 밀리초 숫자 대신 날짜 · 시각
+    time_val = f&quot;{row[&#x27;time_utc&#x27;]:%Y-%m-%d %H:%M} UTC&quot;  # 밀리초 숫자 대신 날짜·시각
 
     popup_text = f&quot;&quot;&quot;
     &lt;b&gt;지진 정보&lt;/b&gt;&lt;br&gt;
@@ -276,7 +276,7 @@ for idx, row in df1_clean.iterrows():
         fillColor=color, fillOpacity=0.7, weight=1
     ).add_to(m1)
 
-# 4) 지도 저장 · 표시
+# 4) 지도 저장·표시
 map_path1 = proj_dir / &quot;usgs_earthquake_map.html&quot;
 m1.save(str(map_path1))
 print(f&quot;\n지도 저장 완료: {map_path1}&quot;)
@@ -286,7 +286,7 @@ m1</code></pre>
 from mpl_toolkits.basemap import Basemap
 import numpy as np
 
-# 1) 위경도 · 규모가 있는 지진만
+# 1) 위경도·규모가 있는 지진만
 df1_clean = df1.dropna(subset=[&#x27;longitude&#x27;, &#x27;latitude&#x27;, &#x27;mag&#x27;])
 
 plt.figure(figsize=(7.5, 5))
@@ -339,14 +339,14 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import numpy as np
 
-# 위경도 · 규모가 있는 지진만
+# 위경도·규모가 있는 지진만
 df1_clean = df1.dropna(subset=[&#x27;longitude&#x27;, &#x27;latitude&#x27;, &#x27;mag&#x27;])
 
 # 1) 정거 원통 도법(PlateCarree) 지도
 plt.figure(figsize=(7.5, 5))
 ax = plt.axes(projection=ccrs.PlateCarree())
 
-# 2) 지리 요소 · 격자선
+# 2) 지리 요소·격자선
 ax.add_feature(cfeature.LAND)
 ax.add_feature(cfeature.OCEAN)
 ax.add_feature(cfeature.COASTLINE)
@@ -358,7 +358,7 @@ gridlines = ax.gridlines(draw_labels=True, linestyle=&#x27;--&#x27;, color=&#x27
 gridlines.top_labels = False       # 위쪽 경도 눈금 숨김
 gridlines.right_labels = False     # 오른쪽 위도 눈금 숨김
 
-# 3) 마커 크기 · 색: 앞 셀의 sizes, colors 사용
+# 3) 마커 크기·색: 앞 셀의 sizes, colors 사용
 
 # 4) 지진 표시
 ax.scatter(

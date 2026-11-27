@@ -23,7 +23,7 @@ except Exception as e:
 
 location_Suwon = geolocator.geocode(place_Suwon)
 print("location.raw: {}".format(location_Suwon.raw))
-print("location.point: {}".format(location_Suwon.point))  # 위도 · 경도 · 고도
+print("location.point: {}".format(location_Suwon.point))  # 위도·경도·고도
 
 print(f"latitude: {location_Suwon.latitude}")
 print(f"longitude: {location_Suwon.longitude}")
@@ -38,7 +38,7 @@ print(f"type(city_London): {type(city_London)}")
 print(f"city_London: {city_London}")
 
 # %% code Ⅲ-33.
-# geopy로 얻은 수원의 위도 · 경도 사용
+# geopy로 얻은 수원의 위도·경도 사용
 from astral import LocationInfo
 
 city_Suwon = LocationInfo(place_Suwon, "Korea", "Asia/Seoul", location_Suwon.latitude,
@@ -83,7 +83,7 @@ city = LocationInfo("Seoul", "South Korea", "Asia/Seoul", 37.5665, 126.9780)
 
 today = date.today()
 
-# 월출 · 월몰 시각 — 날짜(UTC 기준 하루)에 따라 달이 뜨거나 지지 않는 날이 있다
+# 월출·월몰 시각 — 날짜(UTC 기준 하루)에 따라 달이 뜨거나 지지 않는 날이 있다
 print(f"날짜: {today}")
 try:
     print(f"달이 뜨는 시각 (Moonrise): {moon.moonrise(city.observer, date=today)}")

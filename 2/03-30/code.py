@@ -83,7 +83,7 @@ t_middle = t_start + t_expos / 2  # 시작 시각 + 노출 시간의 절반
 print(f"t_start: {t_start}, t_expos: {t_expos}, t_middle: {t_middle}")
 
 # %% code Ⅲ-248.
-# 영상 표시 함수 znorm · zimshow · norm_imshow: Ⅲ-04 「FITS 파일
+# 영상 표시 함수 znorm·zimshow·norm_imshow: Ⅲ-04 「FITS 파일
 # 다루기」의 「zscale로 표시하는 함수(zimshow)」 (dses_utils 에 들어
 # 있음)
 

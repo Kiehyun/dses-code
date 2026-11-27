@@ -19,7 +19,7 @@ from urllib.parse import urlencode
 BASE_URL = &quot;https://www.khoa.go.kr/swtc/getDownTideData.do&quot;
 OBS_ID, OBS_NAME, YYYYMM = &quot;DT_0001&quot;, &quot;인천&quot;, &quot;202006&quot;
 
-for interval in [1, 10, 60]:  # 1분 · 10분 · 60분 간격
+for interval in [1, 10, 60]:  # 1분·10분·60분 간격
     params = urlencode({&quot;obsPostId&quot;: OBS_ID, &quot;date&quot;: YYYYMM,
                         &quot;timeInterval&quot;: interval, &quot;obsPostName&quot;: OBS_NAME})
     fname = f&quot;[{interval}MinTide]{YYYYMM}_{OBS_ID}.txt&quot;
@@ -192,7 +192,7 @@ fig.suptitle(&#x27;2020년 6월 7~9일 인천 해수면 높이 변동 (1분 간�
              fontweight=&#x27;bold&#x27;, y=0.985)
 fig.tight_layout(rect=[0, 0, 1, 0.97])
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-93">code Ⅳ-93. <button class="copy">복사</button></h2><pre><code># 1분 간격 데이터에서 만조 · 간조 찾기
+<h2 id="code-Ⅳ-93">code Ⅳ-93. <button class="copy">복사</button></h2><pre><code># 1분 간격 데이터에서 만조·간조 찾기
 h1 = df_1min[&#x27;height(cm)&#x27;]
 win = h1.rolling(361, center=True)  # 앞뒤 3시간(361분)
 is_high, is_low = h1 == win.max(), h1 == win.min()
@@ -470,7 +470,7 @@ plt.show()
 
 print(f&quot;설명한 비율 {(1 - resid.var() / y.var()) * 100:.2f}%, &quot;
       f&quot;잔차 표준편차 {resid.std():.1f} cm&quot;)</code></pre>
-<h2 id="code-Ⅳ-105">code Ⅳ-105. <button class="copy">복사</button></h2><pre><code># Sa(1년) · Ssa(반년)를 더한 12개 분조로 다시 분석
+<h2 id="code-Ⅳ-105">code Ⅳ-105. <button class="copy">복사</button></h2><pre><code># Sa(1년)·Ssa(반년)를 더한 12개 분조로 다시 분석
 PERIODS_SA = {**PERIODS, &#x27;Sa&#x27;: 8766.15265, &#x27;Ssa&#x27;: 4383.07633}
 A2 = design_matrix(t, PERIODS_SA.values())
 coef2, *_ = np.linalg.lstsq(A2, y, rcond=None)

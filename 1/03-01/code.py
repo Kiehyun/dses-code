@@ -65,7 +65,7 @@ print("2024년 토성의 충 (KST, 근삿값):",
 
 # %% code Ⅲ-7.
 from datetime import datetime, timedelta
-from dateutil import relativedelta        # 월 · 연 단위도 되는 시간 간격
+from dateutil import relativedelta        # 월·연 단위도 되는 시간 간격
 
 def create_datetime_list(
         start_time,
@@ -186,7 +186,7 @@ print("t_list : \n", t_list)
 # %% code Ⅲ-13.
 from astropy.coordinates import SkyCoord
 
-# 문자열로 적경 · 적위 입력
+# 문자열로 적경·적위 입력
 c = SkyCoord(ra='20h41m25.9s', dec='+45d16m49s')
 print("type(c):", type(c))
 print("c :", c)
@@ -204,7 +204,7 @@ dec_new = f"+{dec_d}d{dec_m}m{dec_s}s"
 print(f"ra='{ra_new}', dec='{dec_new}'")
 
 from astropy import units as u
-# 도 단위로 적경 · 적위 입력(ICRS)
+# 도 단위로 적경·적위 입력(ICRS)
 c = SkyCoord(ra=10.625*u.degree, dec=41.2*u.degree, frame='icrs')
 
 # %% code Ⅲ-14.
@@ -291,7 +291,7 @@ print(f"timezone : {tz}")
 dt = datetime(2023, 7, 13, 22, 0, tzinfo=tz)
 print(f"관측 시각 : {dt.isoformat()}")                                # +09:00 확인
 
-# 별 · 별자리 이름 글자 크기(성도가 작게 인쇄되므로 기본보다 크게)
+# 별·별자리 이름 글자 크기(성도가 작게 인쇄되므로 기본보다 크게)
 LABELS = {"star": {"label": {"font_size": 40}},
           "constellation_labels": {"font_size": 30}}
 

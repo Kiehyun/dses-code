@@ -34,7 +34,7 @@ from astropy.io import fits
 
 hdul1 = fits.open(fpaths[0])
 hdul2 = fits.open(fpaths[1])
-hdul1.info()     # HDU 목록: 0번에 영상, 1번부터는 미리보기 · 장비 정보
+hdul1.info()     # HDU 목록: 0번에 영상, 1번부터는 미리보기·장비 정보
 for k in ["DATE-OBS", "EXPTIME", "FILTER"]:
     print(f"{k:9s} = {hdul1[0].header.get(k)}")
 print("영상 배열 :", hdul1[0].data.dtype, hdul1[0].data.shape, hdul2[0].data.shape)

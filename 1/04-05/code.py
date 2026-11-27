@@ -9,7 +9,7 @@ from urllib.parse import urlencode
 BASE_URL = "https://www.khoa.go.kr/swtc/getDownTideData.do"
 OBS_ID, OBS_NAME, YYYYMM = "DT_0001", "인천", "202006"
 
-for interval in [1, 10, 60]:  # 1분 · 10분 · 60분 간격
+for interval in [1, 10, 60]:  # 1분·10분·60분 간격
     params = urlencode({"obsPostId": OBS_ID, "date": YYYYMM,
                         "timeInterval": interval, "obsPostName": OBS_NAME})
     fname = f"[{interval}MinTide]{YYYYMM}_{OBS_ID}.txt"
@@ -202,7 +202,7 @@ fig.tight_layout(rect=[0, 0, 1, 0.97])
 plt.show()
 
 # %% code Ⅳ-93.
-# 1분 간격 데이터에서 만조 · 간조 찾기
+# 1분 간격 데이터에서 만조·간조 찾기
 h1 = df_1min['height(cm)']
 win = h1.rolling(361, center=True)  # 앞뒤 3시간(361분)
 is_high, is_low = h1 == win.max(), h1 == win.min()
@@ -504,7 +504,7 @@ print(f"설명한 비율 {(1 - resid.var() / y.var()) * 100:.2f}%, "
       f"잔차 표준편차 {resid.std():.1f} cm")
 
 # %% code Ⅳ-105.
-# Sa(1년) · Ssa(반년)를 더한 12개 분조로 다시 분석
+# Sa(1년)·Ssa(반년)를 더한 12개 분조로 다시 분석
 PERIODS_SA = {**PERIODS, 'Sa': 8766.15265, 'Ssa': 4383.07633}
 A2 = design_matrix(t, PERIODS_SA.values())
 coef2, *_ = np.linalg.lstsq(A2, y, rcond=None)

@@ -33,7 +33,7 @@ gl.yformatter = LatitudeFormatter()
 gl.xlabel_style = {'size': 8, 'color': 'k'}
 gl.ylabel_style = {'size': 8, 'color': 'k'}
 
-# 다윈 · 타히티: SOI를 계산하는 두 지점
+# 다윈·타히티: SOI를 계산하는 두 지점
 latDarwin, lonDarwin = -12, 130
 latTahiti, lonTahiti = -17, -149
 
@@ -47,7 +47,7 @@ ax2.scatter(lonTahiti, latTahiti, color='red', marker='o',
 ax2.text(lonTahiti, latTahiti-5, "Tahiti", color='red', fontsize=8,
          transform=ccrs.PlateCarree())
 
-# 3) 니뇨 영역 경계(꼭짓점 위도 · 경도, 서경은 음수)
+# 3) 니뇨 영역 경계(꼭짓점 위도·경도, 서경은 음수)
 #    경위선을 따르는 사각형이므로 PlateCarree로 잇는다
 #    (Geodetic은 대원으로 이어 변이 휜다)
 latsNino1 = [0, -10, -10, 0, 0]
@@ -141,7 +141,7 @@ fpaths = du.list_files(proj_dir, "txt")
 du.preview_text(oni_path, n=10);  # ONI 파일 앞 10줄
 
 # %% code Ⅳ-122.
-du.preview_text(soi_path, n=10);  # SOI 파일 앞 10줄
+du.preview_text(soi_path, n=10, number=False);  # SOI 파일 앞 10줄(줄 번호 없이 — 한 줄에 들어가게)
 
 # %% code Ⅳ-123.
 import pandas as pd

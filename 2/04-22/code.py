@@ -926,7 +926,7 @@ add_dry_adiabats(skew, label_p=300, label_every=2)
 add_moist_adiabats(skew, label_p=600, label_every=5)
 add_mixing_lines(skew, label_p=850, label_every=2)
 
-# 관측값 : 기온(빨강 원) · 이슬점(초록 삼각형) · 바람
+# 관측값 : 기온(빨강 원)·이슬점(초록 삼각형)·바람
 skew.plot(r_s['p'], r_s['T'], 'ro', markersize=8, fillstyle='none', label='기온')
 skew.plot(r_s['p'], r_s['T'], 'r')
 skew.plot(r_s['p'], r_s['Td'], 'g^', markersize=8, fillstyle='none',
@@ -934,12 +934,12 @@ skew.plot(r_s['p'], r_s['Td'], 'g^', markersize=8, fillstyle='none',
 skew.plot(r_s['p'], r_s['Td'], 'g', linestyle='--')
 skew.plot_barbs(r_s['p'], u_s, v_s)
 
-# 상승 경로와 CAPE · CIN 음영
+# 상승 경로와 CAPE·CIN 음영
 skew.plot(r_s['p'], r_s['prof'], 'k', linewidth=1.5)
 skew.shade_cin(r_s['p'], r_s['T'], r_s['prof'])
 skew.shade_cape(r_s['p'], r_s['T'], r_s['prof'])
 
-# LCL · LFC · EL
+# LCL·LFC·EL
 skew.plot(r_s['LCL'] * u.hPa, r_s['LCL_T'] * u.degC, 'ko', markersize=8,
           fillstyle='none', label='LCL')
 skew.plot(r_s['LFC'] * u.hPa, r_s['LFC_T'] * u.degC, 'rx', markersize=8,

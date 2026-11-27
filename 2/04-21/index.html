@@ -282,7 +282,7 @@ plt.text(x2, y2, &quot;{}\nMODIS SST product from Ocean Color Web\n&quot;.format
 plt.savefig(f&quot;{PROJ}/{sst_l2.stem}_{DATAFIELD_NAME}.pdf&quot;, bbox_inches=&#x27;tight&#x27;)
 print(f&quot;savefig: {PROJ}/{sst_l2.stem}_{DATAFIELD_NAME}.pdf&quot;)
 plt.show()</code></pre>
-<h2 id="code-Ⅳ-20">code Ⅳ-20. <button class="copy">복사</button></h2><pre><code>Llon, Rlon, Slat, Nlat = 100, 150, 10, 60                  # 지도 영역(경도 · 위도)
+<h2 id="code-Ⅳ-20">code Ⅳ-20. <button class="copy">복사</button></h2><pre><code>Llon, Rlon, Slat, Nlat = 100, 150, 10, 60                  # 지도 영역(경도·위도)
 RES = 24                                                   # 4 km 격자: 1도에 24칸
 
 i0, i1 = int((90 - Nlat) * RES), int((90 - Slat) * RES)    # 위도 칸(북 → 남)

@@ -813,7 +813,7 @@ print("변환 전:", df_r["일시"].dtype, type(df_r["일시"][0]))
 df_r["일시"] = pd.to_datetime(df_r["일시"])                    # 문자열 → datetime64
 print("변환 후:", df_r["일시"].dtype, type(df_r["일시"][0]))
 
-df_r["날짜"] = df_r["일시"].dt.date                            # .dt로 날짜 · 시 꺼내기
+df_r["날짜"] = df_r["일시"].dt.date                            # .dt로 날짜·시 꺼내기
 df_r["시"] = df_r["일시"].dt.hour
 print(df_r.head(5))
 

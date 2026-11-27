@@ -5,7 +5,7 @@
 import zipfile
 import warnings
 
-# 설치된 numpy · pandas 버전 조합에서 날짜 계산 때 나오는
+# 설치된 numpy·pandas 버전 조합에서 날짜 계산 때 나오는
 # numpy 내부 지원 중단 알림(결과와 무관)만 걸러 냄
 warnings.filterwarnings("ignore", message="The 'generic' unit for NumPy timedelta")
 from pathlib import Path
@@ -80,7 +80,7 @@ du.save_figure(plt.gcf(), os.path.join(str(proj_dir), f"{proj_dir.name}_01"))
 plt.show()
 
 # %% code Ⅳ-73.
-# 열대 폭풍 이상(grade 3 · 4 · 5, 옛 기록은 9)인 기록만
+# 열대 폭풍 이상(grade 3·4·5, 옛 기록은 9)인 기록만
 ts = bt[bt["grade"].isin([3, 4, 5, 9])]
 # 태풍마다 시간순 첫 기록 = 처음 열대 폭풍이 된 곳(발생 위치)
 genesis = ts.sort_values("time").groupby("sid").first()
@@ -121,7 +121,7 @@ print(f"위도 5° 미만에서 발생한 태풍: {(genesis['lat'] < 5).mean() *
 recent = bt[bt["year"] >= 2000]
 gen_month = genesis["time"].dt.month
 
-# 7 · 8 · 9 · 10월 네 칸 지도(2 × 2)
+# 7·8·9·10월 네 칸 지도(2 × 2)
 fig, axes = plt.subplots(2, 2, figsize=(7.5, 6.4),
                          subplot_kw={"projection": ccrs.PlateCarree()})
 for ax, month in zip(axes.flat, [7, 8, 9, 10]):

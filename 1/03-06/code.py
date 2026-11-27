@@ -204,7 +204,7 @@ plt.show()
 # %% code Ⅲ-85.
 import math
 
-# 흑점의 위도 · 경도(라디안)
+# 흑점의 위도·경도(라디안)
 def latitude(y):
     # sun_circle[1]: 중심 y, sun_circle[2]: 반지름
     return math.asin((sun_circle[1] - y) / sun_circle[2])
@@ -251,7 +251,7 @@ for y in range(0, im_height):
                 longi = longitude(x_average, y_average)
                 latit = math.degrees(latit)
                 longi = math.degrees(longi)
-                # 경도 · 위도로 저장하려면
+                # 경도·위도로 저장하려면
                 # sunspot_data.append([longi, latit, num_pixel])
                 sunspot_data.append([int(x_average), int(y_average), num_pixel])
 print('*'*80)

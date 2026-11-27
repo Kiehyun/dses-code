@@ -81,26 +81,27 @@ answer.sort_values("은하").reset_index(drop=True)
 # %% code Ⅲ-4.
 place = {                                                            # 이름: (x, y) 그림 좌표
     "M87": (0.03, 0.42), "M49": (0.16, 0.42), "NGC 5866": (0.31, 0.42),
-    "M65": (0.50, 0.70), "M51": (0.645, 0.70), "M101": (0.79, 0.70),
-    "M95": (0.50, 0.14), "M109": (0.645, 0.14), "NGC 4449": (0.88, 0.42),
+    "M65": (0.50, 0.64), "M51": (0.645, 0.64), "M101": (0.79, 0.64),
+    "M95": (0.50, 0.14), "M109": (0.645, 0.14), "NGC 4449": (0.88, 0.355),
 }
-fig = plt.figure(figsize=(7.5, 3.8))
+fig = plt.figure(figsize=(7.5, 3.5))
+Y = lambda y: (y * 3.8 - 0.35) / 3.5                                # 세로 좌표: 아래 빈 곳을 줄이고 위에 갈래 이름 자리
 bg = fig.add_axes([0, 0, 1, 1])
 bg.axis("off")
-bg.plot([0.08, 0.46], [0.53, 0.53], color="gray", lw=4)              # 손잡이
-bg.plot([0.46, 0.50, 0.94], [0.53, 0.80, 0.80], color="gray", lw=4)  # 위 갈래
-bg.plot([0.46, 0.50, 0.79], [0.53, 0.25, 0.25], color="gray", lw=4)  # 아래 갈래
+bg.plot([0.08, 0.46], [Y(0.53), Y(0.53)], color="gray", lw=4)      # 손잡이
+bg.plot([0.46, 0.50, 0.94], [Y(0.53), Y(0.85), Y(0.85)], color="gray", lw=4)  # 위 갈래
+bg.plot([0.46, 0.50, 0.79], [Y(0.53), Y(0.25), Y(0.25)], color="gray", lw=4)  # 아래 갈래
 for name, (x, y) in place.items():
     g = galaxies.set_index("name").loc[name]
-    ax = fig.add_axes([x, y, 0.13, 0.22])
+    ax = fig.add_axes([x, Y(y), 0.13, 0.22 * 3.8 / 3.5])
     ax.imshow(cutout(g.ra, g.dec, g.scale, name.replace(" ", "")))
     ax.set_title(f"{name} ({g.hubble})", fontsize=10)
     ax.axis("off")
-for text, (x, y) in {"타원 은하 E": (0.10, 0.36), "렌즈형 S0": (0.33, 0.36),
-                     "나선 은하 S (a→c)": (0.80, 0.84),
+for text, (x, y) in {"타원 은하 E": (0.10, 0.33), "렌즈형 S0": (0.33, 0.33),
+                     "나선 은하 S (a→c)": (0.50, 0.89),           # 위 갈래 선 위(사진 제목과 겹치지 않게)
                      "막대 나선 은하 SB": (0.79, 0.21),
-                     "불규칙 은하 Irr": (0.90, 0.36)}.items():
-    bg.text(x, y, text, fontsize=13, weight="bold", ha="left")
+                     "불규칙 은하 Irr": (0.88, 0.28)}.items():
+    bg.text(x, Y(y), text, fontsize=13, weight="bold", ha="left")
 bg.text(0.995, 0.005, "Image credit: SDSS", ha="right", va="bottom",
         fontsize=7, color="gray")                                    # 사진 출처 표시
 du.save_figure(plt.gcf(), proj_dir / f"{proj_dir.name}_02")

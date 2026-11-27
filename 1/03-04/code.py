@@ -187,7 +187,7 @@ plt.show()
 time = ts.utc(1997, 11, 16, hours)
 Rpos = satellite.at(time).position.km
 
-# nan · inf 확인
+# nan·inf 확인
 print("Rpos shape:", Rpos.shape)
 print("Rpos contains nan:", np.isnan(Rpos).any())
 print("Rpos contains inf:", np.isinf(Rpos).any())

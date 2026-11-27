@@ -175,7 +175,7 @@ try:
                                      find_comets=False)    # 혜성은 빼고 소행성만
     df_ast = results_ast.to_pandas()
     print(&quot;SkyBoT에서 받은 소행성:&quot;, len(df_ast))
-except Exception as e:                                     # 서버 오류 · 주소 변경 등
+except Exception as e:                                     # 서버 오류·주소 변경 등
     print(f&quot;SkyBoT 응답 없음({type(e).__name__}) → JPL SB Ident로 대신 조회&quot;)
     df_ast = jpl_sb_ident(cent_coord, 30*u.arcmin, t_middle,
                           mpc_code=observatory_code)
@@ -264,7 +264,7 @@ pos_pix_targ_init = SkyCoord(df_targ_eph[&#x27;RA&#x27;]*u.deg, df_targ_eph[&quo
                         **SKYC_KW).to_pixel(wcs, origin=0, mode=&#x27;wcs&#x27;)
 pos_pix_targ_init = np.array(pos_pix_targ_init).T
 print(&quot;pos_pix_targ_init:&quot;, pos_pix_targ_init)</code></pre>
-<h2 id="code-Ⅲ-310">code Ⅲ-310. <button class="copy">복사</button></h2><pre><code># 영상 표시 함수 znorm · zimshow · norm_imshow는 Ⅲ-04 「FITS 파일
+<h2 id="code-Ⅲ-310">code Ⅲ-310. <button class="copy">복사</button></h2><pre><code># 영상 표시 함수 znorm·zimshow·norm_imshow는 Ⅲ-04 「FITS 파일
 # 다루기」에서 설명했고 dses_utils에 들어 있음(du.zimshow 등으로 부름)</code></pre>
 <h2 id="code-Ⅲ-311">code Ⅲ-311. <button class="copy">복사</button></h2><pre><code>from photutils.aperture import CircularAperture as CAp
 from photutils.aperture import CircularAnnulus as CAn

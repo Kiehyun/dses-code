@@ -85,26 +85,27 @@ plt.show()</code></pre>
 answer.sort_values(&quot;은하&quot;).reset_index(drop=True)</code></pre>
 <h2 id="code-Ⅲ-4">code Ⅲ-4. <button class="copy">복사</button></h2><pre><code>place = {                                                            # 이름: (x, y) 그림 좌표
     &quot;M87&quot;: (0.03, 0.42), &quot;M49&quot;: (0.16, 0.42), &quot;NGC 5866&quot;: (0.31, 0.42),
-    &quot;M65&quot;: (0.50, 0.70), &quot;M51&quot;: (0.645, 0.70), &quot;M101&quot;: (0.79, 0.70),
-    &quot;M95&quot;: (0.50, 0.14), &quot;M109&quot;: (0.645, 0.14), &quot;NGC 4449&quot;: (0.88, 0.42),
+    &quot;M65&quot;: (0.50, 0.64), &quot;M51&quot;: (0.645, 0.64), &quot;M101&quot;: (0.79, 0.64),
+    &quot;M95&quot;: (0.50, 0.14), &quot;M109&quot;: (0.645, 0.14), &quot;NGC 4449&quot;: (0.88, 0.355),
 }
-fig = plt.figure(figsize=(7.5, 3.8))
+fig = plt.figure(figsize=(7.5, 3.5))
+Y = lambda y: (y * 3.8 - 0.35) / 3.5                                # 세로 좌표: 아래 빈 곳을 줄이고 위에 갈래 이름 자리
 bg = fig.add_axes([0, 0, 1, 1])
 bg.axis(&quot;off&quot;)
-bg.plot([0.08, 0.46], [0.53, 0.53], color=&quot;gray&quot;, lw=4)              # 손잡이
-bg.plot([0.46, 0.50, 0.94], [0.53, 0.80, 0.80], color=&quot;gray&quot;, lw=4)  # 위 갈래
-bg.plot([0.46, 0.50, 0.79], [0.53, 0.25, 0.25], color=&quot;gray&quot;, lw=4)  # 아래 갈래
+bg.plot([0.08, 0.46], [Y(0.53), Y(0.53)], color=&quot;gray&quot;, lw=4)      # 손잡이
+bg.plot([0.46, 0.50, 0.94], [Y(0.53), Y(0.85), Y(0.85)], color=&quot;gray&quot;, lw=4)  # 위 갈래
+bg.plot([0.46, 0.50, 0.79], [Y(0.53), Y(0.25), Y(0.25)], color=&quot;gray&quot;, lw=4)  # 아래 갈래
 for name, (x, y) in place.items():
     g = galaxies.set_index(&quot;name&quot;).loc[name]
-    ax = fig.add_axes([x, y, 0.13, 0.22])
+    ax = fig.add_axes([x, Y(y), 0.13, 0.22 * 3.8 / 3.5])
     ax.imshow(cutout(g.ra, g.dec, g.scale, name.replace(&quot; &quot;, &quot;&quot;)))
     ax.set_title(f&quot;{name} ({g.hubble})&quot;, fontsize=10)
     ax.axis(&quot;off&quot;)
-for text, (x, y) in {&quot;타원 은하 E&quot;: (0.10, 0.36), &quot;렌즈형 S0&quot;: (0.33, 0.36),
-                     &quot;나선 은하 S (a→c)&quot;: (0.80, 0.84),
+for text, (x, y) in {&quot;타원 은하 E&quot;: (0.10, 0.33), &quot;렌즈형 S0&quot;: (0.33, 0.33),
+                     &quot;나선 은하 S (a→c)&quot;: (0.50, 0.89),           # 위 갈래 선 위(사진 제목과 겹치지 않게)
                      &quot;막대 나선 은하 SB&quot;: (0.79, 0.21),
-                     &quot;불규칙 은하 Irr&quot;: (0.90, 0.36)}.items():
-    bg.text(x, y, text, fontsize=13, weight=&quot;bold&quot;, ha=&quot;left&quot;)
+                     &quot;불규칙 은하 Irr&quot;: (0.88, 0.28)}.items():
+    bg.text(x, Y(y), text, fontsize=13, weight=&quot;bold&quot;, ha=&quot;left&quot;)
 bg.text(0.995, 0.005, &quot;Image credit: SDSS&quot;, ha=&quot;right&quot;, va=&quot;bottom&quot;,
         fontsize=7, color=&quot;gray&quot;)                                    # 사진 출처 표시
 du.save_figure(plt.gcf(), proj_dir / f&quot;{proj_dir.name}_02&quot;)

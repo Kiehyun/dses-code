@@ -78,7 +78,7 @@ print("const.k_B:{}".format(const.k_B))
 def planckQ(wavelengths, T):
     a = 2.0 * const.h * const.c**2
     b = const.h * const.c / (wavelengths * const.k_B * T)
-    # 분광 복사휘도: 단위 면적 · 단위 파장 · 단위 입체각(sr)당 일률
+    # 분광 복사휘도: 단위 면적·단위 파장·단위 입체각(sr)당 일률
     intensity = a / (((wavelengths.to(u.m))**5) * (np.exp(b) - 1.0)) / u.sr
     return intensity
 
@@ -185,7 +185,7 @@ ax.set_ylim(min(intensity).value, max(intensity).value*1.1)
 ax.set_xticks([i for i in np.arange(0., max(wavelengths).value + 3, 500)])
 ax.set_xticks([i for i in np.arange(0., max(wavelengths).value + 3, 100)], minor=True)
 
-# 눈금을 안쪽으로, 네 변 모두(주 눈금 · 보조 눈금)
+# 눈금을 안쪽으로, 네 변 모두(주 눈금·보조 눈금)
 ax.tick_params(direction='in', length=8, width=1, colors='k',
                grid_color='k', grid_alpha=0.5, 
                bottom=True, top=True, left=True, right=True)

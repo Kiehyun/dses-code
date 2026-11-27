@@ -310,7 +310,7 @@ print(f"savefig: {PROJ}/{sst_l2.stem}_{DATAFIELD_NAME}.pdf")
 plt.show()
 
 # %% code Ⅳ-20.
-Llon, Rlon, Slat, Nlat = 100, 150, 10, 60                  # 지도 영역(경도 · 위도)
+Llon, Rlon, Slat, Nlat = 100, 150, 10, 60                  # 지도 영역(경도·위도)
 RES = 24                                                   # 4 km 격자: 1도에 24칸
 
 i0, i1 = int((90 - Nlat) * RES), int((90 - Slat) * RES)    # 위도 칸(북 → 남)

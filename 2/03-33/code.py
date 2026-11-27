@@ -38,7 +38,7 @@ if hdr["CCDNAME"] == "STF-8300M":
 elif hdr["CCDNAME"] == "STX-16803":
     gain, rdnoise = 1.27, 9.0
 
-# 구경 · 고리 반지름(Ⅲ-08과 같음): FWHM 어림값의 배수
+# 구경·고리 반지름(Ⅲ-08과 같음): FWHM 어림값의 배수
 FWHM_INIT = 6
 R_AP, R_IN, R_OUT = 1.5 * FWHM_INIT, 4 * FWHM_INIT, 6 * FWHM_INIT
 
@@ -103,7 +103,7 @@ print(f"{eph_all['targetname'][0]}: 첫 영상 (x, y) = ({xt[0]:.1f}, {yt[0]:.1f
 # %% code Ⅲ-321.
 from astroquery.vizier import Vizier
 
-# 영상을 모두 덮는 원(중심 · 반지름) 안의 PS1 별을 받음
+# 영상을 모두 덮는 원(중심·반지름) 안의 PS1 별을 받음
 corners = wcs.pixel_to_world([-0.5, nx - 0.5, -0.5, nx - 0.5],
                              [-0.5, -0.5, ny - 0.5, ny - 0.5])
 rad = img_center.separation(corners).max().to(u.deg)
@@ -123,7 +123,7 @@ print(f"PS1   : {len(q)} (반지름 {rad:.3f})")
 
 # 가장자리 30 px 안쪽
 q = du.select_in_fov(q, wcs, hdul[0].data.shape, bezel=5 * FWHM_INIT)
-q = du.drop_ps1_flags(q, drop_by_kron=True)                         # 품질 깃발 · 은하
+q = du.drop_ps1_flags(q, drop_by_kron=True)                         # 품질 깃발·은하
 q = du.drop_star_groups(q, crit_sep=6 * FWHM_INIT)                  # 36 px 안의 쌍
 q = du.add_jc_mags(q)                                               # g, r -> B, V, R
 

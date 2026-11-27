@@ -181,7 +181,7 @@ plt.figure(figsize=(7.5, 5))
 # 원통 도법 지도
 m = Basemap(projection='cyl')
 
-# 해안선 · 국경 그리기, 대륙 채우기
+# 해안선·국경 그리기, 대륙 채우기
 m.drawcoastlines(linewidth=0.25)
 m.drawcountries(linewidth=0.25)
 m.fillcontinents()
@@ -203,7 +203,7 @@ plt.figure(figsize=(4.6, 4.2))
 m = Basemap(projection='laea', resolution='l', lat_ts=37,
             lat_0=37, lon_0=127, width=1.5e7, height=1.5e7)
 
-# 해안선 · 국경 그리기, 대륙 채우기
+# 해안선·국경 그리기, 대륙 채우기
 m.drawcoastlines(linewidth=0.25)
 m.drawcountries(linewidth=0.25)
 m.fillcontinents()
@@ -220,8 +220,8 @@ print("np.nanmin(latitude):{}".format(np.nanmin(latitude)))
 print("np.nanmax(latitude):{}".format(np.nanmax(latitude)))
 
 # %% code Ⅳ-124.
-Wlon, Elon = np.nanmin(longitude), np.nanmax(longitude)  # 서 · 동 경계
-Slat, Nlat = np.nanmin(latitude), np.nanmax(latitude)    # 남 · 북 경계
+Wlon, Elon = np.nanmin(longitude), np.nanmax(longitude)  # 서·동 경계
+Slat, Nlat = np.nanmin(latitude), np.nanmax(latitude)    # 남·북 경계
 Clon, Clat = (Wlon + Elon) / 2, (Slat + Nlat) / 2        # 중심 좌표
 
 print(f"서 {Wlon:.2f}°, 동 {Elon:.2f}°, 남 {Slat:.2f}°, 북 {Nlat:.2f}°")
@@ -265,7 +265,7 @@ plt.figure(figsize=(8.2, 5))
 # 원통 도법 지도
 m = Basemap(projection='cyl')
 
-# 해안선 · 국경 그리기, 대륙 채우기
+# 해안선·국경 그리기, 대륙 채우기
 m.drawcoastlines(linewidth=0.25)
 m.drawcountries(linewidth=0.25)
 m.fillcontinents()
@@ -292,7 +292,7 @@ plt.figure(figsize=(8.2, 5))
 # 원통 도법 지도
 m = Basemap(projection='cyl')
 
-# 해안선 · 국경 그리기, 대륙 채우기
+# 해안선·국경 그리기, 대륙 채우기
 m.drawcoastlines(linewidth=0.25)
 m.drawcountries(linewidth=0.25)
 m.fillcontinents()
@@ -343,7 +343,7 @@ Wlon, Elon, Slat, Nlat, Clon, Clat = findRangeOfMap(longitude, latitude)
 m = Basemap(projection='laea', lat_ts=Clat, lat_0=Clat, lon_0=Clon, \
             width=4e6, height=4e6, resolution='i')
 
-# 해안선 · 국경 그리기, 대륙 채우기
+# 해안선·국경 그리기, 대륙 채우기
 m.drawcoastlines(linewidth=0.25)
 m.drawcountries(linewidth=0.25)
 m.fillcontinents()

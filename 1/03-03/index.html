@@ -33,7 +33,7 @@ except Exception as e:
 
 location_Suwon = geolocator.geocode(place_Suwon)
 print(&quot;location.raw: {}&quot;.format(location_Suwon.raw))
-print(&quot;location.point: {}&quot;.format(location_Suwon.point))  # 위도 · 경도 · 고도
+print(&quot;location.point: {}&quot;.format(location_Suwon.point))  # 위도·경도·고도
 
 print(f&quot;latitude: {location_Suwon.latitude}&quot;)
 print(f&quot;longitude: {location_Suwon.longitude}&quot;)</code></pre>
@@ -44,7 +44,7 @@ city_London = LocationInfo(&quot;London&quot;, &quot;England&quot;, &quot;Europe
 
 print(f&quot;type(city_London): {type(city_London)}&quot;)
 print(f&quot;city_London: {city_London}&quot;)</code></pre>
-<h2 id="code-Ⅲ-33">code Ⅲ-33. <button class="copy">복사</button></h2><pre><code># geopy로 얻은 수원의 위도 · 경도 사용
+<h2 id="code-Ⅲ-33">code Ⅲ-33. <button class="copy">복사</button></h2><pre><code># geopy로 얻은 수원의 위도·경도 사용
 from astral import LocationInfo
 
 city_Suwon = LocationInfo(place_Suwon, &quot;Korea&quot;, &quot;Asia/Seoul&quot;, location_Suwon.latitude,
@@ -83,7 +83,7 @@ city = LocationInfo(&quot;Seoul&quot;, &quot;South Korea&quot;, &quot;Asia/Seoul
 
 today = date.today()
 
-# 월출 · 월몰 시각 — 날짜(UTC 기준 하루)에 따라 달이 뜨거나 지지 않는 날이 있다
+# 월출·월몰 시각 — 날짜(UTC 기준 하루)에 따라 달이 뜨거나 지지 않는 날이 있다
 print(f&quot;날짜: {today}&quot;)
 try:
     print(f&quot;달이 뜨는 시각 (Moonrise): {moon.moonrise(city.observer, date=today)}&quot;)

@@ -195,7 +195,7 @@ ax1 = fig.add_subplot(121)
 ax2 = fig.add_subplot(122)
 fig.subplots_adjust(wspace=0.4)  # 오른쪽 그림 y축 이름이 왼쪽 그림과 겹치지 않게
 
-# 왼쪽: MagAP2 등급(5 · 6번 열), 오른쪽: TotMag 등급(7 · 8번 열)
+# 왼쪽: MagAP2 등급(5·6번 열), 오른쪽: TotMag 등급(7·8번 열)
 ax1.plot(DAO_array[mask, 5] - DAO_array[mask, 6], DAO_array[mask, 5], 'o', ms=2,
          alpha=0.2)
 ax2.plot(DAO_array[mask, 7] - DAO_array[mask, 8], DAO_array[mask, 7], 'o', ms=2,

@@ -46,11 +46,11 @@ head = du.preview_text(fpaths[0], n=40)  # 출력한 줄 목록은 head에 담�
 import numpy as np
 import pandas as pd
 
-# 구분선(------) 줄까지가 설명 · 열 이름 · 단위
+# 구분선(------) 줄까지가 설명·열 이름·단위
 with open(fpaths[0], encoding='utf-8') as f:
     n_skip = next(i for i, line in enumerate(f) if line.startswith('---')) + 1
 
-# 구분자: 탭(VizieR 직접 받기) 또는 세미콜론(웹 양식 · 드라이브 사본)
+# 구분자: 탭(VizieR 직접 받기) 또는 세미콜론(웹 양식·드라이브 사본)
 # 열: HIP 번호, V 등급, 연주시차(mas), B-V 색지수, 분광형
 df = pd.read_table(
     fpaths[0], skiprows=n_skip, sep=r'[;\t]', header=None, index_col=0,

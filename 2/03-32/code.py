@@ -187,7 +187,7 @@ try:
                                      find_comets=False)    # 혜성은 빼고 소행성만
     df_ast = results_ast.to_pandas()
     print("SkyBoT에서 받은 소행성:", len(df_ast))
-except Exception as e:                                     # 서버 오류 · 주소 변경 등
+except Exception as e:                                     # 서버 오류·주소 변경 등
     print(f"SkyBoT 응답 없음({type(e).__name__}) → JPL SB Ident로 대신 조회")
     df_ast = jpl_sb_ident(cent_coord, 30*u.arcmin, t_middle,
                           mpc_code=observatory_code)
@@ -288,7 +288,7 @@ pos_pix_targ_init = np.array(pos_pix_targ_init).T
 print("pos_pix_targ_init:", pos_pix_targ_init)
 
 # %% code Ⅲ-310.
-# 영상 표시 함수 znorm · zimshow · norm_imshow는 Ⅲ-04 「FITS 파일
+# 영상 표시 함수 znorm·zimshow·norm_imshow는 Ⅲ-04 「FITS 파일
 # 다루기」에서 설명했고 dses_utils에 들어 있음(du.zimshow 등으로 부름)
 
 # %% code Ⅲ-311.

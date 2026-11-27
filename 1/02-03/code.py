@@ -41,7 +41,7 @@ logging.getLogger('matplotlib.image').setLevel(logging.ERROR)
 
 fig = plt.figure(figsize=(7.5, 2.5))
 
-# ETOPO 지형도(고도 · 수심)
+# ETOPO 지형도(고도·수심)
 ax1 = fig.add_subplot(1, 3, 1)
 m1 = Basemap(projection='ortho', resolution='c', lat_0=37, lon_0=127, ax=ax1)
 m1.etopo(scale=0.5, alpha=0.7)
@@ -69,7 +69,7 @@ m = Basemap(projection='lcc', width=8E6, height=8E6,
             lat_0=38, lon_0=127,)
 m.etopo(scale=0.5, alpha=0.5)
 
-# 경도 · 위도를 그림 좌표(x, y)로 변환
+# 경도·위도를 그림 좌표(x, y)로 변환
 x, y = m(127.0, 37.2)  # 수원
 plt.plot(x, y, 'ob', markersize=5)
 plt.text(x, y, '수원', fontsize=12)
@@ -95,7 +95,7 @@ map1.drawmapboundary(fill_color='aqua')                          # 바다 색
 map1.drawmeridians(np.arange(0, 360, 30))
 map1.drawparallels(np.arange(-90, 90, 30))
 
-# 등고선용 가상 데이터(위도 · 경도 격자, 라디안)
+# 등고선용 가상 데이터(위도·경도 격자, 라디안)
 nlats = 73; nlons = 145; delta = 2.*np.pi/(nlons-1)
 lats = (0.5*np.pi-delta*np.indices((nlats, nlons))[0, :, :])
 lons = (delta*np.indices((nlats, nlons))[1, :, :])
@@ -187,8 +187,8 @@ plt.show()                                         # 지도 출력
 # %% code Ⅱ-32.
 fig, ax = plt.subplots(1, 3, figsize=(7.5, 3.8))
 
-for i, res in enumerate(['l', 'i', 'h']):    # 해안선 해상도: 낮음 · 중간 · 높음
-    # 심사 도법(gnomonic), 충남 당진 부근 중심, 폭 · 높이 단위 m
+for i, res in enumerate(['l', 'i', 'h']):    # 해안선 해상도: 낮음·중간·높음
+    # 심사 도법(gnomonic), 충남 당진 부근 중심, 폭·높이 단위 m
     m = Basemap(projection='gnom', lat_0=37, lon_0=126.5,
                 width=100000, height=150000, resolution=res, ax=ax[i])
 
@@ -200,7 +200,7 @@ for i, res in enumerate(['l', 'i', 'h']):    # 해안선 해상도: 낮음 · �
 # %% code Ⅱ-33.
 plt.figure(figsize=(7.3, 5.5))
 
-loglat = [90, 0, 180, 62]  # 왼쪽 아래 경도 · 위도, 오른쪽 위 경도 · 위도
+loglat = [90, 0, 180, 62]  # 왼쪽 아래 경도·위도, 오른쪽 위 경도·위도
 clog = (loglat[2]+loglat[0])/2
 clat = (loglat[3]+loglat[1])/2
 
@@ -273,7 +273,7 @@ lat_formatter = LatitudeFormatter()
 ax1.xaxis.set_major_formatter(lon_formatter)
 ax1.yaxis.set_major_formatter(lat_formatter)
 
-# 2) 아시아 · 오세아니아 지도
+# 2) 아시아·오세아니아 지도
 ax2 = plt.subplot(1, 2, 2, projection=ccrs.PlateCarree())
 
 ax2.add_feature(cfeature.LAND)
@@ -326,7 +326,7 @@ ax2.gridlines(draw_labels=True)
 ax2.add_feature(cfeature.LAND)
 ax2.add_feature(cfeature.OCEAN)
 
-# 축 좌표(0~1)로 원을 만들어 지도 경계로 사용: 확대 · 이동해도 원형 유지
+# 축 좌표(0~1)로 원을 만들어 지도 경계로 사용: 확대·이동해도 원형 유지
 theta = np.linspace(0, 2*np.pi, 100)
 center, radius = [0.5, 0.5], 0.5
 verts = np.vstack([np.sin(theta), np.cos(theta)]).T
@@ -414,7 +414,7 @@ def check_internet_connection():
     try:
         urllib.request.urlopen('https://www.google.com', timeout=5)
         return True
-    except OSError:                 # 연결 실패 · 시간 초과
+    except OSError:                 # 연결 실패·시간 초과
         return False
 
 print("인터넷 연결 확인 중...")
