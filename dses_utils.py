@@ -241,13 +241,22 @@ def make_project_dir(name=None, base: str | Path = ".") -> Path:
     return path
 
 
+# 책(1쇄)에 인쇄된 파일 ID 가운데 드라이브에서 바뀐 것: 옛 ID → 지금 ID (같은 파일)
+_GDRIVE_MOVED = {
+    # 2권 03-25 ccd_preprocessing_STX-16803_2016-12-09.zip
+    "15TgCCi0aA-V7NHZxId-YyV7IaejVHlGK": "17nVf6AJw0DkPPWmhRTAwyxuvQT7UgSyR",
+    # 2권 04-21 sst.wkmean.1990-present.nc
+    "1KNqJbJFiSiYFntFZ1N15KrGdIiqutSRq": "1Kmsx8XMBhXKB_viWaakBIMs4A4kYG-6s",
+}
+
+
 def _gdrive_id(url: str):
     """구글 드라이브 공유 주소에서 파일 ID 를 뽑는다(드라이브 주소가 아니면 None)."""
     import re
     if not re.search(r"(drive|docs|drive\.usercontent)\.google\.com", url):
         return None
     m = re.search(r"[?&]id=([\w-]+)", url) or re.search(r"/d/([\w-]+)", url)
-    return m.group(1) if m else None
+    return _GDRIVE_MOVED.get(m.group(1), m.group(1)) if m else None
 
 
 def _looks_like_html(path: Path) -> bool:
